@@ -29,7 +29,7 @@ export const NeuralGrid = () => {
 
     const createParticles = () => {
       const particles: Particle[] = [];
-      const particleCount = Math.floor((window.innerWidth * window.innerHeight) / 20000);
+      const particleCount = Math.min(Math.floor((window.innerWidth * window.innerHeight) / 20000), 100);
 
       for (let i = 0; i < particleCount; i++) {
         particles.push({
@@ -136,21 +136,23 @@ export const NeuralGrid = () => {
       mouseRef.current = { x: e.clientX, y: e.clientY };
     };
 
+    const handleResize = () => {
+      resizeCanvas();
+      createParticles();
+    };
+
     resizeCanvas();
     createParticles();
     animate();
 
-    window.addEventListener("resize", () => {
-      resizeCanvas();
-      createParticles();
-    });
+    window.addEventListener("resize", handleResize);
     window.addEventListener("mousemove", handleMouseMove);
 
     return () => {
       if (animationRef.current) {
         cancelAnimationFrame(animationRef.current);
       }
-      window.removeEventListener("resize", resizeCanvas);
+      window.removeEventListener("resize", handleResize);
       window.removeEventListener("mousemove", handleMouseMove);
     };
   }, []);
