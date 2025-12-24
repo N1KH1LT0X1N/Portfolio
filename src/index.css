@@ -10,70 +10,68 @@
 @layer base {
   :root {
     /* ─────────────────────────────────────────────────────────────────────
-       CORE PALETTE — Deep void blacks with neural accents
+       CORE PALETTE — Deep void blacks with soft warm accents
        ───────────────────────────────────────────────────────────────────── */
-    --background: 0 0% 2%;           /* #050505 - Deep void */
-    --foreground: 0 0% 90%;          /* #e5e5e5 - Primary text */
+    --background: 0 0% 3%;           /* #080808 - Deep void */
+    --foreground: 40 10% 88%;        /* #e3e0db - Warm white text */
 
-    --card: 0 0% 5%;                 /* #0d0d0d - Elevated surface */
-    --card-foreground: 0 0% 90%;
+    --card: 0 0% 6%;                 /* #0f0f0f - Elevated surface */
+    --card-foreground: 40 10% 88%;
 
-    --popover: 0 0% 5%;
-    --popover-foreground: 0 0% 90%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 40 10% 88%;
 
-    --primary: 168 100% 50%;         /* #00FFD1 - Cyan glow (AI accent) */
-    --primary-foreground: 0 0% 2%;
+    --primary: 160 35% 55%;          /* Soft teal-green */
+    --primary-foreground: 0 0% 3%;
 
-    --secondary: 263 70% 50%;        /* #7C3AED - Purple (creativity) */
+    --secondary: 280 40% 60%;        /* Soft purple */
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 0 0% 15%;               /* #262626 - Muted backgrounds */
-    --muted-foreground: 0 0% 45%;    /* #737373 - Secondary text */
+    --muted: 0 0% 12%;               /* #1f1f1f - Muted backgrounds */
+    --muted-foreground: 40 5% 50%;   /* Warm gray text */
 
-    --accent: 142 71% 45%;           /* #22C55E - Green (success/live) */
-    --accent-foreground: 0 0% 2%;
+    --accent: 45 60% 55%;            /* Warm gold/cream accent */
+    --accent-foreground: 0 0% 3%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 12%;              /* #1f1f1f - Subtle edges */
-    --input: 0 0% 12%;
-    --ring: 168 100% 50%;            /* Cyan focus ring */
+    --border: 0 0% 14%;              /* #242424 - Subtle edges */
+    --input: 0 0% 14%;
+    --ring: 160 35% 55%;             /* Teal focus ring */
 
-    --radius: 0.75rem;
+    --radius: 1rem;
 
     /* ─────────────────────────────────────────────────────────────────────
        EXTENDED TOKENS — Glows, gradients, and special effects
        ───────────────────────────────────────────────────────────────────── */
-    --glow-primary: 0 0 40px hsla(168, 100%, 50%, 0.3);
-    --glow-secondary: 0 0 40px hsla(263, 70%, 50%, 0.3);
-    --glow-accent: 0 0 20px hsla(142, 71%, 45%, 0.4);
+    --glow-primary: 0 0 60px hsla(160, 35%, 55%, 0.2);
+    --glow-secondary: 0 0 60px hsla(280, 40%, 60%, 0.2);
+    --glow-accent: 0 0 40px hsla(45, 60%, 55%, 0.3);
     
-    --gradient-hero: linear-gradient(135deg, hsl(0 0% 2%) 0%, hsl(220 20% 8%) 50%, hsl(0 0% 2%) 100%);
-    --gradient-card: linear-gradient(145deg, hsla(0, 0%, 8%, 0.8) 0%, hsla(0, 0%, 4%, 0.9) 100%);
-    --gradient-glow: radial-gradient(ellipse at center, hsla(168, 100%, 50%, 0.08) 0%, transparent 70%);
-    --gradient-purple-glow: radial-gradient(ellipse at center, hsla(263, 70%, 50%, 0.08) 0%, transparent 70%);
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 3%) 0%, hsl(220 10% 6%) 50%, hsl(0 0% 3%) 100%);
+    --gradient-card: linear-gradient(145deg, hsla(0, 0%, 8%, 0.9) 0%, hsla(0, 0%, 5%, 0.95) 100%);
 
     /* Glass morphism */
-    --glass-bg: hsla(0, 0%, 5%, 0.7);
-    --glass-border: hsla(0, 0%, 100%, 0.05);
-    --glass-blur: blur(12px);
+    --glass-bg: hsla(0, 0%, 6%, 0.6);
+    --glass-border: hsla(40, 10%, 88%, 0.04);
+    --glass-blur: blur(16px);
 
     /* Sidebar tokens */
-    --sidebar-background: 0 0% 3%;
-    --sidebar-foreground: 0 0% 90%;
-    --sidebar-primary: 168 100% 50%;
-    --sidebar-primary-foreground: 0 0% 2%;
+    --sidebar-background: 0 0% 4%;
+    --sidebar-foreground: 40 10% 88%;
+    --sidebar-primary: 160 35% 55%;
+    --sidebar-primary-foreground: 0 0% 3%;
     --sidebar-accent: 0 0% 10%;
-    --sidebar-accent-foreground: 0 0% 90%;
-    --sidebar-border: 0 0% 12%;
-    --sidebar-ring: 168 100% 50%;
+    --sidebar-accent-foreground: 40 10% 88%;
+    --sidebar-border: 0 0% 14%;
+    --sidebar-ring: 160 35% 55%;
   }
 
   /* Dark mode is the only mode */
   .dark {
-    --background: 0 0% 2%;
-    --foreground: 0 0% 90%;
+    --background: 0 0% 3%;
+    --foreground: 40 10% 88%;
   }
 }
 

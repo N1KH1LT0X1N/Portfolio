@@ -29,16 +29,16 @@ export const NeuralGrid = () => {
 
     const createParticles = () => {
       const particles: Particle[] = [];
-      const particleCount = Math.floor((window.innerWidth * window.innerHeight) / 15000);
+      const particleCount = Math.floor((window.innerWidth * window.innerHeight) / 20000);
 
       for (let i = 0; i < particleCount; i++) {
         particles.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
-          vx: (Math.random() - 0.5) * 0.3,
-          vy: (Math.random() - 0.5) * 0.3,
+          vx: (Math.random() - 0.5) * 0.2,
+          vy: (Math.random() - 0.5) * 0.2,
           radius: Math.random() * 1.5 + 0.5,
-          opacity: Math.random() * 0.5 + 0.2,
+          opacity: Math.random() * 0.3 + 0.1,
         });
       }
 
@@ -49,14 +49,14 @@ export const NeuralGrid = () => {
       if (!ctx) return;
       ctx.beginPath();
       ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `hsla(168, 100%, 50%, ${particle.opacity})`;
+      ctx.fillStyle = `hsla(160, 60%, 60%, ${particle.opacity})`;
       ctx.fill();
     };
 
     const drawConnections = () => {
       if (!ctx) return;
       const particles = particlesRef.current;
-      const maxDistance = 120;
+      const maxDistance = 100;
 
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
@@ -65,28 +65,28 @@ export const NeuralGrid = () => {
           const distance = Math.sqrt(dx * dx + dy * dy);
 
           if (distance < maxDistance) {
-            const opacity = (1 - distance / maxDistance) * 0.15;
+            const opacity = (1 - distance / maxDistance) * 0.08;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `hsla(168, 100%, 50%, ${opacity})`;
+            ctx.strokeStyle = `hsla(160, 50%, 50%, ${opacity})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
         }
 
-        // Connect to mouse
+        // Connect to mouse with purple
         const dx = particles[i].x - mouseRef.current.x;
         const dy = particles[i].y - mouseRef.current.y;
         const distance = Math.sqrt(dx * dx + dy * dy);
 
-        if (distance < 150) {
-          const opacity = (1 - distance / 150) * 0.3;
+        if (distance < 120) {
+          const opacity = (1 - distance / 120) * 0.2;
           ctx.beginPath();
           ctx.moveTo(particles[i].x, particles[i].y);
           ctx.lineTo(mouseRef.current.x, mouseRef.current.y);
-          ctx.strokeStyle = `hsla(263, 70%, 50%, ${opacity})`;
-          ctx.lineWidth = 0.8;
+          ctx.strokeStyle = `hsla(45, 30%, 70%, ${opacity})`;
+          ctx.lineWidth = 0.6;
           ctx.stroke();
         }
       }
@@ -99,23 +99,20 @@ export const NeuralGrid = () => {
         particle.x += particle.vx;
         particle.y += particle.vy;
 
-        // Bounce off edges
         if (particle.x < 0 || particle.x > canvas.width) particle.vx *= -1;
         if (particle.y < 0 || particle.y > canvas.height) particle.vy *= -1;
 
-        // Mouse repulsion
         const dx = particle.x - mouseRef.current.x;
         const dy = particle.y - mouseRef.current.y;
         const distance = Math.sqrt(dx * dx + dy * dy);
 
-        if (distance < 100) {
-          const force = (100 - distance) / 100;
-          particle.vx += (dx / distance) * force * 0.02;
-          particle.vy += (dy / distance) * force * 0.02;
+        if (distance < 80) {
+          const force = (80 - distance) / 80;
+          particle.vx += (dx / distance) * force * 0.01;
+          particle.vy += (dy / distance) * force * 0.01;
         }
 
-        // Limit velocity
-        const maxVel = 1;
+        const maxVel = 0.8;
         const vel = Math.sqrt(particle.vx ** 2 + particle.vy ** 2);
         if (vel > maxVel) {
           particle.vx = (particle.vx / vel) * maxVel;
@@ -162,7 +159,7 @@ export const NeuralGrid = () => {
     <canvas
       ref={canvasRef}
       className="fixed inset-0 pointer-events-none z-0"
-      style={{ opacity: 0.6 }}
+      style={{ opacity: 0.5 }}
     />
   );
 };

@@ -1,74 +1,85 @@
 import { experience } from "@/data/portfolio-data";
 import { GlowCard } from "@/components/ui/GlowCard";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import { Briefcase, MapPin, Calendar } from "lucide-react";
+import { Briefcase, MapPin, Calendar, Zap, ArrowRight } from "lucide-react";
 
 export const Experience = () => {
   return (
-    <section id="experience" className="py-24 relative">
-      <div className="section-container">
+    <section id="experience" className="py-32 relative">
+      <div className="section-container relative z-10">
         {/* Section Header */}
-        <div className="flex items-center gap-4 mb-12">
-          <Briefcase className="w-6 h-6 text-primary" />
-          <h2 className="font-space font-bold text-3xl sm:text-4xl text-foreground">
-            Experience
+        <div className="text-center mb-16">
+          <h2 className="font-space font-bold text-4xl sm:text-5xl text-foreground mb-4">
+            DeFi Wallet System
           </h2>
-          <div className="flex-grow h-px bg-border" />
+          <p className="text-muted-foreground max-w-xl mx-auto">
+            Exploratory mission navigating through vast possibilities
+          </p>
         </div>
 
-        {/* Timeline */}
-        <div className="relative">
-          {/* Timeline Line */}
-          <div className="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-border to-transparent" />
+        {/* Experience Card - Prominent */}
+        <div className="max-w-3xl mx-auto">
+          {experience.map((exp, index) => (
+            <GlowCard key={exp.id} variant="glass" className="relative overflow-visible">
+              {/* Status indicator */}
+              <div className="absolute -top-3 left-6">
+                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-background border border-border/50">
+                  <span className="w-2 h-2 rounded-full bg-accent pulse-live" />
+                  <span className="text-xs font-mono text-accent">Active</span>
+                </div>
+              </div>
 
-          {/* Experience Items */}
-          <div className="space-y-8">
-            {experience.map((exp, index) => (
-              <div key={exp.id} className="relative pl-8 md:pl-20">
-                {/* Timeline Dot */}
-                <div className="absolute left-0 md:left-8 -translate-x-1/2 w-4 h-4 rounded-full bg-card border-2 border-primary">
-                  <div className="absolute inset-0 rounded-full bg-primary/50 animate-ping" />
+              <div className="p-8 pt-10">
+                {/* Header */}
+                <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
+                  <div>
+                    <h3 className="font-space font-bold text-2xl text-foreground mb-2">
+                      {exp.role}
+                    </h3>
+                    <p className="text-primary font-medium text-lg">{exp.organization}</p>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-sm text-muted-foreground mb-1">{exp.period}</div>
+                    <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                      <MapPin className="w-3 h-3" />
+                      {exp.location}
+                    </div>
+                  </div>
                 </div>
 
-                <GlowCard className="animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
-                  <div className="p-6">
-                    {/* Header */}
-                    <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
-                      <div>
-                        <h3 className="font-space font-semibold text-xl text-foreground mb-1">
-                          {exp.role}
-                        </h3>
-                        <p className="text-primary font-medium">{exp.organization}</p>
-                      </div>
-                      <StatusBadge status={exp.status === "active" ? "live" : "archived"} />
-                    </div>
+                {/* Divider */}
+                <div className="h-px bg-border/50 mb-6" />
 
-                    {/* Meta Info */}
-                    <div className="flex flex-wrap items-center gap-4 mb-4 text-sm text-muted-foreground">
-                      <div className="flex items-center gap-1">
-                        <Calendar className="w-4 h-4" />
-                        {exp.period}
+                {/* Highlights */}
+                <div className="space-y-4">
+                  {exp.highlights.map((highlight, i) => (
+                    <div key={i} className="flex items-start gap-3 group">
+                      <div className="w-6 h-6 rounded-lg bg-muted/50 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-primary/20 transition-colors">
+                        <ArrowRight className="w-3 h-3 text-muted-foreground group-hover:text-primary transition-colors" />
                       </div>
-                      <div className="flex items-center gap-1">
-                        <MapPin className="w-4 h-4" />
-                        {exp.location}
-                      </div>
+                      <p className="text-muted-foreground text-sm leading-relaxed">{highlight}</p>
                     </div>
+                  ))}
+                </div>
 
-                    {/* Highlights */}
-                    <ul className="space-y-2">
-                      {exp.highlights.map((highlight, i) => (
-                        <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                          <span className="text-primary mt-1.5">▸</span>
-                          <span>{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
+                {/* Stats */}
+                <div className="grid grid-cols-3 gap-4 mt-8 pt-6 border-t border-border/30">
+                  <div className="text-center">
+                    <div className="font-space font-bold text-xl text-foreground">7</div>
+                    <div className="text-xs text-muted-foreground">FIFA Seasons</div>
                   </div>
-                </GlowCard>
+                  <div className="text-center">
+                    <div className="font-space font-bold text-xl text-foreground">1</div>
+                    <div className="text-xs text-muted-foreground">Problem Sets</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="font-space font-bold text-xl text-foreground">∞</div>
+                    <div className="text-xs text-muted-foreground">Learning</div>
+                  </div>
+                </div>
               </div>
-            ))}
-          </div>
+            </GlowCard>
+          ))}
         </div>
       </div>
     </section>

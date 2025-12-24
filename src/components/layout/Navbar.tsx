@@ -18,9 +18,9 @@ export const Navbar = () => {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
         isScrolled
-          ? "py-3 glass border-b border-border"
+          ? "py-3 bg-background/80 backdrop-blur-xl border-b border-border/30"
           : "py-6 bg-transparent"
       )}
     >
@@ -29,29 +29,35 @@ export const Navbar = () => {
           {/* Logo */}
           <a
             href="#"
-            className="font-space font-bold text-xl text-foreground hover:text-primary transition-colors"
+            className="flex items-center gap-2"
           >
-            <span className="text-primary">&lt;</span>
-            NP
-            <span className="text-primary">/&gt;</span>
+            <div className="w-8 h-8 rounded-full bg-foreground flex items-center justify-center">
+              <span className="text-background font-bold text-sm">N</span>
+            </div>
           </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors link-underline"
-              >
-                {link.label}
-              </a>
-            ))}
+          {/* Desktop Navigation - Centered pill style */}
+          <div className="hidden md:flex items-center">
+            <div className="flex items-center gap-1 px-2 py-1.5 rounded-full bg-card/50 border border-border/30 backdrop-blur-sm">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="px-4 py-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-full hover:bg-muted/50"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Right side - Resume button */}
+          <div className="hidden md:flex items-center gap-4">
             <a
               href={personalInfo.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-4 px-4 py-2 text-sm font-medium font-mono bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-foreground hover:text-primary transition-colors"
             >
               Resume
             </a>
@@ -73,8 +79,8 @@ export const Navbar = () => {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 py-4 border-t border-border animate-fade-in">
-            <div className="flex flex-col gap-2">
+          <div className="md:hidden mt-4 py-4 border-t border-border/30 animate-fade-in">
+            <div className="flex flex-col gap-1">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
@@ -89,7 +95,7 @@ export const Navbar = () => {
                 href={personalInfo.resume}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 px-4 py-3 text-sm font-medium font-mono bg-primary text-primary-foreground rounded-lg text-center"
+                className="mt-2 px-4 py-3 text-sm font-medium bg-foreground text-background rounded-lg text-center"
               >
                 Resume
               </a>
