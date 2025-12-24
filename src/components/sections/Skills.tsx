@@ -1,5 +1,6 @@
 import { skills } from "@/data/portfolio-data";
 import { GlowCard } from "@/components/ui/GlowCard";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { Cpu, Code, Globe, Wrench, Sparkles } from "lucide-react";
 
 const categoryConfig = {
@@ -34,14 +35,14 @@ export const Skills = () => {
 
       <div className="section-container relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <ScrollReveal className="text-center mb-16">
           <h2 className="font-space font-bold text-4xl sm:text-5xl text-foreground mb-4">
-            Your Palette Financial
+            Technical Expertise
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Watch your skills grow in a thriving ecosystem of technologies
+            A comprehensive toolkit for building intelligent systems
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* Skills Grid - Bento Style */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -50,71 +51,70 @@ export const Skills = () => {
             const Icon = config.icon;
 
             return (
-              <GlowCard
-                key={category}
-                variant="glass"
-                glowColor="subtle"
-                className="animate-fade-in"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <div className="p-6">
-                  {/* Category Header */}
-                  <div className="flex items-center gap-2 mb-4">
-                    <Icon className="w-4 h-4 text-primary" />
-                    <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
-                      {config.title}
-                    </span>
-                  </div>
+              <ScrollReveal key={category} delay={index * 0.1}>
+                <GlowCard
+                  variant="glass"
+                  glowColor="subtle"
+                  className="h-full"
+                >
+                  <div className="p-6">
+                    {/* Category Header */}
+                    <div className="flex items-center gap-2 mb-4">
+                      <Icon className="w-4 h-4 text-primary" />
+                      <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
+                        {config.title}
+                      </span>
+                    </div>
 
-                  {/* Skills List */}
-                  <div className="space-y-2">
-                    {skillList.map((skill) => (
-                      <div
-                        key={skill.name}
-                        className="flex items-center gap-2 text-sm text-foreground"
-                      >
-                        <span className="w-1 h-1 rounded-full bg-primary/60" />
-                        {skill.name}
-                      </div>
-                    ))}
+                    {/* Skills List */}
+                    <div className="space-y-2">
+                      {skillList.map((skill) => (
+                        <div
+                          key={skill.name}
+                          className="flex items-center gap-2 text-sm text-foreground"
+                        >
+                          <span className="w-1 h-1 rounded-full bg-primary/60" />
+                          {skill.name}
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </GlowCard>
+                </GlowCard>
+              </ScrollReveal>
             );
           })}
         </div>
 
         {/* Current Focus - Large Card */}
-        <GlowCard variant="glass" className="mt-8">
-          <div className="p-8">
-            <div className="flex items-center gap-2 mb-6">
-              <Sparkles className="w-5 h-5 text-primary" />
-              <span className="font-space font-semibold text-foreground">Current Focus</span>
+        <ScrollReveal delay={0.4} className="mt-8">
+          <GlowCard variant="glass">
+            <div className="p-8">
+              <div className="flex items-center gap-2 mb-6">
+                <Sparkles className="w-5 h-5 text-primary" />
+                <span className="font-space font-semibold text-foreground">Current Focus</span>
+              </div>
+              
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-foreground/10 border border-foreground/20 text-foreground text-sm font-medium">
+                  <span className="w-2 h-2 rounded-full bg-primary pulse-live" />
+                  Model Context Protocol
+                </span>
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border/50 text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-colors cursor-default">
+                  AI Agents
+                </span>
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border/50 text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-colors cursor-default">
+                  LangChain
+                </span>
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border/50 text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-colors cursor-default">
+                  Deep Learning
+                </span>
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border/50 text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-colors cursor-default">
+                  NLP
+                </span>
+              </div>
             </div>
-            
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-foreground/10 border border-foreground/20 text-foreground text-sm font-medium">
-                <span className="w-2 h-2 rounded-full bg-primary pulse-live" />
-                Model Context Protocol
-              </span>
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border/50 text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-colors">
-                AI Agents
-              </span>
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border/50 text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-colors">
-                LangChain
-              </span>
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border/50 text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-colors">
-                Tokenized Trust
-              </span>
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border/50 text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-colors">
-                Deep Learning
-              </span>
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border/50 text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-colors">
-                NLP
-              </span>
-            </div>
-          </div>
-        </GlowCard>
+          </GlowCard>
+        </ScrollReveal>
       </div>
     </section>
   );
