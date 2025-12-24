@@ -1,45 +1,50 @@
 import { skills } from "@/data/portfolio-data";
 import { GlowCard } from "@/components/ui/GlowCard";
-import { Cpu, Code, Globe, Wrench } from "lucide-react";
+import { Cpu, Code, Globe, Wrench, Sparkles } from "lucide-react";
 
 const categoryConfig = {
   languages: {
     icon: Code,
     title: "Languages",
-    color: "primary" as const,
   },
   ml: {
     icon: Cpu,
     title: "ML & AI",
-    color: "secondary" as const,
   },
   web: {
     icon: Globe,
-    title: "Web Development",
-    color: "accent" as const,
+    title: "Web Dev",
   },
   tools: {
     icon: Wrench,
-    title: "Tools & DevOps",
-    color: "primary" as const,
+    title: "Tools",
   },
 };
 
 export const Skills = () => {
   return (
-    <section id="skills" className="py-24 relative">
-      <div className="section-container">
+    <section id="skills" className="py-32 relative">
+      {/* Section glow */}
+      <div className="absolute bottom-0 left-1/4 w-[500px] h-[400px] rounded-full opacity-20 pointer-events-none"
+        style={{
+          background: 'radial-gradient(ellipse at center, hsla(160, 40%, 50%, 0.3) 0%, transparent 70%)',
+          filter: 'blur(80px)',
+        }}
+      />
+
+      <div className="section-container relative z-10">
         {/* Section Header */}
-        <div className="flex items-center gap-4 mb-12">
-          <Cpu className="w-6 h-6 text-primary" />
-          <h2 className="font-space font-bold text-3xl sm:text-4xl text-foreground">
-            Tech Stack
+        <div className="text-center mb-16">
+          <h2 className="font-space font-bold text-4xl sm:text-5xl text-foreground mb-4">
+            Your Palette Financial
           </h2>
-          <div className="flex-grow h-px bg-border" />
+          <p className="text-muted-foreground max-w-xl mx-auto">
+            Watch your skills grow in a thriving ecosystem of technologies
+          </p>
         </div>
 
-        {/* Skills Grid */}
-        <div className="grid md:grid-cols-2 gap-6">
+        {/* Skills Grid - Bento Style */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {Object.entries(skills).map(([category, skillList], index) => {
             const config = categoryConfig[category as keyof typeof categoryConfig];
             const Icon = config.icon;
@@ -47,30 +52,30 @@ export const Skills = () => {
             return (
               <GlowCard
                 key={category}
-                glowColor={config.color}
+                variant="glass"
+                glowColor="subtle"
                 className="animate-fade-in"
-                style={{ animationDelay: `${index * 0.1}s` } as React.CSSProperties}
+                style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <div className="p-6">
                   {/* Category Header */}
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-2 rounded-lg bg-muted/50">
-                      <Icon className="w-5 h-5 text-primary" />
-                    </div>
-                    <h3 className="font-space font-semibold text-lg text-foreground">
+                  <div className="flex items-center gap-2 mb-4">
+                    <Icon className="w-4 h-4 text-primary" />
+                    <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
                       {config.title}
-                    </h3>
+                    </span>
                   </div>
 
                   {/* Skills List */}
-                  <div className="flex flex-wrap gap-2">
+                  <div className="space-y-2">
                     {skillList.map((skill) => (
-                      <span
+                      <div
                         key={skill.name}
-                        className="tech-badge"
+                        className="flex items-center gap-2 text-sm text-foreground"
                       >
+                        <span className="w-1 h-1 rounded-full bg-primary/60" />
                         {skill.name}
-                      </span>
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -79,30 +84,37 @@ export const Skills = () => {
           })}
         </div>
 
-        {/* Special Focus */}
-        <div className="mt-8">
-          <GlowCard glowColor="secondary">
-            <div className="p-6 text-center">
-              <h3 className="font-space font-semibold text-lg text-foreground mb-3">
-                Current Focus
-              </h3>
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium">
-                  <span className="w-2 h-2 rounded-full bg-primary pulse-live" />
-                  Model Context Protocol (MCP)
-                </span>
-                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-secondary/30 bg-secondary/10 text-secondary text-sm font-medium">
-                  <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
-                  AI Agents
-                </span>
-                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/30 bg-accent/10 text-accent text-sm font-medium">
-                  <span className="w-2 h-2 rounded-full bg-accent" />
-                  LangChain
-                </span>
-              </div>
+        {/* Current Focus - Large Card */}
+        <GlowCard variant="glass" className="mt-8">
+          <div className="p-8">
+            <div className="flex items-center gap-2 mb-6">
+              <Sparkles className="w-5 h-5 text-primary" />
+              <span className="font-space font-semibold text-foreground">Current Focus</span>
             </div>
-          </GlowCard>
-        </div>
+            
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-foreground/10 border border-foreground/20 text-foreground text-sm font-medium">
+                <span className="w-2 h-2 rounded-full bg-primary pulse-live" />
+                Model Context Protocol
+              </span>
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border/50 text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-colors">
+                AI Agents
+              </span>
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border/50 text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-colors">
+                LangChain
+              </span>
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border/50 text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-colors">
+                Tokenized Trust
+              </span>
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border/50 text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-colors">
+                Deep Learning
+              </span>
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border/50 text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-colors">
+                NLP
+              </span>
+            </div>
+          </div>
+        </GlowCard>
       </div>
     </section>
   );
