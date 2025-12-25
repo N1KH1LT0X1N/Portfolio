@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utils";
-import { CSSProperties, ReactNode } from "react";
+import { CSSProperties } from "react";
 
-interface GlowCardProps {
-  children: ReactNode;
+interface WhiplashCardProps {
+  children: React.ReactNode;
   className?: string;
   style?: CSSProperties;
   variant?: "default" | "accent" | "featured";
@@ -13,7 +13,7 @@ export const GlowCard = ({
   className,
   style,
   variant = "default",
-}: GlowCardProps) => {
+}: WhiplashCardProps) => {
   const variants = {
     default: "bg-card border-border hover:border-primary/30",
     accent: "bg-card border-border hover:border-primary/50",
@@ -31,7 +31,7 @@ export const GlowCard = ({
       style={style}
     >
       {/* Red left accent line */}
-      <div
+      <div 
         className={cn(
           "absolute left-0 top-0 bottom-0 w-0.5 bg-primary transition-opacity duration-150",
           variant === "featured" ? "opacity-100" : "opacity-0 group-hover:opacity-100"

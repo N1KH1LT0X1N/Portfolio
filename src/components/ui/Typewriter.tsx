@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState, useEffect } from "react";
 
 interface TypewriterProps {
   words: string[];
@@ -19,47 +19,32 @@ export const Typewriter = ({
   const [currentText, setCurrentText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const stepTimerRef = useRef<number | null>(null);
-  const pauseTimerRef = useRef<number | null>(null);
-
   useEffect(() => {
-    const currentWord = words[currentWordIndex] ?? "";
+    const currentWord = words[currentWordIndex];
 
-    const clearTimers = () => {
-      if (stepTimerRef.current) window.clearTimeout(stepTimerRef.current);
-      if (pauseTimerRef.current) window.clearTimeout(pauseTimerRef.current);
-      stepTimerRef.current = null;
-      pauseTimerRef.current = null;
-    };
-
-    clearTimers();
-
-    // Finished typing: pause, then start deleting
-    if (!isDeleting && currentText === currentWord) {
-      pauseTimerRef.current = window.setTimeout(() => {
-        setIsDeleting(true);
-      }, pauseDuration);
-      return clearTimers;
-    }
-
-    // Finished deleting: move to next word
-    if (isDeleting && currentText.length === 0) {
-      setIsDeleting(false);
-      setCurrentWordIndex((prev) => (prev + 1) % words.length);
-      return clearTimers;
-    }
-
-    // Regular typing/deleting step
-    stepTimerRef.current = window.setTimeout(() => {
+    const timeout = setTimeout(() => {
       if (!isDeleting) {
-        setCurrentText(currentWord.slice(0, currentText.length + 1));
+        // Typing
+        if (currentText.length < currentWord.length) {
+          setCurrentText(currentWord.slice(0, currentText.length + 1));
+        } else {
+          // Finished typing, pause then start deleting
+          setTimeout(() => setIsDeleting(true), pauseDuration);
+        }
       } else {
-        setCurrentText(currentWord.slice(0, Math.max(0, currentText.length - 1)));
+        // Deleting
+        if (currentText.length > 0) {
+          setCurrentText(currentWord.slice(0, currentText.length - 1));
+        } else {
+          // Finished deleting, move to next word
+          setIsDeleting(false);
+          setCurrentWordIndex((prev) => (prev + 1) % words.length);
+        }
       }
     }, isDeleting ? deletingSpeed : typingSpeed);
 
-    return clearTimers;
-  }, [currentText, currentWordIndex, deletingSpeed, isDeleting, pauseDuration, typingSpeed, words]);
+    return () => clearTimeout(timeout);
+  }, [currentText, isDeleting, currentWordIndex, words, typingSpeed, deletingSpeed, pauseDuration]);
 
   return (
     <span className={className}>
