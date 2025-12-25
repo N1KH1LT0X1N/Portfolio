@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { Typewriter } from "@/components/ui/Typewriter";
 import heroBg from "@/assets/hero-bg.jpg";
+import { FluidBlob } from "@/components/ui/FluidBlob";
+import { FlowingWaves } from "@/components/ui/FlowingWaves";
 
 export const Hero = () => {
   const [scrollY, setScrollY] = useState(0);
@@ -61,6 +63,12 @@ export const Hero = () => {
           backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
         }}
       />
+
+      {/* 3D Fluid Blob */}
+      <FluidBlob />
+      
+      {/* Flowing Waves at bottom */}
+      <FlowingWaves />
 
       {/* Main content - centered */}
       <div className="flex-1 flex items-center justify-center relative z-10">
