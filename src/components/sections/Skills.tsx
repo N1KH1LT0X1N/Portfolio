@@ -64,12 +64,13 @@ export const Skills = () => {
 
                     {/* Skills List */}
                     <div className="space-y-2">
-                      {skillList.map((skill) => (
+                      {skillList.map((skill, skillIndex) => (
                         <div
                           key={skill.name}
-                          className="flex items-center gap-2 text-sm text-foreground"
+                          className="flex items-center gap-2 text-sm text-foreground group/skill hover:text-primary transition-colors duration-150 cursor-default"
+                          style={{ transitionDelay: `${skillIndex * 25}ms` }}
                         >
-                          <span className="w-1 h-1 rounded-full bg-primary" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-primary group-hover/skill:scale-125 transition-transform duration-150" />
                           {skill.name}
                         </div>
                       ))}

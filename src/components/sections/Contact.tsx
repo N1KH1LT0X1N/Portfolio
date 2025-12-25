@@ -37,8 +37,8 @@ export const Contact = () => {
                 <GlowCard>
                   <div className="p-6 flex items-center justify-between">
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded bg-primary/10 flex items-center justify-center border border-primary/20">
-                        <Mail className="w-5 h-5 text-primary" />
+                      <div className="w-12 h-12 rounded bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:bg-primary/20 group-hover:border-primary/40 transition-all duration-200">
+                        <Mail className="w-5 h-5 text-primary group-hover:scale-110 transition-transform duration-200" />
                       </div>
                       <div>
                         <p className="text-xs text-muted-foreground mb-1 uppercase tracking-widest font-mono">Email</p>
@@ -47,7 +47,7 @@ export const Contact = () => {
                         </p>
                       </div>
                     </div>
-                    <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                    <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200" />
                   </div>
                 </GlowCard>
               </a>
@@ -128,14 +128,31 @@ export const Contact = () => {
           {/* Status Banner */}
           <ScrollReveal delay={0.3} className="mt-8">
             <GlowCard variant="featured">
-              <div className="p-6 text-center">
-                <div className="inline-flex items-center gap-3 mb-4">
-                  <span className="w-2 h-2 rounded-full bg-primary pulse-live" />
-                  <span className="font-bebas text-xl text-foreground tracking-wide">AVAILABLE FOR OPPORTUNITIES</span>
+              <div className="p-8 text-center relative overflow-hidden">
+                {/* Animated gradient background */}
+                <div 
+                  className="absolute inset-0 opacity-30"
+                  style={{
+                    background: 'radial-gradient(ellipse at 30% 50%, hsl(var(--primary) / 0.15) 0%, transparent 50%), radial-gradient(ellipse at 70% 50%, hsl(var(--secondary) / 0.1) 0%, transparent 50%)',
+                  }}
+                />
+                
+                <div className="relative z-10">
+                  <div className="inline-flex items-center gap-3 mb-4">
+                    <span className="w-2 h-2 rounded-full bg-primary pulse-live" />
+                    <span className="font-bebas text-2xl text-foreground tracking-wide">AVAILABLE FOR OPPORTUNITIES</span>
+                  </div>
+                  <p className="text-sm text-muted-foreground max-w-md mx-auto mb-6">
+                    Currently seeking ML Dev roles. Open to full-time positions, internships, and exciting collaborations.
+                  </p>
+                  <a
+                    href={`mailto:${personalInfo.email}`}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-all duration-200 hover:shadow-[0_0_30px_-5px_hsl(var(--primary)/0.5)]"
+                  >
+                    <Mail className="w-4 h-4" />
+                    Let's Connect
+                  </a>
                 </div>
-                <p className="text-sm text-muted-foreground max-w-md mx-auto">
-                  Currently seeking ML Dev roles. Open to full-time positions, internships, and exciting collaborations.
-                </p>
               </div>
             </GlowCard>
           </ScrollReveal>

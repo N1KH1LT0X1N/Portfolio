@@ -48,10 +48,12 @@ export const Navbar = () => {
               <a
                 key={link.href}
                 href={link.href}
-                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors relative group"
+                className="relative px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors group"
               >
                 {link.label}
-                <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
+                <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
+                {/* Hover glow */}
+                <span className="absolute inset-0 rounded bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 -z-10" />
               </a>
             ))}
           </div>
@@ -62,7 +64,7 @@ export const Navbar = () => {
               href={personalInfo.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 text-sm font-medium text-foreground border border-primary/30 rounded hover:bg-primary hover:text-primary-foreground transition-colors"
+              className="px-4 py-2 text-sm font-medium text-foreground border border-primary/30 rounded hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200 hover:shadow-[0_0_20px_-5px_hsl(var(--primary)/0.4)]"
             >
               RESUME
             </a>
