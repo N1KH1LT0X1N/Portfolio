@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 
 interface Particle {
   id: number;
@@ -15,14 +15,22 @@ export const CustomCursor = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
   const [particles, setParticles] = useState<Particle[]>([]);
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const particleIdRef = useRef(0);
+
+  // Detect touch device on mount
+  useEffect(() => {
+    setIsTouchDevice('ontouchstart' in window || navigator.maxTouchPoints > 0);
+  }, []);
 
   const createParticles = useCallback((x: number, y: number) => {
     const newParticles: Particle[] = [];
     const particleCount = 8;
 
     for (let i = 0; i < particleCount; i++) {
+      particleIdRef.current += 1;
       newParticles.push({
-        id: Date.now() + i,
+        id: particleIdRef.current,
         x,
         y,
         angle: (Math.PI * 2 * i) / particleCount + Math.random() * 0.5,
@@ -116,7 +124,7 @@ export const CustomCursor = () => {
   }, [particles.length]);
 
   // Hide on touch devices
-  if (typeof window !== "undefined" && "ontouchstart" in window) {
+  if (isTouchDevice) {
     return null;
   }
 

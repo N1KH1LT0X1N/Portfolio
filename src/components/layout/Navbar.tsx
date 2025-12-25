@@ -8,11 +8,17 @@ export const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
+    const container = document.querySelector('.snap-y');
+    
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      const scrollTop = container ? container.scrollTop : window.scrollY;
+      setIsScrolled(scrollTop > 50);
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    
+    const target = container || window;
+    target.addEventListener("scroll", handleScroll);
+    handleScroll(); // Check initial state
+    return () => target.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
