@@ -9,22 +9,22 @@ export const useKeyboardNavigation = ({
   totalSections,
   containerSelector = ".snap-y",
 }: UseKeyboardNavigationOptions) => {
-  const getSections = useCallback(() => {
-    const container = document.querySelector(containerSelector);
-    if (!container) return [];
-    return Array.from(container.querySelectorAll('.snap-start'));
-  }, [containerSelector]);
-
   const scrollToSection = useCallback((index: number) => {
-    const sections = getSections();
+    const container = document.querySelector(containerSelector);
+    if (!container) return;
+    
+    const sections = Array.from(container.querySelectorAll('.snap-start'));
     if (sections.length === 0) return;
     
     const targetIndex = Math.max(0, Math.min(index, sections.length - 1));
     sections[targetIndex]?.scrollIntoView({ behavior: "smooth" });
-  }, [getSections]);
+  }, [containerSelector]);
 
   const getCurrentSection = useCallback(() => {
-    const sections = getSections();
+    const container = document.querySelector(containerSelector);
+    if (!container) return 0;
+    
+    const sections = Array.from(container.querySelectorAll('.snap-start'));
     if (sections.length === 0) return 0;
     
     // Find the section that's most visible in viewport
@@ -41,7 +41,7 @@ export const useKeyboardNavigation = ({
     });
     
     return closestIndex;
-  }, [getSections]);
+  }, [containerSelector]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
