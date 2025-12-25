@@ -1,20 +1,24 @@
 import { ArrowDown, Github, Linkedin } from "lucide-react";
 import { personalInfo, stats } from "@/data/portfolio-data";
 import { Button } from "@/components/ui/button";
+import heroBg from "@/assets/hero-bg.jpg";
 
 export const Hero = () => {
   return (
     <section className="relative min-h-screen flex flex-col pt-20 overflow-hidden">
-      {/* Dark background with spotlight from top */}
-      <div className="absolute inset-0 z-0 bg-background" />
-      
-      {/* Amber spotlight from above - cinematic lighting */}
+      {/* Hero background image */}
       <div 
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[80%] pointer-events-none z-0"
+        className="absolute inset-0 z-0"
         style={{
-          background: 'radial-gradient(ellipse 80% 50% at 50% 0%, hsla(35, 60%, 50%, 0.12) 0%, transparent 60%)',
+          backgroundImage: `url(${heroBg})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center top',
+          opacity: 0.7,
         }}
       />
+      
+      {/* Dark overlay for text readability */}
+      <div className="absolute inset-0 z-0 bg-gradient-to-b from-background/40 via-background/60 to-background" />
 
       {/* Subtle red accent glow */}
       <div 
