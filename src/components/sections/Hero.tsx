@@ -72,21 +72,24 @@ export const Hero = () => {
         <div className="section-container">
           <div className="max-w-4xl mx-auto text-center">
             {/* Status badge - minimal */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 mb-8 animate-snap-in">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 mb-8 animate-snap-in backdrop-blur-sm">
               <span className="w-2 h-2 rounded-full bg-primary pulse-live" />
               <span className="text-sm font-medium text-foreground/90 tracking-wide">
                 Open to Opportunities
               </span>
             </div>
 
-            {/* Main headline - MASSIVE condensed type */}
-            <h1 className="font-bebas text-7xl sm:text-8xl md:text-9xl lg:text-[10rem] mb-6 animate-snap-in stagger-1 tracking-wider leading-none">
-              <span className="text-foreground">{personalInfo.name.split(' ')[0].toUpperCase()}</span>
-              <br />
-              <span className="text-primary">{personalInfo.name.split(' ').slice(1).join(' ').toUpperCase()}</span>
+            {/* Main headline - MASSIVE condensed type with reveal effect */}
+            <h1 className="font-bebas text-7xl sm:text-8xl md:text-9xl lg:text-[10rem] mb-6 tracking-wider leading-none overflow-hidden">
+              <span className="block animate-text-reveal text-foreground" style={{ animationDelay: '0.1s' }}>
+                {personalInfo.name.split(' ')[0].toUpperCase()}
+              </span>
+              <span className="block animate-text-reveal text-primary" style={{ animationDelay: '0.2s' }}>
+                {personalInfo.name.split(' ').slice(1).join(' ').toUpperCase()}
+              </span>
             </h1>
 
-            {/* Tagline - typewriter effect */}
+            {/* Tagline - typewriter effect with shimmer */}
             <p className="font-bebas text-xl md:text-2xl text-muted-foreground tracking-[0.2em] mb-4 animate-snap-in stagger-2 h-8">
               <Typewriter 
                 words={["RELENTLESS · PRECISE · DRIVEN", "INNOVATOR · BUILDER · LEADER", "CODE · CREATE · CONQUER"]}
@@ -101,12 +104,12 @@ export const Hero = () => {
               {personalInfo.title}
             </p>
 
-            {/* CTAs - stark contrast */}
+            {/* CTAs - stark contrast with better hover */}
             <div className="flex flex-wrap items-center justify-center gap-4 animate-snap-in stagger-4">
               <Button
                 asChild
                 size="lg"
-                className="font-medium rounded bg-primary text-primary-foreground hover:bg-primary/90 px-8 h-12 tracking-wide"
+                className="font-medium rounded bg-primary text-primary-foreground hover:bg-primary/90 px-8 h-12 tracking-wide hover:shadow-[0_0_30px_-5px_hsl(var(--primary)/0.5)] transition-all duration-200"
               >
                 <a href="#projects">
                   VIEW PROJECTS
@@ -116,7 +119,7 @@ export const Hero = () => {
                 asChild
                 variant="outline"
                 size="lg"
-                className="font-medium rounded border-foreground/30 text-foreground hover:border-primary hover:text-primary px-8 h-12 tracking-wide"
+                className="font-medium rounded border-foreground/30 text-foreground hover:border-primary hover:text-primary px-8 h-12 tracking-wide hover:shadow-[0_0_20px_-5px_hsl(var(--primary)/0.3)] transition-all duration-200"
               >
                 <a href="#about">
                   ABOUT ME
