@@ -12,8 +12,11 @@ import { Contact } from "@/components/sections/Contact";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { BackToTop } from "@/components/ui/BackToTop";
+import { useKeyboardNavigation } from "@/hooks/useKeyboardNavigation";
 
 const Index = () => {
+  // Enable keyboard navigation (arrow keys, Home, End)
+  useKeyboardNavigation({ totalSections: 9 });
   return (
     <div className="relative min-h-screen snap-y snap-mandatory overflow-y-auto h-screen scroll-smooth">
       {/* Animated Neural Grid Background */}

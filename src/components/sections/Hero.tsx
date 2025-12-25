@@ -2,6 +2,7 @@ import { ArrowDown, Github, Linkedin } from "lucide-react";
 import { personalInfo, stats } from "@/data/portfolio-data";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
+import { Typewriter } from "@/components/ui/Typewriter";
 import heroBg from "@/assets/hero-bg.jpg";
 
 export const Hero = () => {
@@ -80,9 +81,14 @@ export const Hero = () => {
               <span className="text-primary">{personalInfo.name.split(' ').slice(1).join(' ').toUpperCase()}</span>
             </h1>
 
-            {/* Tagline - sharp, intense */}
-            <p className="font-bebas text-xl md:text-2xl text-muted-foreground tracking-[0.2em] mb-4 animate-snap-in stagger-2">
-              RELENTLESS · PRECISE · DRIVEN
+            {/* Tagline - typewriter effect */}
+            <p className="font-bebas text-xl md:text-2xl text-muted-foreground tracking-[0.2em] mb-4 animate-snap-in stagger-2 h-8">
+              <Typewriter 
+                words={["RELENTLESS · PRECISE · DRIVEN", "INNOVATOR · BUILDER · LEADER", "CODE · CREATE · CONQUER"]}
+                typingSpeed={80}
+                deletingSpeed={40}
+                pauseDuration={3000}
+              />
             </p>
 
             {/* Subtitle */}
