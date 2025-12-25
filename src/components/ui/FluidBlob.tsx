@@ -1,12 +1,17 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { MeshDistortMaterial, Sphere } from "@react-three/drei";
+import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
 import { useRef, useState, useEffect, useMemo } from "react";
 import * as THREE from "three";
 
-const AnimatedBlob = () => {
+interface AnimatedBlobProps {
+  scrollProgress: number;
+}
+
+const AnimatedBlob = ({ scrollProgress }: AnimatedBlobProps) => {
   const meshRef = useRef<THREE.Mesh>(null);
+  const materialRef = useRef<any>(null);
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
-  const { viewport } = useThree();
   
   // Track mouse position
   useEffect(() => {
@@ -26,6 +31,12 @@ const AnimatedBlob = () => {
     
     const time = state.clock.getElapsedTime();
     
+    // Scale based on scroll (shrinks as you scroll down)
+    const targetScale = Math.max(0.3, 1 - scrollProgress * 0.7);
+    meshRef.current.scale.setScalar(
+      THREE.MathUtils.lerp(meshRef.current.scale.x, targetScale, 0.1)
+    );
+    
     // Smooth blob rotation based on mouse
     meshRef.current.rotation.x = THREE.MathUtils.lerp(
       meshRef.current.rotation.x,
@@ -41,11 +52,21 @@ const AnimatedBlob = () => {
     // Subtle floating animation
     meshRef.current.position.y = Math.sin(time * 0.5) * 0.15;
     meshRef.current.position.x = Math.cos(time * 0.3) * 0.1;
+    
+    // Update material opacity based on scroll
+    if (materialRef.current) {
+      materialRef.current.opacity = THREE.MathUtils.lerp(
+        materialRef.current.opacity,
+        Math.max(0.2, 1 - scrollProgress * 0.8),
+        0.1
+      );
+    }
   });
 
   return (
     <Sphere ref={meshRef} args={[1.8, 128, 128]} position={[0, 0, 0]}>
       <MeshDistortMaterial
+        ref={materialRef}
         color="#c0102e"
         attach="material"
         distort={0.4}
@@ -53,7 +74,9 @@ const AnimatedBlob = () => {
         roughness={0.2}
         metalness={0.8}
         emissive="#7a0a1d"
-        emissiveIntensity={0.3}
+        emissiveIntensity={0.4}
+        transparent
+        opacity={1}
       />
     </Sphere>
   );
@@ -63,13 +86,13 @@ const Lights = () => {
   return (
     <>
       <ambientLight intensity={0.2} />
-      <pointLight position={[10, 10, 10]} color="#ff6b6b" intensity={1} />
+      <pointLight position={[10, 10, 10]} color="#ff6b6b" intensity={1.2} />
       <pointLight position={[-10, -10, -5]} color="#d4a574" intensity={0.8} />
       <spotLight
         position={[0, 5, 5]}
         angle={0.3}
         penumbra={1}
-        intensity={1.5}
+        intensity={2}
         color="#ff4757"
         castShadow
       />
@@ -78,8 +101,11 @@ const Lights = () => {
   );
 };
 
-// Floating particles around the blob
-const Particles = () => {
+interface ParticlesProps {
+  scrollProgress: number;
+}
+
+const Particles = ({ scrollProgress }: ParticlesProps) => {
   const particlesRef = useRef<THREE.Points>(null);
   
   const particles = useMemo(() => {
@@ -101,9 +127,19 @@ const Particles = () => {
 
   useFrame((state) => {
     if (!particlesRef.current) return;
-    particlesRef.current.rotation.y = state.clock.getElapsedTime() * 0.05;
-    particlesRef.current.rotation.x = state.clock.getElapsedTime() * 0.03;
+    
+    const time = state.clock.getElapsedTime();
+    particlesRef.current.rotation.y = time * 0.05;
+    particlesRef.current.rotation.x = time * 0.03;
+    
+    // Scale particles with scroll
+    const targetScale = Math.max(0.3, 1 - scrollProgress * 0.6);
+    particlesRef.current.scale.setScalar(
+      THREE.MathUtils.lerp(particlesRef.current.scale.x, targetScale, 0.1)
+    );
   });
+
+  const opacity = Math.max(0.1, 0.6 - scrollProgress * 0.5);
 
   return (
     <points ref={particlesRef}>
@@ -119,15 +155,30 @@ const Particles = () => {
         size={0.03}
         color="#ff6b6b"
         transparent
-        opacity={0.6}
+        opacity={opacity}
         sizeAttenuation
       />
     </points>
   );
 };
 
+const PostProcessing = () => {
+  return (
+    <EffectComposer>
+      <Bloom
+        intensity={1.2}
+        luminanceThreshold={0.2}
+        luminanceSmoothing={0.9}
+        mipmapBlur
+      />
+      <Vignette eskil={false} offset={0.1} darkness={0.4} />
+    </EffectComposer>
+  );
+};
+
 export const FluidBlob = () => {
   const [isVisible, setIsVisible] = useState(true);
+  const [scrollProgress, setScrollProgress] = useState(0);
   
   // Check for reduced motion preference
   useEffect(() => {
@@ -137,10 +188,27 @@ export const FluidBlob = () => {
     }
   }, []);
 
+  // Track scroll progress (0 to 1 over first viewport height)
+  useEffect(() => {
+    const handleScroll = () => {
+      const progress = Math.min(1, window.scrollY / window.innerHeight);
+      setScrollProgress(progress);
+    };
+    
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   if (!isVisible) return null;
 
+  // Fade out the entire canvas container based on scroll
+  const containerOpacity = Math.max(0, 1 - scrollProgress * 1.2);
+
   return (
-    <div className="absolute inset-0 z-[1] pointer-events-none">
+    <div 
+      className="absolute inset-0 z-[1] pointer-events-none transition-opacity duration-300"
+      style={{ opacity: containerOpacity }}
+    >
       <Canvas
         camera={{ position: [0, 0, 5], fov: 45 }}
         dpr={[1, 2]}
@@ -148,8 +216,9 @@ export const FluidBlob = () => {
         style={{ background: "transparent" }}
       >
         <Lights />
-        <AnimatedBlob />
-        <Particles />
+        <AnimatedBlob scrollProgress={scrollProgress} />
+        <Particles scrollProgress={scrollProgress} />
+        <PostProcessing />
       </Canvas>
     </div>
   );
