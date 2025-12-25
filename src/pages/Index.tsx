@@ -11,6 +11,7 @@ import { Achievements } from "@/components/sections/Achievements";
 import { Contact } from "@/components/sections/Contact";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { BackToTop } from "@/components/ui/BackToTop";
 
 const Index = () => {
   return (
@@ -21,8 +22,11 @@ const Index = () => {
       {/* Navigation */}
       <Navbar />
 
-      {/* Scroll Progress Indicator */}
+      {/* Scroll Progress & Section Navigation */}
       <ScrollProgress />
+
+      {/* Back to Top Button */}
+      <BackToTop />
 
       {/* Main Content */}
       <main className="relative z-10">
