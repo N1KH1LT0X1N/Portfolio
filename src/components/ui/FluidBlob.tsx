@@ -12,9 +12,6 @@ const AnimatedBlob = ({ scrollProgress }: AnimatedBlobProps) => {
   const meshRef = useRef<THREE.Mesh>(null);
   const materialRef = useRef<any>(null);
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
-  const [pulseScale, setPulseScale] = useState(1);
-  const [isClicked, setIsClicked] = useState(false);
-  const startTime = useRef(Date.now());
   
   // Track mouse position
   useEffect(() => {
@@ -29,73 +26,13 @@ const AnimatedBlob = ({ scrollProgress }: AnimatedBlobProps) => {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
-  // Handle click pulse effect
-  useEffect(() => {
-    const handleClick = () => {
-      setIsClicked(true);
-      setPulseScale(1.3);
-      
-      // Ripple decay
-      const decay = () => {
-        setPulseScale(prev => {
-          const next = prev - 0.02;
-          if (next <= 1) {
-            setIsClicked(false);
-            return 1;
-          }
-          requestAnimationFrame(decay);
-          return next;
-        });
-      };
-      requestAnimationFrame(decay);
-    };
-    
-    window.addEventListener("click", handleClick);
-    return () => window.removeEventListener("click", handleClick);
-  }, []);
-
-  // Calculate dynamic color based on mouse position and time
-  const getDynamicColor = (time: number) => {
-    // Base hue shifts based on mouse position (0-360)
-    const mouseInfluence = (mouse.x + 1) * 0.5; // 0 to 1
-    const timeInfluence = Math.sin(time * 0.2) * 0.5 + 0.5; // 0 to 1
-    
-    // Hue range: crimson (0) to magenta (320) to amber (45)
-    const baseHue = 350; // Crimson base
-    const hueShift = mouseInfluence * 60 + timeInfluence * 30; // Shift up to 90 degrees
-    const finalHue = (baseHue + hueShift) % 360;
-    
-    // Convert HSL to RGB for Three.js
-    const h = finalHue / 360;
-    const s = 0.85;
-    const l = 0.35 + timeInfluence * 0.1;
-    
-    return new THREE.Color().setHSL(h, s, l);
-  };
-
-  const getEmissiveColor = (time: number) => {
-    const mouseInfluence = (mouse.x + 1) * 0.5;
-    const timeInfluence = Math.sin(time * 0.15) * 0.5 + 0.5;
-    
-    const baseHue = 350;
-    const hueShift = mouseInfluence * 40 + timeInfluence * 20;
-    const finalHue = (baseHue + hueShift) % 360;
-    
-    const h = finalHue / 360;
-    const s = 0.9;
-    const l = 0.2 + timeInfluence * 0.1;
-    
-    return new THREE.Color().setHSL(h, s, l);
-  };
-
   useFrame((state) => {
     if (!meshRef.current) return;
     
     const time = state.clock.getElapsedTime();
     
-    // Scale based on scroll (shrinks as you scroll down) + pulse effect
-    const baseScale = Math.max(0.3, 1 - scrollProgress * 0.7);
-    const targetScale = baseScale * pulseScale;
+    // Scale based on scroll (shrinks as you scroll down)
+    const targetScale = Math.max(0.3, 1 - scrollProgress * 0.7);
     meshRef.current.scale.setScalar(
       THREE.MathUtils.lerp(meshRef.current.scale.x, targetScale, 0.1)
     );
@@ -116,32 +53,13 @@ const AnimatedBlob = ({ scrollProgress }: AnimatedBlobProps) => {
     meshRef.current.position.y = Math.sin(time * 0.5) * 0.15;
     meshRef.current.position.x = Math.cos(time * 0.3) * 0.1;
     
-    // Update material color and opacity based on scroll
+    // Update material opacity based on scroll
     if (materialRef.current) {
       materialRef.current.opacity = THREE.MathUtils.lerp(
         materialRef.current.opacity,
         Math.max(0.2, 1 - scrollProgress * 0.8),
         0.1
       );
-      
-      // Dynamic color shifting
-      materialRef.current.color = getDynamicColor(time);
-      materialRef.current.emissive = getEmissiveColor(time);
-      
-      // Boost emissive on click
-      if (isClicked) {
-        materialRef.current.emissiveIntensity = THREE.MathUtils.lerp(
-          materialRef.current.emissiveIntensity,
-          1.2,
-          0.3
-        );
-      } else {
-        materialRef.current.emissiveIntensity = THREE.MathUtils.lerp(
-          materialRef.current.emissiveIntensity,
-          0.4,
-          0.05
-        );
-      }
     }
   });
 
