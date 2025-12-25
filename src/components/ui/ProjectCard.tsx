@@ -9,7 +9,7 @@ interface ProjectCardProps {
 
 export const ProjectCard = ({ project }: ProjectCardProps) => {
   return (
-    <GlowCard variant="glass" className="h-full group">
+    <GlowCard className="h-full group">
       <div className="p-6 flex flex-col h-full">
         {/* Header */}
         <div className="flex items-start justify-between mb-4">
@@ -17,8 +17,8 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
             <div className="flex items-center gap-2 mb-2">
               <StatusBadge status={project.status} />
             </div>
-            <h3 className="font-space font-semibold text-lg text-foreground group-hover:text-primary transition-colors">
-              {project.title}
+            <h3 className="font-bebas text-xl text-foreground tracking-wide group-hover:text-primary transition-colors">
+              {project.title.toUpperCase()}
             </h3>
           </div>
           {project.github && (
@@ -26,7 +26,7 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-full bg-muted/50 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+              className="p-2 rounded bg-muted/50 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
             >
               <ArrowUpRight className="w-4 h-4" />
             </a>
@@ -43,7 +43,7 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
           {project.tech.map((tech) => (
             <span 
               key={tech} 
-              className="px-2.5 py-1 rounded-full text-xs font-medium bg-muted/50 text-muted-foreground border border-border/30"
+              className="px-2.5 py-1 rounded text-xs font-medium bg-muted/50 text-muted-foreground border border-border hover:border-primary/30 hover:text-primary transition-colors"
             >
               {tech}
             </span>
@@ -51,13 +51,13 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
         </div>
 
         {/* Links */}
-        <div className="flex items-center gap-3 pt-4 border-t border-border/30">
+        <div className="flex items-center gap-3 pt-4 border-t border-border">
           {project.github && (
             <a
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors"
             >
               <Github className="w-4 h-4" />
               <span>Source</span>
@@ -68,7 +68,7 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
               href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors"
             >
               <ExternalLink className="w-4 h-4" />
               <span>Demo</span>

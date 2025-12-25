@@ -1,149 +1,115 @@
-import { ArrowDown, Github, Linkedin, Sparkles, Triangle, Hexagon } from "lucide-react";
+import { ArrowDown, Github, Linkedin } from "lucide-react";
 import { personalInfo, stats } from "@/data/portfolio-data";
 import { Button } from "@/components/ui/button";
-import { FloatingNode } from "@/components/ui/FloatingNode";
-import heroBg from "@/assets/hero-bg.jpg";
 
 export const Hero = () => {
   return (
-    <section className="relative min-h-screen flex flex-col pt-20 overflow-hidden">
-      {/* Hero background image */}
+    <section className="relative min-h-screen flex flex-col pt-20 overflow-hidden film-grain">
+      {/* Dark background with spotlight from top */}
+      <div className="absolute inset-0 z-0 bg-background" />
+      
+      {/* Amber spotlight from above - cinematic lighting */}
       <div 
-        className="absolute inset-0 z-0"
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[80%] pointer-events-none z-0"
         style={{
-          backgroundImage: `url(${heroBg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          opacity: 0.7,
+          background: 'radial-gradient(ellipse 80% 50% at 50% 0%, hsla(35, 60%, 50%, 0.12) 0%, transparent 60%)',
         }}
       />
-      
-      {/* Dark overlay for better text readability */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-background/60 via-background/40 to-background" />
 
-      {/* Additional gradient glows */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        {/* Main center glow enhancement */}
-        <div 
-          className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] rounded-full opacity-40"
-          style={{
-            background: 'radial-gradient(ellipse at center, hsla(160, 25%, 40%, 0.4) 0%, transparent 60%)',
-            filter: 'blur(60px)',
-          }}
-        />
-      </div>
-
-      {/* Floating nodes - like reference image */}
-      <FloatingNode
-        label="Machine Learning"
-        value="9.235 CGPA"
-        position={{ top: '18%', left: '8%' }}
-        delay={0}
-      />
-      <FloatingNode
-        label="AI Agents"
-        value="6+ Projects"
-        position={{ top: '22%', right: '10%' }}
-        delay={1}
-      />
-      <FloatingNode
-        label="MCP Servers"
-        value="Production"
-        position={{ bottom: '40%', left: '6%' }}
-        delay={2}
-      />
-      <FloatingNode
-        label="Open Source"
-        value="26 Repos"
-        position={{ bottom: '35%', right: '8%' }}
-        delay={1.5}
+      {/* Subtle red accent glow */}
+      <div 
+        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full opacity-30 pointer-events-none z-0"
+        style={{
+          background: 'radial-gradient(ellipse at center, hsla(350, 75%, 45%, 0.15) 0%, transparent 60%)',
+          filter: 'blur(80px)',
+        }}
       />
 
-      {/* Decorative orbiting elements */}
-      <div className="absolute top-[20%] left-[35%] hidden lg:block z-10">
-        <Triangle className="w-4 h-4 text-foreground/20 animate-float" style={{ animationDelay: '0.5s' }} />
-      </div>
-      <div className="absolute top-[30%] right-[35%] hidden lg:block z-10">
-        <div className="w-3 h-3 rounded-full border border-foreground/20 animate-float" style={{ animationDelay: '1s' }} />
-      </div>
-      <div className="absolute bottom-[45%] left-[25%] hidden lg:block z-10">
-        <Hexagon className="w-5 h-5 text-foreground/15 animate-float" style={{ animationDelay: '2s' }} />
-      </div>
+      {/* Vignette effect */}
+      <div 
+        className="absolute inset-0 pointer-events-none z-0"
+        style={{
+          background: 'radial-gradient(ellipse at center, transparent 30%, hsla(0, 0%, 0%, 0.4) 100%)',
+        }}
+      />
 
       {/* Main content - centered */}
       <div className="flex-1 flex items-center justify-center relative z-10">
         <div className="section-container">
           <div className="max-w-4xl mx-auto text-center">
-            {/* Spark badge - like reference */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-foreground/10 bg-background/40 backdrop-blur-md mb-8 animate-fade-in">
-              <Sparkles className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium text-foreground/90">
-                Unlock Your AI Potential
+            {/* Status badge - minimal */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 mb-8 animate-snap-in">
+              <span className="w-2 h-2 rounded-full bg-primary pulse-live" />
+              <span className="text-sm font-medium text-foreground/90 tracking-wide">
+                Open to Opportunities
               </span>
-              <span className="text-muted-foreground">→</span>
             </div>
 
-            {/* Main headline - large and elegant */}
-            <h1 className="font-space font-bold text-5xl sm:text-6xl md:text-7xl lg:text-8xl mb-6 animate-fade-in stagger-1 tracking-tight leading-[0.95]">
-              <span className="text-foreground">Building the Future</span>
+            {/* Main headline - MASSIVE condensed type */}
+            <h1 className="font-bebas text-7xl sm:text-8xl md:text-9xl lg:text-[10rem] mb-6 animate-snap-in stagger-1 tracking-wider leading-none">
+              <span className="text-foreground">{personalInfo.name.split(' ')[0].toUpperCase()}</span>
               <br />
-              <span className="text-gradient-primary">with AI Agents</span>
+              <span className="text-primary">{personalInfo.name.split(' ').slice(1).join(' ').toUpperCase()}</span>
             </h1>
 
-            {/* Subtitle - muted and elegant */}
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 animate-fade-in stagger-2 leading-relaxed">
-              {personalInfo.description}
+            {/* Tagline - sharp, intense */}
+            <p className="font-bebas text-xl md:text-2xl text-muted-foreground tracking-[0.2em] mb-4 animate-snap-in stagger-2">
+              RELENTLESS · PRECISE · DRIVEN
             </p>
 
-            {/* CTAs - pill style buttons like reference */}
-            <div className="flex flex-wrap items-center justify-center gap-4 animate-fade-in stagger-3">
+            {/* Subtitle */}
+            <p className="text-base md:text-lg text-muted-foreground max-w-xl mx-auto mb-10 animate-snap-in stagger-3">
+              {personalInfo.title}
+            </p>
+
+            {/* CTAs - stark contrast */}
+            <div className="flex flex-wrap items-center justify-center gap-4 animate-snap-in stagger-4">
               <Button
                 asChild
                 size="lg"
-                className="font-medium rounded-full bg-foreground text-background hover:bg-foreground/90 px-8 h-12"
+                className="font-medium rounded bg-primary text-primary-foreground hover:bg-primary/90 px-8 h-12 tracking-wide"
               >
                 <a href="#projects">
-                  View Projects
-                  <span className="ml-2">↗</span>
+                  VIEW PROJECTS
                 </a>
               </Button>
               <Button
                 asChild
                 variant="outline"
                 size="lg"
-                className="font-medium rounded-full border-foreground/20 bg-background/30 backdrop-blur-sm hover:border-foreground/40 hover:bg-background/50 px-8 h-12"
+                className="font-medium rounded border-foreground/30 text-foreground hover:border-primary hover:text-primary px-8 h-12 tracking-wide"
               >
                 <a href="#about">
-                  Discover More
+                  ABOUT ME
                 </a>
               </Button>
             </div>
 
-            {/* Stats row - clean layout */}
-            <div className="flex flex-wrap items-center justify-center gap-12 mt-16 animate-fade-in stagger-4">
+            {/* Stats row - minimal, bold */}
+            <div className="flex flex-wrap items-center justify-center gap-12 mt-16 animate-snap-in stagger-5">
               <div className="text-center">
-                <div className="font-space font-bold text-3xl text-foreground">
+                <div className="font-bebas text-4xl md:text-5xl text-foreground tracking-wide">
                   {stats.repositories}
                 </div>
-                <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider mt-1">
+                <div className="text-xs text-muted-foreground font-mono uppercase tracking-widest mt-1">
                   Repositories
                 </div>
               </div>
-              <div className="w-px h-10 bg-foreground/10" />
+              <div className="w-px h-12 bg-primary/30" />
               <div className="text-center">
-                <div className="font-space font-bold text-3xl text-foreground">
+                <div className="font-bebas text-4xl md:text-5xl text-foreground tracking-wide">
                   {stats.cgpa}
                 </div>
-                <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider mt-1">
+                <div className="text-xs text-muted-foreground font-mono uppercase tracking-widest mt-1">
                   CGPA
                 </div>
               </div>
-              <div className="w-px h-10 bg-foreground/10" />
+              <div className="w-px h-12 bg-primary/30" />
               <div className="text-center">
-                <div className="font-space font-bold text-3xl text-foreground">
+                <div className="font-bebas text-4xl md:text-5xl text-foreground tracking-wide">
                   {stats.hackathons}
                 </div>
-                <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider mt-1">
+                <div className="text-xs text-muted-foreground font-mono uppercase tracking-widest mt-1">
                   Hackathons
                 </div>
               </div>
@@ -159,33 +125,33 @@ export const Hero = () => {
             {/* Scroll Indicator */}
             <a
               href="#about"
-              className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors group"
+              className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors group"
             >
-              <div className="w-10 h-10 rounded-full border border-foreground/20 flex items-center justify-center group-hover:border-foreground/40 transition-colors backdrop-blur-sm bg-background/20">
-                <ArrowDown className="w-4 h-4 animate-float" />
+              <div className="w-10 h-10 rounded border border-primary/30 flex items-center justify-center group-hover:border-primary group-hover:bg-primary/10 transition-colors">
+                <ArrowDown className="w-4 h-4" />
               </div>
-              <span className="text-xs font-mono">
-                <span className="text-foreground">01</span>/05 · Scroll down
+              <span className="text-xs font-mono tracking-wider">
+                SCROLL DOWN
               </span>
             </a>
 
             {/* Social links */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <a
                 href={personalInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 text-muted-foreground hover:text-foreground transition-colors"
+                className="w-10 h-10 rounded border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors"
               >
-                <Github className="w-5 h-5" />
+                <Github className="w-4 h-4" />
               </a>
               <a
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 text-muted-foreground hover:text-foreground transition-colors"
+                className="w-10 h-10 rounded border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors"
               >
-                <Linkedin className="w-5 h-5" />
+                <Linkedin className="w-4 h-4" />
               </a>
             </div>
           </div>

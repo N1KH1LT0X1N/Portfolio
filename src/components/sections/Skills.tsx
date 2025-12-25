@@ -1,12 +1,12 @@
 import { skills } from "@/data/portfolio-data";
 import { GlowCard } from "@/components/ui/GlowCard";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { Cpu, Code, Globe, Wrench, Sparkles } from "lucide-react";
+import { Cpu, Code, Globe, Wrench } from "lucide-react";
 
 const categoryConfig = {
   languages: {
     icon: Code,
-    title: "Languages",
+    title: "LANGUAGES",
   },
   ml: {
     icon: Cpu,
@@ -14,21 +14,21 @@ const categoryConfig = {
   },
   web: {
     icon: Globe,
-    title: "Web Dev",
+    title: "WEB DEV",
   },
   tools: {
     icon: Wrench,
-    title: "Tools",
+    title: "TOOLS",
   },
 };
 
 export const Skills = () => {
   return (
     <section id="skills" className="py-32 relative">
-      {/* Section glow */}
-      <div className="absolute bottom-0 left-1/4 w-[500px] h-[400px] rounded-full opacity-20 pointer-events-none"
+      {/* Red glow */}
+      <div className="absolute bottom-0 left-1/4 w-[500px] h-[400px] rounded-full opacity-10 pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse at center, hsla(160, 40%, 50%, 0.3) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse at center, hsla(350, 75%, 45%, 0.4) 0%, transparent 70%)',
           filter: 'blur(80px)',
         }}
       />
@@ -36,32 +36,28 @@ export const Skills = () => {
       <div className="section-container relative z-10">
         {/* Section Header */}
         <ScrollReveal className="text-center mb-16">
-          <h2 className="font-space font-bold text-4xl sm:text-5xl text-foreground mb-4">
-            Technical Expertise
+          <h2 className="font-bebas text-5xl sm:text-6xl md:text-7xl text-foreground tracking-wider mb-4">
+            EXPERTISE
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
             A comprehensive toolkit for building intelligent systems
           </p>
         </ScrollReveal>
 
-        {/* Skills Grid - Bento Style */}
+        {/* Skills Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {Object.entries(skills).map(([category, skillList], index) => {
             const config = categoryConfig[category as keyof typeof categoryConfig];
             const Icon = config.icon;
 
             return (
-              <ScrollReveal key={category} delay={index * 0.1}>
-                <GlowCard
-                  variant="glass"
-                  glowColor="subtle"
-                  className="h-full"
-                >
+              <ScrollReveal key={category} delay={index * 0.05}>
+                <GlowCard className="h-full group">
                   <div className="p-6">
                     {/* Category Header */}
                     <div className="flex items-center gap-2 mb-4">
                       <Icon className="w-4 h-4 text-primary" />
-                      <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
+                      <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest">
                         {config.title}
                       </span>
                     </div>
@@ -73,7 +69,7 @@ export const Skills = () => {
                           key={skill.name}
                           className="flex items-center gap-2 text-sm text-foreground"
                         >
-                          <span className="w-1 h-1 rounded-full bg-primary/60" />
+                          <span className="w-1 h-1 rounded-full bg-primary" />
                           {skill.name}
                         </div>
                       ))}
@@ -86,29 +82,28 @@ export const Skills = () => {
         </div>
 
         {/* Current Focus - Large Card */}
-        <ScrollReveal delay={0.4} className="mt-8">
-          <GlowCard variant="glass">
+        <ScrollReveal delay={0.3} className="mt-8">
+          <GlowCard variant="featured">
             <div className="p-8">
               <div className="flex items-center gap-2 mb-6">
-                <Sparkles className="w-5 h-5 text-primary" />
-                <span className="font-space font-semibold text-foreground">Current Focus</span>
+                <span className="w-2 h-2 rounded-full bg-primary pulse-live" />
+                <span className="font-bebas text-xl text-foreground tracking-wide">CURRENT FOCUS</span>
               </div>
               
               <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-foreground/10 border border-foreground/20 text-foreground text-sm font-medium">
-                  <span className="w-2 h-2 rounded-full bg-primary pulse-live" />
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary/10 border border-primary/30 text-primary text-sm font-medium">
                   Model Context Protocol
                 </span>
-                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border/50 text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-colors cursor-default">
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded bg-muted/50 border border-border text-muted-foreground text-sm font-medium hover:text-foreground hover:border-primary/30 transition-colors cursor-default">
                   AI Agents
                 </span>
-                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border/50 text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-colors cursor-default">
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded bg-muted/50 border border-border text-muted-foreground text-sm font-medium hover:text-foreground hover:border-primary/30 transition-colors cursor-default">
                   LangChain
                 </span>
-                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border/50 text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-colors cursor-default">
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded bg-muted/50 border border-border text-muted-foreground text-sm font-medium hover:text-foreground hover:border-primary/30 transition-colors cursor-default">
                   Deep Learning
                 </span>
-                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border/50 text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-colors cursor-default">
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded bg-muted/50 border border-border text-muted-foreground text-sm font-medium hover:text-foreground hover:border-primary/30 transition-colors cursor-default">
                   NLP
                 </span>
               </div>

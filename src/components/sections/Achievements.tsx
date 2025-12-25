@@ -13,10 +13,10 @@ const iconMap = {
 export const Achievements = () => {
   return (
     <section id="achievements" className="py-32 relative">
-      {/* Section glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full opacity-15 pointer-events-none"
+      {/* Amber glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full opacity-10 pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse at center, hsla(45, 50%, 50%, 0.3) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse at center, hsla(35, 60%, 50%, 0.4) 0%, transparent 70%)',
           filter: 'blur(80px)',
         }}
       />
@@ -24,35 +24,34 @@ export const Achievements = () => {
       <div className="section-container relative z-10">
         {/* Section Header */}
         <ScrollReveal className="text-center mb-16">
-          <h2 className="font-space font-bold text-4xl sm:text-5xl text-foreground mb-4">
-            Achievements
+          <h2 className="font-bebas text-5xl sm:text-6xl md:text-7xl text-foreground tracking-wider mb-4">
+            ACHIEVEMENTS
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
             Milestones that showcase technical excellence and competitive spirit
           </p>
         </ScrollReveal>
 
-        {/* Achievements Grid - Bento Style */}
+        {/* Achievements Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
           {achievements.map((achievement, index) => {
             const Icon = iconMap[achievement.icon];
 
             return (
-              <ScrollReveal key={achievement.id} delay={index * 0.1}>
+              <ScrollReveal key={achievement.id} delay={index * 0.05}>
                 <GlowCard
-                  variant="glass"
-                  glowColor={index === 0 ? "accent" : "subtle"}
-                  className="h-full"
+                  variant={index === 0 ? "featured" : "default"}
+                  className="h-full group"
                 >
                   <div className="p-6">
                     {/* Icon Badge */}
-                    <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-foreground/10 to-foreground/5 border border-border/50 mb-4">
-                      <Icon className="w-5 h-5 text-foreground/80" />
+                    <div className="inline-flex items-center justify-center w-10 h-10 rounded bg-primary/10 border border-primary/20 mb-4">
+                      <Icon className="w-5 h-5 text-primary" />
                     </div>
 
                     {/* Title */}
-                    <h3 className="font-space font-bold text-lg text-foreground mb-1">
-                      {achievement.title}
+                    <h3 className="font-bebas text-xl text-foreground tracking-wide mb-1">
+                      {achievement.title.toUpperCase()}
                     </h3>
 
                     {/* Event */}
@@ -61,7 +60,7 @@ export const Achievements = () => {
                     </p>
 
                     {/* Organizer & Date */}
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3 font-mono">
                       <span>{achievement.organizer}</span>
                       <span>·</span>
                       <span>{achievement.date}</span>

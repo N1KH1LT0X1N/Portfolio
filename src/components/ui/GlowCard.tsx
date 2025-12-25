@@ -1,73 +1,41 @@
 import { cn } from "@/lib/utils";
-import { useRef, MouseEvent, CSSProperties } from "react";
+import { CSSProperties } from "react";
 
-interface GlowCardProps {
+interface WhiplashCardProps {
   children: React.ReactNode;
   className?: string;
-  glowColor?: "primary" | "secondary" | "accent" | "subtle";
   style?: CSSProperties;
-  variant?: "default" | "glass" | "solid";
+  variant?: "default" | "accent" | "featured";
 }
 
 export const GlowCard = ({
   children,
   className,
   style,
-  glowColor = "primary",
   variant = "default",
-}: GlowCardProps) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    cardRef.current.style.setProperty("--mouse-x", `${x}%`);
-    cardRef.current.style.setProperty("--mouse-y", `${y}%`);
-  };
-
-  const glowColors = {
-    primary: "hsla(160, 40%, 50%, 0.06)",
-    secondary: "hsla(263, 70%, 50%, 0.06)",
-    accent: "hsla(45, 60%, 60%, 0.06)",
-    subtle: "hsla(0, 0%, 100%, 0.03)",
-  };
-
+}: WhiplashCardProps) => {
   const variants = {
-    default: "bg-card/80 border-border/50",
-    glass: "bg-card/40 backdrop-blur-xl border-border/30",
-    solid: "bg-card border-border",
+    default: "bg-card border-border hover:border-primary/30",
+    accent: "bg-card border-border hover:border-primary/50",
+    featured: "bg-card border-primary/20 hover:border-primary/50",
   };
 
   return (
     <div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
       className={cn(
-        "relative rounded-2xl border overflow-hidden transition-all duration-500",
-        "hover:border-foreground/10 hover:-translate-y-0.5",
+        "relative rounded-lg border overflow-hidden transition-all duration-150",
+        "hover:shadow-[0_0_20px_-5px_hsla(350,75%,45%,0.15)]",
         variants[variant],
         className
       )}
-      style={{
-        ...style,
-        "--glow-color": glowColors[glowColor],
-      } as CSSProperties}
+      style={style}
     >
-      {/* Glow effect layer */}
-      <div
-        className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-        style={{
-          background: `radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--glow-color), transparent 40%)`,
-        }}
-      />
-
-      {/* Inner glow border on hover */}
-      <div className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl"
-        style={{
-          background: `radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), hsla(160, 40%, 50%, 0.1), transparent 40%)`,
-        }}
+      {/* Red left accent line */}
+      <div 
+        className={cn(
+          "absolute left-0 top-0 bottom-0 w-0.5 bg-primary transition-opacity duration-150",
+          variant === "featured" ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+        )}
       />
 
       {/* Content */}
