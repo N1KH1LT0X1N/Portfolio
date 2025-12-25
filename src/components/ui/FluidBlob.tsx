@@ -59,21 +59,87 @@ const AnimatedBlob = () => {
   );
 };
 
+// Visible light beam cone
+const LightBeam = ({ position, color, rotationZ = 0 }: { position: [number, number, number]; color: string; rotationZ?: number }) => {
+  const meshRef = useRef<THREE.Mesh>(null);
+  
+  useFrame((state) => {
+    if (!meshRef.current) return;
+    const time = state.clock.getElapsedTime();
+    // Subtle flickering opacity
+    (meshRef.current.material as THREE.MeshBasicMaterial).opacity = 0.15 + Math.sin(time * 2 + position[0]) * 0.05;
+  });
+
+  return (
+    <mesh ref={meshRef} position={position} rotation={[0, 0, rotationZ]}>
+      <coneGeometry args={[3, 12, 32, 1, true]} />
+      <meshBasicMaterial
+        color={color}
+        transparent
+        opacity={0.18}
+        side={THREE.DoubleSide}
+        depthWrite={false}
+        blending={THREE.AdditiveBlending}
+      />
+    </mesh>
+  );
+};
+
+// Stage spotlights - dramatic lighting from above with visible beams
+const StageSpotlights = () => {
+  return (
+    <>
+      {/* Visible light beam cones */}
+      <LightBeam position={[-5, 2, -2]} color="#d4a574" rotationZ={0.3} />
+      <LightBeam position={[-2, 2.5, -1]} color="#f4d03f" rotationZ={0.15} />
+      <LightBeam position={[2, 2.5, -1]} color="#f39c12" rotationZ={-0.15} />
+      <LightBeam position={[5, 2, -2]} color="#e67e22" rotationZ={-0.3} />
+      
+      {/* Actual spotlight lights for illumination */}
+      <spotLight
+        position={[-5, 8, 0]}
+        angle={0.4}
+        penumbra={1}
+        intensity={50}
+        color="#d4a574"
+        distance={20}
+      />
+      <spotLight
+        position={[-2, 9, 0]}
+        angle={0.45}
+        penumbra={1}
+        intensity={60}
+        color="#f4d03f"
+        distance={25}
+      />
+      <spotLight
+        position={[2, 9, 0]}
+        angle={0.45}
+        penumbra={1}
+        intensity={60}
+        color="#f39c12"
+        distance={25}
+      />
+      <spotLight
+        position={[5, 8, 0]}
+        angle={0.4}
+        penumbra={1}
+        intensity={50}
+        color="#e67e22"
+        distance={20}
+      />
+    </>
+  );
+};
+
 const Lights = () => {
   return (
     <>
-      <ambientLight intensity={0.2} />
-      <pointLight position={[10, 10, 10]} color="#ff6b6b" intensity={1} />
-      <pointLight position={[-10, -10, -5]} color="#d4a574" intensity={0.8} />
-      <spotLight
-        position={[0, 5, 5]}
-        angle={0.3}
-        penumbra={1}
-        intensity={1.5}
-        color="#ff4757"
-        castShadow
-      />
-      <directionalLight position={[5, 5, 5]} intensity={0.5} color="#ffeaa7" />
+      <ambientLight intensity={0.03} />
+      <StageSpotlights />
+      {/* Accent lights for the blob */}
+      <pointLight position={[3, -2, 3]} color="#ff4757" intensity={2} />
+      <pointLight position={[-3, -2, 3]} color="#c0102e" intensity={2} />
     </>
   );
 };
