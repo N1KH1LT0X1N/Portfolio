@@ -71,6 +71,17 @@ export interface Project {
 // Personal Projects
 export const personalProjects: Project[] = [
   {
+    id: "medium-agent",
+    title: "Medium-Agent",
+    description: "📚 Turn Medium articles into audio, summaries, and AI reports. Features robust scraping with anti-bot bypass, Claude Desktop (MCP) integration, and Gradio UI.",
+    tech: ["MCP", "Python", "Gradio", "LangChain"],
+    status: "live",
+    github: "https://github.com/N1KH1LT0X1N/Medium-Agent",
+    featured: true,
+    category: "mcp",
+    type: "personal",
+  },
+  {
     id: "freelance-mcp",
     title: "FreelanceMCP",
     description: "🚀 AI-powered freelance gig aggregator MCP server for Claude Desktop. Search gigs, generate proposals, negotiate rates & optimize profiles with ChatGroq AI.",
@@ -88,17 +99,6 @@ export const personalProjects: Project[] = [
     tech: ["MCP", "Python", "Spotify API", "OAuth 2.1"],
     status: "live",
     github: "https://github.com/N1KH1LT0X1N/SpotifyMCP",
-    featured: true,
-    category: "mcp",
-    type: "personal",
-  },
-  {
-    id: "medium-agent",
-    title: "Medium-Agent",
-    description: "📚 Turn Medium articles into audio, summaries, and AI reports. Features robust scraping with anti-bot bypass, Claude Desktop (MCP) integration, and Gradio UI.",
-    tech: ["MCP", "Python", "Gradio", "LangChain"],
-    status: "live",
-    github: "https://github.com/N1KH1LT0X1N/Medium-Agent",
     featured: true,
     category: "mcp",
     type: "personal",
