@@ -49,7 +49,8 @@ export const NeuralGrid = () => {
       if (!ctx) return;
       ctx.beginPath();
       ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `hsla(350, 75%, 50%, ${particle.opacity})`;
+      // Use CSS variable - primary color (350, 75%, 45%)
+      ctx.fillStyle = `hsla(var(--primary-h, 350), var(--primary-s, 75%), var(--primary-l, 45%), ${particle.opacity})`;
       ctx.fill();
     };
 
@@ -69,7 +70,8 @@ export const NeuralGrid = () => {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `hsla(350, 60%, 45%, ${opacity})`;
+            // Use primary color for connections
+            ctx.strokeStyle = `hsla(var(--primary-h, 350), var(--primary-s, 60%), var(--primary-l, 45%), ${opacity})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -85,7 +87,8 @@ export const NeuralGrid = () => {
           ctx.beginPath();
           ctx.moveTo(particles[i].x, particles[i].y);
           ctx.lineTo(mouseRef.current.x, mouseRef.current.y);
-          ctx.strokeStyle = `hsla(45, 30%, 70%, ${opacity})`;
+          // Use secondary color for mouse connections
+          ctx.strokeStyle = `hsla(var(--secondary-h, 35), var(--secondary-s, 30%), var(--secondary-l, 70%), ${opacity})`;
           ctx.lineWidth = 0.6;
           ctx.stroke();
         }

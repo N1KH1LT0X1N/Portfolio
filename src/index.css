@@ -23,9 +23,15 @@
     --popover-foreground: 40 10% 92%;
 
     --primary: 350 75% 45%;            /* #c41e3a - Crimson blood red */
+    --primary-h: 350;
+    --primary-s: 75%;
+    --primary-l: 45%;
     --primary-foreground: 40 10% 92%;
 
     --secondary: 35 60% 50%;           /* #cc8c33 - Warm amber spotlight */
+    --secondary-h: 35;
+    --secondary-s: 60%;
+    --secondary-l: 50%;
     --secondary-foreground: 0 0% 4%;
 
     --muted: 0 0% 12%;                 /* #1f1f1f - Muted charcoal */
