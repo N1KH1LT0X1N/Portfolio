@@ -1,10 +1,38 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
+
+interface Particle {
+  id: number;
+  x: number;
+  y: number;
+  angle: number;
+  speed: number;
+  life: number;
+}
 
 export const CustomCursor = () => {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [trailPosition, setTrailPosition] = useState({ x: 0, y: 0 });
   const [isVisible, setIsVisible] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
+  const [particles, setParticles] = useState<Particle[]>([]);
+
+  const createParticles = useCallback((x: number, y: number) => {
+    const newParticles: Particle[] = [];
+    const particleCount = 8;
+
+    for (let i = 0; i < particleCount; i++) {
+      newParticles.push({
+        id: Date.now() + i,
+        x,
+        y,
+        angle: (Math.PI * 2 * i) / particleCount + Math.random() * 0.5,
+        speed: 2 + Math.random() * 3,
+        life: 1,
+      });
+    }
+
+    setParticles((prev) => [...prev, ...newParticles]);
+  }, []);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -18,6 +46,10 @@ export const CustomCursor = () => {
 
     const handleMouseEnter = () => {
       setIsVisible(true);
+    };
+
+    const handleClick = (e: MouseEvent) => {
+      createParticles(e.clientX, e.clientY);
     };
 
     // Check for interactive elements
@@ -37,14 +69,16 @@ export const CustomCursor = () => {
     document.addEventListener("mouseleave", handleMouseLeave);
     document.addEventListener("mouseenter", handleMouseEnter);
     document.addEventListener("mouseover", handleElementHover);
+    document.addEventListener("click", handleClick);
 
     return () => {
       document.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseleave", handleMouseLeave);
       document.removeEventListener("mouseenter", handleMouseEnter);
       document.removeEventListener("mouseover", handleElementHover);
+      document.removeEventListener("click", handleClick);
     };
-  }, []);
+  }, [createParticles]);
 
   // Smooth trailing effect
   useEffect(() => {
@@ -59,6 +93,28 @@ export const CustomCursor = () => {
     return () => clearInterval(interval);
   }, [position]);
 
+  // Animate particles
+  useEffect(() => {
+    if (particles.length === 0) return;
+
+    const animateParticles = () => {
+      setParticles((prev) =>
+        prev
+          .map((p) => ({
+            ...p,
+            x: p.x + Math.cos(p.angle) * p.speed,
+            y: p.y + Math.sin(p.angle) * p.speed,
+            life: p.life - 0.03,
+            speed: p.speed * 0.95,
+          }))
+          .filter((p) => p.life > 0)
+      );
+    };
+
+    const interval = setInterval(animateParticles, 16);
+    return () => clearInterval(interval);
+  }, [particles.length]);
+
   // Hide on touch devices
   if (typeof window !== "undefined" && "ontouchstart" in window) {
     return null;
@@ -66,6 +122,28 @@ export const CustomCursor = () => {
 
   return (
     <>
+      {/* Click particles */}
+      {particles.map((particle) => (
+        <div
+          key={particle.id}
+          className="fixed pointer-events-none z-[10000]"
+          style={{
+            left: particle.x,
+            top: particle.y,
+            transform: "translate(-50%, -50%)",
+            opacity: particle.life,
+          }}
+        >
+          <div
+            className="w-2 h-2 rounded-full bg-primary"
+            style={{
+              boxShadow: `0 0 ${6 * particle.life}px hsl(var(--primary)), 0 0 ${12 * particle.life}px hsl(var(--primary) / 0.5)`,
+              transform: `scale(${particle.life})`,
+            }}
+          />
+        </div>
+      ))}
+
       {/* Main cursor dot */}
       <div
         className={`fixed pointer-events-none z-[9999] transition-opacity duration-300 ${

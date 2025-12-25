@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { NeuralGrid } from "@/components/ui/NeuralGrid";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -13,11 +14,19 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { CustomCursor } from "@/components/ui/CustomCursor";
+import { SplashScreen } from "@/components/ui/SplashScreen";
 import { useKeyboardNavigation } from "@/hooks/useKeyboardNavigation";
 
 const Index = () => {
+  const [isLoading, setIsLoading] = useState(true);
+  
   // Enable keyboard navigation (arrow keys, Home, End)
   useKeyboardNavigation({ totalSections: 9 });
+
+  if (isLoading) {
+    return <SplashScreen onComplete={() => setIsLoading(false)} />;
+  }
+
   return (
     <div className="relative min-h-screen snap-y snap-mandatory overflow-y-auto h-screen scroll-smooth">
       {/* Custom Cursor */}
