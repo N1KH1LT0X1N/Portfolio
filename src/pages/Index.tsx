@@ -12,7 +12,7 @@ import { Contact } from "@/components/sections/Contact";
 
 const Index = () => {
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-screen snap-y snap-mandatory overflow-y-auto h-screen scroll-smooth">
       {/* Animated Neural Grid Background */}
       <NeuralGrid />
 
@@ -21,18 +21,36 @@ const Index = () => {
 
       {/* Main Content */}
       <main className="relative z-10">
-        <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Certifications />
-        <Achievements />
-        <Contact />
+        <section className="snap-start">
+          <Hero />
+        </section>
+        <section className="snap-start">
+          <About />
+        </section>
+        <section className="snap-start">
+          <Experience />
+        </section>
+        <section className="snap-start">
+          <Projects />
+        </section>
+        <section className="snap-start">
+          <Skills />
+        </section>
+        <section className="snap-start">
+          <Certifications />
+        </section>
+        <section className="snap-start">
+          <Achievements />
+        </section>
+        <section className="snap-start">
+          <Contact />
+        </section>
       </main>
 
       {/* Footer */}
-      <Footer />
+      <section className="snap-start">
+        <Footer />
+      </section>
     </div>
   );
 };
