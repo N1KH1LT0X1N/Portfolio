@@ -9,6 +9,8 @@ import { Skills } from "@/components/sections/Skills";
 import { Certifications } from "@/components/sections/Certifications";
 import { Achievements } from "@/components/sections/Achievements";
 import { Contact } from "@/components/sections/Contact";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 
 const Index = () => {
   return (
@@ -19,37 +21,56 @@ const Index = () => {
       {/* Navigation */}
       <Navbar />
 
+      {/* Scroll Progress Indicator */}
+      <ScrollProgress />
+
       {/* Main Content */}
       <main className="relative z-10">
         <section className="snap-start">
           <Hero />
         </section>
         <section className="snap-start">
-          <About />
+          <ScrollReveal>
+            <About />
+          </ScrollReveal>
         </section>
         <section className="snap-start">
-          <Experience />
+          <ScrollReveal direction="left">
+            <Experience />
+          </ScrollReveal>
         </section>
         <section className="snap-start">
-          <Projects />
+          <ScrollReveal direction="right">
+            <Projects />
+          </ScrollReveal>
         </section>
         <section className="snap-start">
-          <Skills />
+          <ScrollReveal>
+            <Skills />
+          </ScrollReveal>
         </section>
         <section className="snap-start">
-          <Certifications />
+          <ScrollReveal direction="left">
+            <Certifications />
+          </ScrollReveal>
         </section>
         <section className="snap-start">
-          <Achievements />
+          <ScrollReveal direction="right">
+            <Achievements />
+          </ScrollReveal>
         </section>
         <section className="snap-start">
-          <Contact />
+          <ScrollReveal>
+            <Contact />
+          </ScrollReveal>
         </section>
       </main>
 
       {/* Footer */}
       <section className="snap-start">
-        <Footer />
+        <ScrollReveal>
+          <Footer />
+        </ScrollReveal>
       </section>
     </div>
   );
