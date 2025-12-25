@@ -10,7 +10,7 @@ export const Hero = () => {
 
   useEffect(() => {
     const container = document.querySelector('.snap-y');
-    
+
     const handleScroll = () => {
       // Use container scroll if available, fallback to window
       const scrollTop = container ? container.scrollTop : window.scrollY;
@@ -28,7 +28,7 @@ export const Hero = () => {
   return (
     <section className="relative min-h-screen flex flex-col pt-20 overflow-hidden">
       {/* Hero background image with parallax */}
-      <div 
+      <div
         className="absolute inset-0 z-0 will-change-transform"
         style={{
           backgroundImage: `url(${heroBg})`,
@@ -38,32 +38,16 @@ export const Hero = () => {
           transform: `translateY(${parallaxOffset}px) scale(1.1)`,
         }}
       />
-      
+
       {/* Dark overlay for text readability */}
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-background/40 via-background/60 to-background" />
 
       {/* Subtle red accent glow */}
-      <div 
+      <div
         className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full opacity-30 pointer-events-none z-0"
         style={{
           background: 'radial-gradient(ellipse at center, hsla(350, 75%, 45%, 0.15) 0%, transparent 60%)',
           filter: 'blur(80px)',
-        }}
-      />
-
-      {/* Vignette effect */}
-      <div 
-        className="absolute inset-0 pointer-events-none z-0"
-        style={{
-          background: 'radial-gradient(ellipse at center, transparent 30%, hsla(0, 0%, 0%, 0.5) 100%)',
-        }}
-      />
-
-      {/* Film grain overlay - cinematic texture */}
-      <div 
-        className="absolute inset-0 pointer-events-none z-20 opacity-[0.035] mix-blend-overlay"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
         }}
       />
 
@@ -79,8 +63,8 @@ export const Hero = () => {
               </span>
             </div>
 
-            {/* Main headline - MASSIVE condensed type with reveal effect */}
-            <h1 className="font-bebas text-7xl sm:text-8xl md:text-9xl lg:text-[10rem] mb-6 tracking-wider leading-none overflow-hidden">
+            {/* Main headline - Responsive condensed type */}
+            <h1 className="font-bebas text-6xl sm:text-8xl md:text-9xl lg:text-8xl xl:text-9xl mb-6 tracking-wider leading-none overflow-hidden text-balance">
               <span className="block animate-text-reveal text-foreground" style={{ animationDelay: '0.1s' }}>
                 {personalInfo.name.split(' ')[0].toUpperCase()}
               </span>
@@ -90,8 +74,8 @@ export const Hero = () => {
             </h1>
 
             {/* Tagline - typewriter effect with shimmer */}
-            <p className="font-bebas text-xl md:text-2xl text-muted-foreground tracking-[0.2em] mb-4 animate-snap-in stagger-2 h-8">
-              <Typewriter 
+            <p className="font-bebas text-lg md:text-xl text-muted-foreground tracking-[0.2em] mb-4 animate-snap-in stagger-2 h-8">
+              <Typewriter
                 words={["RELENTLESS · PRECISE · DRIVEN", "INNOVATOR · BUILDER · LEADER", "CODE · CREATE · CONQUER"]}
                 typingSpeed={80}
                 deletingSpeed={40}
@@ -100,7 +84,7 @@ export const Hero = () => {
             </p>
 
             {/* Subtitle */}
-            <p className="text-base md:text-lg text-muted-foreground max-w-xl mx-auto mb-10 animate-snap-in stagger-3">
+            <p className="text-base md:text-lg text-muted-foreground max-w-xl mx-auto mb-8 animate-snap-in stagger-3">
               {personalInfo.title}
             </p>
 

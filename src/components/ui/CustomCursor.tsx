@@ -63,13 +63,13 @@ export const CustomCursor = () => {
     // Check for interactive elements
     const handleElementHover = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      const isInteractive = 
+      const isInteractive =
         target.tagName === "BUTTON" ||
         target.tagName === "A" ||
         !!target.closest("button") ||
         !!target.closest("a") ||
         target.classList.contains("cursor-pointer");
-      
+
       setIsHovering(isInteractive);
     };
 
@@ -91,7 +91,7 @@ export const CustomCursor = () => {
   // Smooth trailing effect using requestAnimationFrame
   useEffect(() => {
     let animationId: number;
-    
+
     const animateTrail = () => {
       setTrailPosition((prev) => ({
         x: prev.x + (position.x - prev.x) * 0.15,
@@ -107,7 +107,7 @@ export const CustomCursor = () => {
   // Animate particles using requestAnimationFrame
   useEffect(() => {
     if (particles.length === 0) return;
-    
+
     let animationId: number;
     let lastTime = 0;
     const frameInterval = 16; // ~60fps
@@ -121,8 +121,8 @@ export const CustomCursor = () => {
               ...p,
               x: p.x + Math.cos(p.angle) * p.speed,
               y: p.y + Math.sin(p.angle) * p.speed,
-              life: p.life - 0.03,
-              speed: p.speed * 0.95,
+              life: p.life - 0.08, // Faster fade for spark effect
+              speed: p.speed * 0.9, // Faster deceleration
             }))
             .filter((p) => p.life > 0)
         );
@@ -141,7 +141,7 @@ export const CustomCursor = () => {
 
   return (
     <>
-      {/* Click particles */}
+      {/* Click particles - Crimson Sparks */}
       {particles.map((particle) => (
         <div
           key={particle.id}
@@ -154,41 +154,39 @@ export const CustomCursor = () => {
           }}
         >
           <div
-            className="w-2 h-2 rounded-full bg-primary"
+            className="w-1.5 h-1.5 rounded-full bg-primary"
             style={{
-              boxShadow: `0 0 ${6 * particle.life}px hsl(var(--primary)), 0 0 ${12 * particle.life}px hsl(var(--primary) / 0.5)`,
+              boxShadow: `0 0 ${4 * particle.life}px hsl(var(--primary)), 0 0 ${8 * particle.life}px hsl(var(--primary) / 0.5)`,
               transform: `scale(${particle.life})`,
             }}
           />
         </div>
       ))}
 
-      {/* Main cursor dot */}
+      {/* Main cursor dot - Precision Difference Mode */}
       <div
-        className={`fixed pointer-events-none z-[9999] transition-opacity duration-300 ${
-          isVisible ? "opacity-100" : "opacity-0"
-        }`}
+        className={`fixed pointer-events-none z-[9999] transition-opacity duration-300 ${isVisible ? "opacity-100" : "opacity-0"
+          }`}
         style={{
           left: position.x,
           top: position.y,
           transform: "translate(-50%, -50%)",
+          mixBlendMode: "difference"
         }}
       >
         <div
-          className={`rounded-full bg-primary transition-all duration-200 ${
-            isHovering ? "w-3 h-3 opacity-80" : "w-2 h-2 opacity-100"
-          }`}
+          className={`rounded-full bg-white transition-all duration-200 ${isHovering ? "w-4 h-4" : "w-1.5 h-1.5"
+            }`}
           style={{
-            boxShadow: "0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary) / 0.5)",
+            boxShadow: "0 0 2px 0px rgba(255, 255, 255, 0.3)",
           }}
         />
       </div>
 
-      {/* Trailing glow */}
+      {/* Trailing glow - Subtle Crimson */}
       <div
-        className={`fixed pointer-events-none z-[9998] transition-opacity duration-300 ${
-          isVisible ? "opacity-100" : "opacity-0"
-        }`}
+        className={`fixed pointer-events-none z-[9998] transition-opacity duration-300 ${isVisible ? "opacity-100" : "opacity-0"
+          }`}
         style={{
           left: trailPosition.x,
           top: trailPosition.y,
@@ -196,46 +194,18 @@ export const CustomCursor = () => {
         }}
       >
         <div
-          className={`rounded-full transition-all duration-300 ${
-            isHovering 
-              ? "w-12 h-12 border-2 border-primary/50" 
-              : "w-8 h-8 bg-primary/10"
-          }`}
+          className={`rounded-full transition-all duration-300 ${isHovering
+              ? "w-12 h-12 border border-primary/40 bg-primary/5"
+              : "w-6 h-6 bg-primary/20"
+            }`}
           style={{
-            boxShadow: isHovering 
-              ? "0 0 20px hsl(var(--primary) / 0.3), inset 0 0 10px hsl(var(--primary) / 0.1)"
-              : "0 0 30px hsl(var(--primary) / 0.3), 0 0 60px hsl(var(--primary) / 0.15)",
-            filter: "blur(1px)",
+            boxShadow: isHovering
+              ? "0 0 15px hsl(var(--primary) / 0.2)"
+              : "0 0 20px hsl(var(--primary) / 0.1)",
+            filter: "blur(4px)",
           }}
         />
       </div>
-
-      {/* Outer glow ring */}
-      <div
-        className={`fixed pointer-events-none z-[9997] transition-opacity duration-500 ${
-          isVisible ? "opacity-60" : "opacity-0"
-        }`}
-        style={{
-          left: trailPosition.x,
-          top: trailPosition.y,
-          transform: "translate(-50%, -50%)",
-        }}
-      >
-        <div
-          className="w-16 h-16 rounded-full"
-          style={{
-            background: "radial-gradient(circle, hsl(var(--primary) / 0.1) 0%, transparent 70%)",
-            filter: "blur(8px)",
-          }}
-        />
-      </div>
-
-      {/* Hide default cursor globally */}
-      <style>{`
-        * {
-          cursor: none !important;
-        }
-      `}</style>
     </>
   );
 };

@@ -13,13 +13,12 @@ import { Contact } from "@/components/sections/Contact";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { BackToTop } from "@/components/ui/BackToTop";
-import { CustomCursor } from "@/components/ui/CustomCursor";
 import { SplashScreen } from "@/components/ui/SplashScreen";
 import { useKeyboardNavigation } from "@/hooks/useKeyboardNavigation";
 
 const Index = () => {
   const [isLoading, setIsLoading] = useState(true);
-  
+
   // Enable keyboard navigation (arrow keys, Home, End)
   useKeyboardNavigation({ totalSections: 9 });
 
@@ -28,9 +27,7 @@ const Index = () => {
   }
 
   return (
-    <div className="relative min-h-screen snap-y snap-mandatory overflow-y-auto h-screen scroll-smooth">
-      {/* Custom Cursor */}
-      <CustomCursor />
+    <div className="relative min-h-screen w-full bg-background overflow-x-hidden selection:bg-primary/30">
 
       {/* Animated Neural Grid Background */}
       <NeuralGrid />
@@ -38,60 +35,72 @@ const Index = () => {
       {/* Navigation */}
       <Navbar />
 
-      {/* Scroll Progress & Section Navigation */}
-      <ScrollProgress />
+      {/* Scroll Progress & Section Navigation - Hidden on mobile, visible on lg */}
+      <div className="hidden lg:block">
+        <ScrollProgress />
+      </div>
 
       {/* Back to Top Button */}
       <BackToTop />
 
-      {/* Main Content */}
-      <main className="relative z-10">
-        <section className="snap-start">
+      {/* Main Content Container 
+          Mobile: Normal scroll, auto height
+          Desktop: Snap scroll, screen height
+      */}
+      <main className="relative z-10 lg:h-screen lg:overflow-y-auto lg:snap-y lg:snap-mandatory scroll-smooth">
+        <section id="home" className="min-h-[100dvh] lg:min-h-screen lg:snap-start flex flex-col">
           <Hero />
         </section>
-        <section className="snap-start">
+
+        <section id="about" className="min-h-auto lg:min-h-screen lg:snap-start">
           <ScrollReveal>
             <About />
           </ScrollReveal>
         </section>
-        <section className="snap-start">
+
+        <section id="experience" className="min-h-auto lg:min-h-screen lg:snap-start">
           <ScrollReveal direction="left">
             <Experience />
           </ScrollReveal>
         </section>
-        <section className="snap-start">
+
+        <section id="projects" className="min-h-auto lg:min-h-screen lg:snap-start">
           <ScrollReveal direction="right">
             <Projects />
           </ScrollReveal>
         </section>
-        <section className="snap-start">
+
+        <section id="skills" className="min-h-auto lg:min-h-screen lg:snap-start">
           <ScrollReveal>
             <Skills />
           </ScrollReveal>
         </section>
-        <section className="snap-start">
+
+        <section id="certifications" className="min-h-auto lg:min-h-screen lg:snap-start">
           <ScrollReveal direction="left">
             <Certifications />
           </ScrollReveal>
         </section>
-        <section className="snap-start">
+
+        <section id="achievements" className="min-h-auto lg:min-h-screen lg:snap-start">
           <ScrollReveal direction="right">
             <Achievements />
           </ScrollReveal>
         </section>
-        <section className="snap-start">
+
+        <section id="contact" className="min-h-auto lg:min-h-screen lg:snap-start">
           <ScrollReveal>
             <Contact />
           </ScrollReveal>
         </section>
-      </main>
 
-      {/* Footer */}
-      <section className="snap-start">
-        <ScrollReveal>
-          <Footer />
-        </ScrollReveal>
-      </section>
+        {/* Footer */}
+        <section className="lg:snap-start">
+          <ScrollReveal>
+            <Footer />
+          </ScrollReveal>
+        </section>
+      </main>
     </div>
   );
 };

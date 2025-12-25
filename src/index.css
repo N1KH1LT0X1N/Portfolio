@@ -92,6 +92,12 @@
     font-family: 'Satoshi', system-ui, sans-serif;
     background: var(--gradient-hero);
     background-attachment: fixed;
+    cursor: none; /* Hide default cursor globally */
+  }
+  
+  /* Ensure cursor is hidden on all interactive elements too */
+  a, button, input, select, textarea, [role="button"] {
+    cursor: none !important;
   }
 
   /* Selection styling - crimson */
