@@ -1,19 +1,35 @@
 import { ArrowDown, Github, Linkedin } from "lucide-react";
 import { personalInfo, stats } from "@/data/portfolio-data";
 import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
 import heroBg from "@/assets/hero-bg.jpg";
 
 export const Hero = () => {
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrollY(window.scrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Parallax effect: background moves slower than scroll (0.5x speed)
+  const parallaxOffset = scrollY * 0.4;
+
   return (
     <section className="relative min-h-screen flex flex-col pt-20 overflow-hidden">
-      {/* Hero background image */}
+      {/* Hero background image with parallax */}
       <div 
-        className="absolute inset-0 z-0"
+        className="absolute inset-0 z-0 will-change-transform"
         style={{
           backgroundImage: `url(${heroBg})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center top',
           opacity: 0.7,
+          transform: `translateY(${parallaxOffset}px) scale(1.1)`,
         }}
       />
       
