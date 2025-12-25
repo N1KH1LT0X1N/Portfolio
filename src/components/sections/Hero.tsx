@@ -1,36 +1,19 @@
 import { ArrowDown, Github, Linkedin } from "lucide-react";
 import { personalInfo, stats } from "@/data/portfolio-data";
 import { Button } from "@/components/ui/button";
-import { useEffect, useState } from "react";
-import { Typewriter } from "@/components/ui/Typewriter";
 import heroBg from "@/assets/hero-bg.jpg";
 
 export const Hero = () => {
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Parallax effect: background moves slower than scroll (0.5x speed)
-  const parallaxOffset = scrollY * 0.4;
-
   return (
     <section className="relative min-h-screen flex flex-col pt-20 overflow-hidden">
-      {/* Hero background image with parallax */}
+      {/* Hero background image */}
       <div 
-        className="absolute inset-0 z-0 will-change-transform"
+        className="absolute inset-0 z-0"
         style={{
           backgroundImage: `url(${heroBg})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center top',
           opacity: 0.7,
-          transform: `translateY(${parallaxOffset}px) scale(1.1)`,
         }}
       />
       
@@ -81,14 +64,9 @@ export const Hero = () => {
               <span className="text-primary">{personalInfo.name.split(' ').slice(1).join(' ').toUpperCase()}</span>
             </h1>
 
-            {/* Tagline - typewriter effect */}
-            <p className="font-bebas text-xl md:text-2xl text-muted-foreground tracking-[0.2em] mb-4 animate-snap-in stagger-2 h-8">
-              <Typewriter 
-                words={["RELENTLESS · PRECISE · DRIVEN", "INNOVATOR · BUILDER · LEADER", "CODE · CREATE · CONQUER"]}
-                typingSpeed={80}
-                deletingSpeed={40}
-                pauseDuration={3000}
-              />
+            {/* Tagline - sharp, intense */}
+            <p className="font-bebas text-xl md:text-2xl text-muted-foreground tracking-[0.2em] mb-4 animate-snap-in stagger-2">
+              RELENTLESS · PRECISE · DRIVEN
             </p>
 
             {/* Subtitle */}
