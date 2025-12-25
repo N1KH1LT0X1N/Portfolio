@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { Typewriter } from "@/components/ui/Typewriter";
 import heroBg from "@/assets/hero-bg.jpg";
-import { FluidBlob } from "@/components/ui/FluidBlob";
 import { FlowingWaves } from "@/components/ui/FlowingWaves";
 
 export const Hero = () => {
@@ -36,23 +35,23 @@ export const Hero = () => {
         }}
       />
       
-      {/* Dark overlay - lighter to preserve spotlight visibility */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-background/20 via-background/40 to-background/90" />
+      {/* Dark overlay - lighter so the spotlight photo reads clearly */}
+      <div className="absolute inset-0 z-0 bg-gradient-to-b from-background/5 via-background/15 to-background/60" />
 
       {/* Subtle red accent glow */}
       <div 
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full opacity-20 pointer-events-none z-0"
+        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full opacity-15 pointer-events-none z-0"
         style={{
-          background: 'radial-gradient(ellipse at center, hsla(350, 75%, 45%, 0.1) 0%, transparent 60%)',
+          background: 'radial-gradient(ellipse at center, hsla(350, 75%, 45%, 0.08) 0%, transparent 60%)',
           filter: 'blur(80px)',
         }}
       />
 
-      {/* Vignette effect */}
+      {/* Vignette effect (subtle, keep spotlights visible) */}
       <div 
         className="absolute inset-0 pointer-events-none z-0"
         style={{
-          background: 'radial-gradient(ellipse at center, transparent 30%, hsla(0, 0%, 0%, 0.5) 100%)',
+          background: 'radial-gradient(ellipse at center, transparent 40%, hsla(0, 0%, 0%, 0.35) 100%)',
         }}
       />
 
@@ -64,10 +63,8 @@ export const Hero = () => {
         }}
       />
 
-      {/* 3D Fluid Blob */}
-      <FluidBlob />
-      
       {/* Flowing Waves at bottom */}
+      <FlowingWaves />
       <FlowingWaves />
 
       {/* Main content - centered */}
