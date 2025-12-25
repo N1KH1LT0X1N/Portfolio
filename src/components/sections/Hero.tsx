@@ -30,41 +30,83 @@ export const Hero = () => {
           backgroundImage: `url(${heroBg})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center top',
-          opacity: 0.85,
           transform: `translateY(${parallaxOffset}px) scale(1.1)`,
         }}
       />
       
-      {/* Dark overlay - lighter so the spotlight photo reads clearly */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-background/5 via-background/15 to-background/60" />
+      {/* Animated God Rays / Light Beams */}
+      <div className="absolute inset-0 z-[1] pointer-events-none overflow-hidden">
+        {/* Left spotlight ray */}
+        <div 
+          className="absolute top-0 left-[15%] w-[200px] h-[120%] opacity-[0.12]"
+          style={{
+            background: 'linear-gradient(180deg, hsla(40, 90%, 60%, 0.6) 0%, hsla(40, 80%, 50%, 0.2) 40%, transparent 80%)',
+            transform: 'rotate(-15deg) translateY(-10%)',
+            filter: 'blur(30px)',
+            animation: 'pulse 4s ease-in-out infinite',
+          }}
+        />
+        {/* Center-left ray */}
+        <div 
+          className="absolute top-0 left-[30%] w-[150px] h-[110%] opacity-[0.1]"
+          style={{
+            background: 'linear-gradient(180deg, hsla(45, 85%, 55%, 0.5) 0%, hsla(40, 70%, 45%, 0.15) 50%, transparent 85%)',
+            transform: 'rotate(-8deg) translateY(-5%)',
+            filter: 'blur(25px)',
+            animation: 'pulse 5s ease-in-out infinite 0.5s',
+          }}
+        />
+        {/* Center ray */}
+        <div 
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-[180px] h-[100%] opacity-[0.08]"
+          style={{
+            background: 'linear-gradient(180deg, hsla(50, 80%, 60%, 0.4) 0%, hsla(45, 70%, 50%, 0.1) 60%, transparent 90%)',
+            filter: 'blur(35px)',
+            animation: 'pulse 6s ease-in-out infinite 1s',
+          }}
+        />
+        {/* Center-right ray */}
+        <div 
+          className="absolute top-0 right-[30%] w-[150px] h-[110%] opacity-[0.1]"
+          style={{
+            background: 'linear-gradient(180deg, hsla(45, 85%, 55%, 0.5) 0%, hsla(40, 70%, 45%, 0.15) 50%, transparent 85%)',
+            transform: 'rotate(8deg) translateY(-5%)',
+            filter: 'blur(25px)',
+            animation: 'pulse 5s ease-in-out infinite 1.5s',
+          }}
+        />
+        {/* Right spotlight ray */}
+        <div 
+          className="absolute top-0 right-[15%] w-[200px] h-[120%] opacity-[0.12]"
+          style={{
+            background: 'linear-gradient(180deg, hsla(40, 90%, 60%, 0.6) 0%, hsla(40, 80%, 50%, 0.2) 40%, transparent 80%)',
+            transform: 'rotate(15deg) translateY(-10%)',
+            filter: 'blur(30px)',
+            animation: 'pulse 4s ease-in-out infinite 2s',
+          }}
+        />
+      </div>
+      
+      {/* Dark overlay - very subtle at top for text readability */}
+      <div className="absolute inset-0 z-[2] bg-gradient-to-b from-transparent via-transparent to-background/70" />
 
-      {/* Subtle red accent glow */}
+      {/* Vignette effect (subtle) */}
       <div 
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full opacity-15 pointer-events-none z-0"
+        className="absolute inset-0 pointer-events-none z-[2]"
         style={{
-          background: 'radial-gradient(ellipse at center, hsla(350, 75%, 45%, 0.08) 0%, transparent 60%)',
-          filter: 'blur(80px)',
-        }}
-      />
-
-      {/* Vignette effect (subtle, keep spotlights visible) */}
-      <div 
-        className="absolute inset-0 pointer-events-none z-0"
-        style={{
-          background: 'radial-gradient(ellipse at center, transparent 40%, hsla(0, 0%, 0%, 0.35) 100%)',
+          background: 'radial-gradient(ellipse at center, transparent 50%, hsla(0, 0%, 0%, 0.3) 100%)',
         }}
       />
 
       {/* Film grain overlay - cinematic texture */}
       <div 
-        className="absolute inset-0 pointer-events-none z-20 opacity-[0.035] mix-blend-overlay"
+        className="absolute inset-0 pointer-events-none z-20 opacity-[0.025] mix-blend-overlay"
         style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
         }}
       />
 
       {/* Flowing Waves at bottom */}
-      <FlowingWaves />
       <FlowingWaves />
 
       {/* Main content - centered */}
