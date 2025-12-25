@@ -62,7 +62,6 @@ export const Hero = () => {
         }}
       />
 
-
       {/* Main content - centered */}
       <div className="flex-1 flex items-center justify-center relative z-10">
         <div className="section-container">
