@@ -1,8 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 export const SplashScreen = ({ onComplete }: { onComplete: () => void }) => {
   const [progress, setProgress] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
+  const onCompleteRef = useRef(onComplete);
+  
+  // Keep ref updated
+  onCompleteRef.current = onComplete;
 
   useEffect(() => {
     const duration = 2000;
@@ -24,10 +28,14 @@ export const SplashScreen = ({ onComplete }: { onComplete: () => void }) => {
 
   useEffect(() => {
     if (progress >= 100) {
-      setTimeout(() => setIsExiting(true), 300);
-      setTimeout(() => onComplete(), 800);
+      const exitTimer = setTimeout(() => setIsExiting(true), 300);
+      const completeTimer = setTimeout(() => onCompleteRef.current(), 800);
+      return () => {
+        clearTimeout(exitTimer);
+        clearTimeout(completeTimer);
+      };
     }
-  }, [progress, onComplete]);
+  }, [progress]);
 
   return (
     <div

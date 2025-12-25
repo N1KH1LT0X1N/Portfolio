@@ -9,12 +9,17 @@ export const Hero = () => {
   const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
+    const container = document.querySelector('.snap-y');
+    
     const handleScroll = () => {
-      setScrollY(window.scrollY);
+      // Use container scroll if available, fallback to window
+      const scrollTop = container ? container.scrollTop : window.scrollY;
+      setScrollY(scrollTop);
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const target = container || window;
+    target.addEventListener("scroll", handleScroll, { passive: true });
+    return () => target.removeEventListener("scroll", handleScroll);
   }, []);
 
   // Parallax effect: background moves slower than scroll (0.5x speed)
