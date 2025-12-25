@@ -51,6 +51,7 @@ export const experience = [
 ];
 
 export type ProjectStatus = "live" | "archived" | "in-progress";
+export type ProjectType = "personal" | "hackathon" | "academic";
 
 export interface Project {
   id: string;
@@ -63,70 +64,158 @@ export interface Project {
   demo?: string;
   featured: boolean;
   category: "mcp" | "ai" | "ml" | "web";
+  type: ProjectType;
+  isForked?: boolean;
 }
 
-export const featuredProjects: Project[] = [
+// Personal Projects
+export const personalProjects: Project[] = [
+  {
+    id: "freelance-mcp",
+    title: "FreelanceMCP",
+    description: "🚀 AI-powered freelance gig aggregator MCP server for Claude Desktop. Search gigs, generate proposals, negotiate rates & optimize profiles with ChatGroq AI.",
+    tech: ["MCP", "Python", "ChatGroq", "Claude Desktop"],
+    status: "live",
+    github: "https://github.com/N1KH1LT0X1N/FreelanceMCP",
+    featured: true,
+    category: "mcp",
+    type: "personal",
+  },
   {
     id: "spotify-mcp",
     title: "SpotifyMCP",
-    description: "Production-ready MCP server for Spotify - Control playback, manage playlists, search music & more via AI assistants like Claude Desktop",
+    description: "🎵 Production-ready MCP server for Spotify - Control playback, manage playlists, search music & more via AI assistants like Claude Desktop.",
     tech: ["MCP", "Python", "Spotify API", "OAuth 2.1"],
     status: "live",
     github: "https://github.com/N1KH1LT0X1N/SpotifyMCP",
     featured: true,
     category: "mcp",
+    type: "personal",
   },
   {
     id: "medium-agent",
     title: "Medium-Agent",
-    description: "Turn Medium articles into audio, summaries, and AI reports. Features robust scraping with anti-bot bypass and Claude Desktop integration",
+    description: "📚 Turn Medium articles into audio, summaries, and AI reports. Features robust scraping with anti-bot bypass, Claude Desktop (MCP) integration, and Gradio UI.",
     tech: ["MCP", "Python", "Gradio", "LangChain"],
     status: "live",
     github: "https://github.com/N1KH1LT0X1N/Medium-Agent",
     featured: true,
     category: "mcp",
-  },
-  {
-    id: "saral-ai",
-    title: "Saral.AI",
-    description: "Transform research papers into educational videos, podcasts, mind maps, and visual stories using AI. Megathon 2025 Top 10 Finalist",
-    tech: ["AI", "Python", "NLP", "Video Generation"],
-    status: "live",
-    github: "https://github.com/N1KH1LT0X1N/Saral.AI",
-    featured: true,
-    category: "ai",
+    type: "personal",
   },
   {
     id: "research-chatbot",
     title: "Research-Paper-Chatbot",
-    description: "WhatsApp bot that helps students discover papers, get summaries, and quiz themselves using Semantic Scholar & arXiv",
+    description: "📝 A WhatsApp chatbot for asking, searching, summarizing and questioning research papers using Semantic Scholar & arXiv.",
     tech: ["Flask", "Twilio", "Gemini", "SQLite"],
     status: "live",
     github: "https://github.com/N1KH1LT0X1N/Research-Paper-Chatbot",
     demo: "https://wa.me/14155238886?text=join%20pocket-afternoon",
     featured: true,
     category: "ai",
+    type: "personal",
   },
   {
-    id: "road-safety",
-    title: "Road Safety Intervention",
-    description: "AI-powered system for recommending road safety interventions based on IRC standards using Gemini API and hybrid RAG search",
-    tech: ["Python", "Gemini API", "RAG", "Flask"],
+    id: "mediguard-chatbot",
+    title: "MediGuard-Chatbot",
+    description: "🤖 An automated WhatsApp bot that enables programmatic messaging, command handling, and custom interactions using WhatsApp Web API.",
+    tech: ["JavaScript", "WhatsApp Web API", "Node.js"],
     status: "live",
-    github: "https://github.com/N1KH1LT0X1N/Road-Safety-Intervention-Chatbot",
-    featured: true,
-    category: "ai",
+    github: "https://github.com/N1KH1LT0X1N/MediGuard-Chatbot",
+    featured: false,
+    category: "web",
+    type: "personal",
   },
   {
     id: "fifa-analytics",
-    title: "FIFA Analytics",
-    description: "Analyzed 7 FIFA seasons with EDA, feature engineering, interactive visualizations, and wage-prediction models",
+    title: "FIFA-Plotting",
+    description: "😬 I was told to make graphs that might blow your minds, idk how, follow me as I fail miserably (spoiler alert - I did it).",
     tech: ["Python", "Pandas", "Matplotlib", "Scikit-learn"],
     status: "live",
     github: "https://github.com/N1KH1LT0X1N/Fifa-Plotting",
     featured: true,
     category: "ml",
+    type: "personal",
   },
+];
+
+// Hackathon Projects
+export const hackathonProjects: Project[] = [
+  {
+    id: "pramana-ai",
+    title: "Pramana.AI",
+    description: "🧬 AI-powered biomedical research platform built with LangGraph, Groq, and React 19. Features 5 specialized agents, real-time streaming, and MCP integration.",
+    tech: ["React 19", "LangGraph", "Groq", "MCP"],
+    status: "live",
+    github: "https://github.com/N1KH1LT0X1N/Pramana.AI",
+    featured: true,
+    category: "ai",
+    type: "hackathon",
+  },
+  {
+    id: "saral-ai",
+    title: "Saral.AI",
+    description: "🎓 Transform research papers into educational videos, podcasts, mind maps, and visual stories using AI. Megathon 2025 Top 10 Finalist.",
+    tech: ["AI", "Python", "NLP", "Video Generation"],
+    status: "live",
+    github: "https://github.com/N1KH1LT0X1N/Saral.AI",
+    featured: true,
+    category: "ai",
+    type: "hackathon",
+    isForked: true,
+  },
+  {
+    id: "mediguard",
+    title: "MediGuard",
+    description: "🩺 AI-powered clinical triage: blood-test disease prediction + WhatsApp bot integration using XGBoost and FastAPI.",
+    tech: ["Python", "XGBoost", "FastAPI", "ML"],
+    status: "live",
+    github: "https://github.com/N1KH1LT0X1N/MediGuard",
+    featured: true,
+    category: "ai",
+    type: "hackathon",
+    isForked: true,
+  },
+  {
+    id: "sahipay",
+    title: "SahiPay",
+    description: "💸 A Voice-First Financial Trust Network for Bharat. Bridging the literacy gap with AI voice-banking, alternative credit scoring, and 'Grandma-friendly' UI.",
+    tech: ["Voice AI", "FinTech", "React", "Accessibility"],
+    status: "live",
+    github: "https://github.com/N1KH1LT0X1N/SahiPay",
+    featured: true,
+    category: "ai",
+    type: "hackathon",
+    isForked: true,
+  },
+  {
+    id: "vidyasetu",
+    title: "VidyaSetu",
+    description: "📚 Comprehensive digital platform to empower students, faculty, and administrators in managing academic portfolios and institutional accreditation.",
+    tech: ["React", "Node.js", "MongoDB", "EdTech"],
+    status: "live",
+    github: "https://github.com/N1KH1LT0X1N/VidyaSetu",
+    featured: false,
+    category: "web",
+    type: "hackathon",
+  },
+  {
+    id: "road-safety",
+    title: "Road Safety Intervention",
+    description: "🛑 AI-powered system for recommending road safety interventions based on IRC standards using Gemini API and hybrid RAG search.",
+    tech: ["Python", "Gemini API", "RAG", "Flask"],
+    status: "live",
+    github: "https://github.com/N1KH1LT0X1N/Road-Safety-Intervention-Chatbot",
+    featured: true,
+    category: "ai",
+    type: "hackathon",
+  },
+];
+
+// Combined featured projects for main display
+export const featuredProjects: Project[] = [
+  ...personalProjects.filter(p => p.featured),
+  ...hackathonProjects.filter(p => p.featured),
 ];
 
 export const cs50Projects: Project[] = [
@@ -138,6 +227,7 @@ export const cs50Projects: Project[] = [
     status: "archived",
     featured: false,
     category: "ml",
+    type: "academic",
   },
   {
     id: "pagerank",
@@ -147,6 +237,7 @@ export const cs50Projects: Project[] = [
     status: "archived",
     featured: false,
     category: "ml",
+    type: "academic",
   },
   {
     id: "traffic",
@@ -156,6 +247,7 @@ export const cs50Projects: Project[] = [
     status: "archived",
     featured: false,
     category: "ml",
+    type: "academic",
   },
   {
     id: "questions",
@@ -165,6 +257,7 @@ export const cs50Projects: Project[] = [
     status: "archived",
     featured: false,
     category: "ai",
+    type: "academic",
   },
   {
     id: "crossword",
@@ -174,6 +267,7 @@ export const cs50Projects: Project[] = [
     status: "archived",
     featured: false,
     category: "ai",
+    type: "academic",
   },
   {
     id: "tictactoe",
@@ -183,6 +277,7 @@ export const cs50Projects: Project[] = [
     status: "archived",
     featured: false,
     category: "ai",
+    type: "academic",
   },
   {
     id: "nim",
@@ -192,6 +287,7 @@ export const cs50Projects: Project[] = [
     status: "archived",
     featured: false,
     category: "ml",
+    type: "academic",
   },
   {
     id: "minesweeper",
@@ -201,6 +297,7 @@ export const cs50Projects: Project[] = [
     status: "archived",
     featured: false,
     category: "ai",
+    type: "academic",
   },
   {
     id: "parser",
@@ -210,6 +307,7 @@ export const cs50Projects: Project[] = [
     status: "archived",
     featured: false,
     category: "ai",
+    type: "academic",
   },
   {
     id: "degrees",
@@ -219,6 +317,7 @@ export const cs50Projects: Project[] = [
     status: "archived",
     featured: false,
     category: "ai",
+    type: "academic",
   },
 ];
 

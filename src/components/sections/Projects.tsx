@@ -1,9 +1,9 @@
 import { useState, useMemo } from "react";
-import { featuredProjects, cs50Projects } from "@/data/portfolio-data";
+import { personalProjects, hackathonProjects, cs50Projects } from "@/data/portfolio-data";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { GlowCard } from "@/components/ui/GlowCard";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { Code2, ChevronDown, ChevronUp, Layers, Bot, Brain } from "lucide-react";
+import { Code2, ChevronDown, ChevronUp, Layers, Bot, Brain, Rocket, Trophy, GitFork } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -17,12 +17,15 @@ const categories = [
 export const Projects = () => {
   const [showCS50, setShowCS50] = useState(false);
   const [activeCategory, setActiveCategory] = useState("all");
+  const [activeTab, setActiveTab] = useState<"personal" | "hackathon">("personal");
+
+  const currentProjects = activeTab === "personal" ? personalProjects : hackathonProjects;
 
   const filteredProjects = useMemo(() => 
     activeCategory === "all" 
-      ? featuredProjects 
-      : featuredProjects.filter(p => p.category === activeCategory),
-    [activeCategory]
+      ? currentProjects 
+      : currentProjects.filter(p => p.category === activeCategory),
+    [activeCategory, currentProjects]
   );
 
   return (
@@ -46,7 +49,37 @@ export const Projects = () => {
           </p>
         </ScrollReveal>
 
-        {/* Category Filter - Sharp, minimal */}
+        {/* Project Type Tabs */}
+        <ScrollReveal delay={0.05} className="flex justify-center gap-2 mb-8">
+          <button
+            onClick={() => { setActiveTab("personal"); setActiveCategory("all"); }}
+            className={cn(
+              "inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-medium transition-all duration-200 border",
+              activeTab === "personal"
+                ? "bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/20"
+                : "bg-card text-muted-foreground border-border hover:border-primary/50 hover:text-foreground"
+            )}
+          >
+            <Rocket className="w-4 h-4" />
+            PERSONAL PROJECTS
+            <span className="ml-1 px-2 py-0.5 text-xs rounded bg-background/20">{personalProjects.length}</span>
+          </button>
+          <button
+            onClick={() => { setActiveTab("hackathon"); setActiveCategory("all"); }}
+            className={cn(
+              "inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-medium transition-all duration-200 border",
+              activeTab === "hackathon"
+                ? "bg-secondary text-secondary-foreground border-secondary shadow-lg shadow-secondary/20"
+                : "bg-card text-muted-foreground border-border hover:border-secondary/50 hover:text-foreground"
+            )}
+          >
+            <Trophy className="w-4 h-4" />
+            HACKATHON PROJECTS
+            <span className="ml-1 px-2 py-0.5 text-xs rounded bg-background/20">{hackathonProjects.length}</span>
+          </button>
+        </ScrollReveal>
+
+        {/* Category Filter */}
         <ScrollReveal delay={0.1} className="flex flex-wrap items-center justify-center gap-2 mb-12">
           {categories.map((cat) => {
             const Icon = cat.icon;
@@ -69,20 +102,35 @@ export const Projects = () => {
           })}
         </ScrollReveal>
 
-        {/* Featured Projects Grid */}
+        {/* Projects Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-16">
           {filteredProjects.map((project, index) => (
             <ScrollReveal
               key={project.id}
               delay={index * 0.05}
               className={cn(
-                index === 0 && "md:col-span-2 lg:col-span-1"
+                index === 0 && filteredProjects.length > 2 && "md:col-span-2 lg:col-span-1"
               )}
             >
-              <ProjectCard project={project} />
+              <div className="relative">
+                {project.isForked && (
+                  <div className="absolute -top-2 -right-2 z-10 flex items-center gap-1 px-2 py-0.5 rounded bg-secondary/90 text-secondary-foreground text-[10px] font-mono">
+                    <GitFork className="w-3 h-3" />
+                    FORKED
+                  </div>
+                )}
+                <ProjectCard project={project} />
+              </div>
             </ScrollReveal>
           ))}
         </div>
+
+        {/* Empty State */}
+        {filteredProjects.length === 0 && (
+          <div className="text-center py-12 text-muted-foreground">
+            No projects found in this category.
+          </div>
+        )}
 
         {/* CS50 Projects Section */}
         <ScrollReveal delay={0.2}>
