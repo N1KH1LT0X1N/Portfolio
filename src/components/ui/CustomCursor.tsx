@@ -88,39 +88,50 @@ export const CustomCursor = () => {
     };
   }, [createParticles]);
 
-  // Smooth trailing effect
+  // Smooth trailing effect using requestAnimationFrame
   useEffect(() => {
+    let animationId: number;
+    
     const animateTrail = () => {
       setTrailPosition((prev) => ({
         x: prev.x + (position.x - prev.x) * 0.15,
         y: prev.y + (position.y - prev.y) * 0.15,
       }));
+      animationId = requestAnimationFrame(animateTrail);
     };
 
-    const interval = setInterval(animateTrail, 16);
-    return () => clearInterval(interval);
+    animationId = requestAnimationFrame(animateTrail);
+    return () => cancelAnimationFrame(animationId);
   }, [position]);
 
-  // Animate particles
+  // Animate particles using requestAnimationFrame
   useEffect(() => {
     if (particles.length === 0) return;
+    
+    let animationId: number;
+    let lastTime = 0;
+    const frameInterval = 16; // ~60fps
 
-    const animateParticles = () => {
-      setParticles((prev) =>
-        prev
-          .map((p) => ({
-            ...p,
-            x: p.x + Math.cos(p.angle) * p.speed,
-            y: p.y + Math.sin(p.angle) * p.speed,
-            life: p.life - 0.03,
-            speed: p.speed * 0.95,
-          }))
-          .filter((p) => p.life > 0)
-      );
+    const animateParticles = (currentTime: number) => {
+      if (currentTime - lastTime >= frameInterval) {
+        lastTime = currentTime;
+        setParticles((prev) =>
+          prev
+            .map((p) => ({
+              ...p,
+              x: p.x + Math.cos(p.angle) * p.speed,
+              y: p.y + Math.sin(p.angle) * p.speed,
+              life: p.life - 0.03,
+              speed: p.speed * 0.95,
+            }))
+            .filter((p) => p.life > 0)
+        );
+      }
+      animationId = requestAnimationFrame(animateParticles);
     };
 
-    const interval = setInterval(animateParticles, 16);
-    return () => clearInterval(interval);
+    animationId = requestAnimationFrame(animateParticles);
+    return () => cancelAnimationFrame(animationId);
   }, [particles.length]);
 
   // Hide on touch devices
