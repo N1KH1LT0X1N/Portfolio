@@ -12,6 +12,7 @@ import { Contact } from "@/components/sections/Contact";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { BackToTop } from "@/components/ui/BackToTop";
+import { CustomCursor } from "@/components/ui/CustomCursor";
 import { useKeyboardNavigation } from "@/hooks/useKeyboardNavigation";
 
 const Index = () => {
@@ -19,6 +20,9 @@ const Index = () => {
   useKeyboardNavigation({ totalSections: 9 });
   return (
     <div className="relative min-h-screen snap-y snap-mandatory overflow-y-auto h-screen scroll-smooth">
+      {/* Custom Cursor */}
+      <CustomCursor />
+
       {/* Animated Neural Grid Background */}
       <NeuralGrid />
 
