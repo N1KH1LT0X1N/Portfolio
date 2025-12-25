@@ -49,7 +49,7 @@ export const NeuralGrid = () => {
       if (!ctx) return;
       ctx.beginPath();
       ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `hsla(160, 60%, 60%, ${particle.opacity})`;
+      ctx.fillStyle = `hsla(350, 75%, 50%, ${particle.opacity})`;
       ctx.fill();
     };
 
@@ -69,7 +69,7 @@ export const NeuralGrid = () => {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `hsla(160, 50%, 50%, ${opacity})`;
+            ctx.strokeStyle = `hsla(350, 60%, 45%, ${opacity})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
