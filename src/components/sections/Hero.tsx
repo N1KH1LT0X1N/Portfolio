@@ -4,8 +4,6 @@ import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { Typewriter } from "@/components/ui/Typewriter";
 import heroBg from "@/assets/hero-bg.jpg";
-import { FluidBlob } from "@/components/ui/FluidBlob";
-import { FlowingWaves } from "@/components/ui/FlowingWaves";
 
 export const Hero = () => {
   const [scrollY, setScrollY] = useState(0);
@@ -64,11 +62,6 @@ export const Hero = () => {
         }}
       />
 
-      {/* 3D Fluid Blob */}
-      <FluidBlob />
-      
-      {/* Flowing Waves at bottom */}
-      <FlowingWaves />
 
       {/* Main content - centered */}
       <div className="flex-1 flex items-center justify-center relative z-10">
