@@ -27,7 +27,7 @@ const Index = () => {
   }
 
   return (
-    <div className="relative min-h-screen w-full bg-background overflow-x-hidden selection:bg-primary/30">
+    <div className="relative min-h-screen w-full bg-background overflow-x-hidden selection:bg-primary/30 mesh-gradient">
 
       {/* Animated Neural Grid Background */}
       <NeuralGrid />
