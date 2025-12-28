@@ -14,9 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        'clash': ['"Clash Display"', 'system-ui', 'sans-serif'],
+        'bebas': ['"Bebas Neue"', 'Arial Narrow', 'sans-serif'],
         'mono': ['"JetBrains Mono"', 'monospace'],
-        'cabinet': ['"Cabinet Grotesk"', 'system-ui', 'sans-serif'],
+        'satoshi': ['Satoshi', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

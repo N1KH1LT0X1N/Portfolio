@@ -7,18 +7,12 @@ import heroBg from "@/assets/hero-bg.jpg";
 
 export const Hero = () => {
   const [scrollY, setScrollY] = useState(0);
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    // Trigger animations after mount
-    const timer = setTimeout(() => setIsLoaded(true), 100);
-    return () => clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     const container = document.querySelector('.snap-y');
 
     const handleScroll = () => {
+      // Use container scroll if available, fallback to window
       const scrollTop = container ? container.scrollTop : window.scrollY;
       setScrollY(scrollTop);
     };
@@ -28,10 +22,11 @@ export const Hero = () => {
     return () => target.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Parallax effect: background moves slower than scroll (0.5x speed)
   const parallaxOffset = scrollY * 0.4;
 
   return (
-    <section className="relative min-h-screen flex flex-col pt-20 overflow-hidden geo-grid">
+    <section className="relative min-h-screen flex flex-col pt-20 overflow-hidden">
       {/* Hero background image with parallax */}
       <div
         className="absolute inset-0 z-0 will-change-transform"
@@ -39,147 +34,108 @@ export const Hero = () => {
           backgroundImage: `url(${heroBg})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center top',
-          opacity: 0.5,
+          opacity: 0.7,
           transform: `translateY(${parallaxOffset}px) scale(1.1)`,
         }}
       />
 
-      {/* Layered gradient overlays for depth */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-background/30 via-background/70 to-background" />
-      
-      {/* Mesh gradient effect */}
-      <div 
-        className="absolute inset-0 z-0 pointer-events-none"
-        style={{
-          background: `
-            radial-gradient(ellipse at 25% 30%, hsla(355, 85%, 55%, 0.12) 0%, transparent 45%),
-            radial-gradient(ellipse at 75% 70%, hsla(175, 75%, 45%, 0.08) 0%, transparent 45%)
-          `,
-        }}
-      />
+      {/* Dark overlay for text readability */}
+      <div className="absolute inset-0 z-0 bg-gradient-to-b from-background/40 via-background/60 to-background" />
 
-      {/* Diagonal accent lines */}
-      <div 
-        className="absolute inset-0 z-0 pointer-events-none opacity-30"
+      {/* Subtle red accent glow */}
+      <div
+        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full opacity-30 pointer-events-none z-0"
         style={{
-          background: `repeating-linear-gradient(
-            -45deg,
-            transparent,
-            transparent 80px,
-            hsla(355, 85%, 55%, 0.02) 80px,
-            hsla(355, 85%, 55%, 0.02) 81px
-          )`,
+          background: 'radial-gradient(ellipse at center, hsla(350, 75%, 45%, 0.15) 0%, transparent 60%)',
+          filter: 'blur(80px)',
         }}
       />
 
       {/* Main content - centered */}
       <div className="flex-1 flex items-center justify-center relative z-10">
         <div className="section-container">
-          <div className="max-w-5xl mx-auto text-center">
-            {/* Status badge */}
-            <div 
-              className={`inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-primary/40 bg-primary/5 mb-10 backdrop-blur-sm ${isLoaded ? 'reveal-scale' : 'opacity-0'}`}
-              style={{ animationDelay: '0.1s' }}
-            >
+          <div className="max-w-4xl mx-auto text-center">
+            {/* Status badge - minimal */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 mb-8 animate-snap-in backdrop-blur-sm">
               <span className="w-2 h-2 rounded-full bg-primary pulse-live" />
-              <span className="text-sm font-medium text-foreground tracking-wide">
+              <span className="text-sm font-medium text-foreground/90 tracking-wide">
                 Open to Opportunities
               </span>
             </div>
 
-            {/* Main headline - Clash Display */}
-            <h1 className="font-clash text-7xl sm:text-8xl md:text-9xl lg:text-[10rem] xl:text-[11rem] font-semibold mb-6 tracking-tight leading-[0.85] overflow-hidden">
-              <span 
-                className={`block ${isLoaded ? 'reveal-up' : 'opacity-0'}`}
-                style={{ animationDelay: '0.2s' }}
-              >
-                <span className="text-foreground">{personalInfo.name.split(' ')[0]}</span>
+            {/* Main headline - Responsive condensed type */}
+            <h1 className="font-bebas text-6xl sm:text-8xl md:text-9xl lg:text-8xl xl:text-9xl mb-6 tracking-wider leading-none overflow-hidden text-balance">
+              <span className="block animate-text-reveal text-foreground" style={{ animationDelay: '0.1s' }}>
+                {personalInfo.name.split(' ')[0].toUpperCase()}
               </span>
-              <span 
-                className={`block ${isLoaded ? 'reveal-up' : 'opacity-0'}`}
-                style={{ animationDelay: '0.35s' }}
-              >
-                <span className="text-gradient-accent">{personalInfo.name.split(' ').slice(1).join(' ')}</span>
+              <span className="block animate-text-reveal text-primary" style={{ animationDelay: '0.2s' }}>
+                {personalInfo.name.split(' ').slice(1).join(' ').toUpperCase()}
               </span>
             </h1>
 
-            {/* Tagline - typewriter effect */}
-            <div 
-              className={`${isLoaded ? 'reveal-up' : 'opacity-0'}`}
-              style={{ animationDelay: '0.5s' }}
-            >
-              <p className="font-mono text-sm md:text-base text-muted-foreground tracking-[0.3em] uppercase mb-4 h-6">
-                <Typewriter
-                  words={["Build · Ship · Iterate", "AI · ML · Deep Learning", "Code · Create · Innovate"]}
-                  typingSpeed={80}
-                  deletingSpeed={40}
-                  pauseDuration={3000}
-                />
-              </p>
-            </div>
+            {/* Tagline - typewriter effect with shimmer */}
+            <p className="font-bebas text-lg md:text-xl text-muted-foreground tracking-[0.2em] mb-4 animate-snap-in stagger-2 h-8">
+              <Typewriter
+                words={["RELENTLESS · PRECISE · DRIVEN", "INNOVATOR · BUILDER · LEADER", "CODE · CREATE · CONQUER"]}
+                typingSpeed={80}
+                deletingSpeed={40}
+                pauseDuration={3000}
+              />
+            </p>
 
             {/* Subtitle */}
-            <p 
-              className={`text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 font-cabinet ${isLoaded ? 'reveal-up' : 'opacity-0'}`}
-              style={{ animationDelay: '0.65s' }}
-            >
+            <p className="text-base md:text-lg text-muted-foreground max-w-xl mx-auto mb-8 animate-snap-in stagger-3">
               {personalInfo.title}
             </p>
 
-            {/* CTAs */}
-            <div 
-              className={`flex flex-wrap items-center justify-center gap-4 ${isLoaded ? 'reveal-up' : 'opacity-0'}`}
-              style={{ animationDelay: '0.8s' }}
-            >
+            {/* CTAs - stark contrast with better hover */}
+            <div className="flex flex-wrap items-center justify-center gap-4 animate-snap-in stagger-4">
               <Button
                 asChild
                 size="lg"
-                className="font-medium rounded bg-primary text-primary-foreground hover:bg-primary/90 px-10 h-14 tracking-wide text-base hover:shadow-[0_0_40px_-5px_hsl(var(--primary)/0.5)] transition-all duration-300"
+                className="font-medium rounded bg-primary text-primary-foreground hover:bg-primary/90 px-8 h-12 tracking-wide hover:shadow-[0_0_30px_-5px_hsl(var(--primary)/0.5)] transition-all duration-200"
               >
                 <a href="#projects">
-                  View Projects
+                  VIEW PROJECTS
                 </a>
               </Button>
               <Button
                 asChild
                 variant="outline"
                 size="lg"
-                className="font-medium rounded border-border bg-transparent text-foreground hover:border-secondary hover:text-secondary px-10 h-14 tracking-wide text-base hover:shadow-[0_0_30px_-5px_hsl(var(--secondary)/0.3)] transition-all duration-300"
+                className="font-medium rounded border-foreground/30 text-foreground hover:border-primary hover:text-primary px-8 h-12 tracking-wide hover:shadow-[0_0_20px_-5px_hsl(var(--primary)/0.3)] transition-all duration-200"
               >
                 <a href="#about">
-                  About Me
+                  ABOUT ME
                 </a>
               </Button>
             </div>
 
-            {/* Stats row */}
-            <div 
-              className={`flex flex-wrap items-center justify-center gap-10 md:gap-16 mt-20 ${isLoaded ? 'reveal-up' : 'opacity-0'}`}
-              style={{ animationDelay: '0.95s' }}
-            >
-              <div className="text-center group">
-                <div className="font-clash text-5xl md:text-6xl font-semibold text-foreground tracking-tight group-hover:text-primary transition-colors duration-300">
+            {/* Stats row - minimal, bold */}
+            <div className="flex flex-wrap items-center justify-center gap-12 mt-16 animate-snap-in stagger-5">
+              <div className="text-center">
+                <div className="font-bebas text-4xl md:text-5xl text-foreground tracking-wide">
                   {stats.repositories}
                 </div>
-                <div className="text-xs text-muted-foreground font-mono uppercase tracking-[0.2em] mt-2">
+                <div className="text-xs text-muted-foreground font-mono uppercase tracking-widest mt-1">
                   Repositories
                 </div>
               </div>
-              <div className="w-px h-14 bg-gradient-to-b from-transparent via-border to-transparent" />
-              <div className="text-center group">
-                <div className="font-clash text-5xl md:text-6xl font-semibold text-foreground tracking-tight group-hover:text-secondary transition-colors duration-300">
+              <div className="w-px h-12 bg-primary/30" />
+              <div className="text-center">
+                <div className="font-bebas text-4xl md:text-5xl text-foreground tracking-wide">
                   {stats.cgpa}
                 </div>
-                <div className="text-xs text-muted-foreground font-mono uppercase tracking-[0.2em] mt-2">
+                <div className="text-xs text-muted-foreground font-mono uppercase tracking-widest mt-1">
                   CGPA
                 </div>
               </div>
-              <div className="w-px h-14 bg-gradient-to-b from-transparent via-border to-transparent" />
-              <div className="text-center group">
-                <div className="font-clash text-5xl md:text-6xl font-semibold text-foreground tracking-tight group-hover:text-primary transition-colors duration-300">
+              <div className="w-px h-12 bg-primary/30" />
+              <div className="text-center">
+                <div className="font-bebas text-4xl md:text-5xl text-foreground tracking-wide">
                   {stats.hackathons}
                 </div>
-                <div className="text-xs text-muted-foreground font-mono uppercase tracking-[0.2em] mt-2">
+                <div className="text-xs text-muted-foreground font-mono uppercase tracking-widest mt-1">
                   Hackathons
                 </div>
               </div>
@@ -189,42 +145,39 @@ export const Hero = () => {
       </div>
 
       {/* Bottom bar - scroll indicator left, social right */}
-      <div 
-        className={`relative z-10 pb-10 ${isLoaded ? 'reveal-up' : 'opacity-0'}`}
-        style={{ animationDelay: '1.1s' }}
-      >
+      <div className="relative z-10 pb-8">
         <div className="section-container">
           <div className="flex items-center justify-between">
             {/* Scroll Indicator */}
             <a
               href="#about"
-              className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors duration-300 group"
+              className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors group"
             >
-              <div className="w-12 h-12 rounded border border-border flex items-center justify-center group-hover:border-primary group-hover:bg-primary/5 transition-all duration-300">
-                <ArrowDown className="w-4 h-4 animate-bounce" />
+              <div className="w-10 h-10 rounded border border-primary/30 flex items-center justify-center group-hover:border-primary group-hover:bg-primary/10 transition-colors">
+                <ArrowDown className="w-4 h-4" />
               </div>
-              <span className="text-xs font-mono tracking-[0.2em] uppercase hidden sm:block">
-                Scroll
+              <span className="text-xs font-mono tracking-wider">
+                SCROLL DOWN
               </span>
             </a>
 
             {/* Social links */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <a
                 href={personalInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-12 h-12 rounded border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary hover:bg-primary/5 transition-all duration-300"
+                className="w-10 h-10 rounded border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors"
               >
-                <Github className="w-5 h-5" />
+                <Github className="w-4 h-4" />
               </a>
               <a
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-12 h-12 rounded border border-border flex items-center justify-center text-muted-foreground hover:text-secondary hover:border-secondary hover:bg-secondary/5 transition-all duration-300"
+                className="w-10 h-10 rounded border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors"
               >
-                <Linkedin className="w-5 h-5" />
+                <Linkedin className="w-4 h-4" />
               </a>
             </div>
           </div>
