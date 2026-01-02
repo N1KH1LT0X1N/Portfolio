@@ -3,10 +3,13 @@ import { personalInfo, stats } from "@/data/portfolio-data";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { Typewriter } from "@/components/ui/Typewriter";
+import { useTheme } from "next-themes";
 import heroBg from "@/assets/hero-bg.jpg";
 
 export const Hero = () => {
   const [scrollY, setScrollY] = useState(0);
+  const { theme, resolvedTheme } = useTheme();
+  const isDarkMode = theme === "dark" || resolvedTheme === "dark";
 
   useEffect(() => {
     const container = document.querySelector('main');
@@ -27,20 +30,26 @@ export const Hero = () => {
 
   return (
     <section className="relative min-h-screen flex flex-col pt-20 overflow-hidden">
-      {/* Hero background image with parallax */}
-      <div
-        className="absolute inset-0 z-0 will-change-transform"
-        style={{
-          backgroundImage: `url(${heroBg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center top',
-          opacity: 0.7,
-          transform: `translateY(${parallaxOffset}px) scale(1.1)`,
-        }}
-      />
+      {/* Hero background image with parallax - DARK MODE ONLY */}
+      {isDarkMode && (
+        <div
+          className="absolute inset-0 z-0 will-change-transform"
+          style={{
+            backgroundImage: `url(${heroBg})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center top',
+            opacity: 0.7,
+            transform: `translateY(${parallaxOffset}px) scale(1.1)`,
+          }}
+        />
+      )}
 
-      {/* Dark overlay for text readability */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-background/40 via-background/60 to-background" />
+      {/* Overlay for text readability - adjusted for theme */}
+      <div className={`absolute inset-0 z-0 bg-gradient-to-b ${
+        isDarkMode 
+          ? "from-background/40 via-background/60 to-background" 
+          : "from-background/10 via-background/30 to-background"
+      }`} />
 
       {/* Subtle red accent glow */}
       <div
