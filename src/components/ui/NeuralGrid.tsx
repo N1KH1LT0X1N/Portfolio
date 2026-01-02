@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useTheme } from "next-themes";
 
 interface Particle {
   x: number;
@@ -14,6 +15,15 @@ export const NeuralGrid = () => {
   const mouseRef = useRef({ x: 0, y: 0 });
   const particlesRef = useRef<Particle[]>([]);
   const animationRef = useRef<number>();
+  const isDarkModeRef = useRef(true);
+
+  const { theme, resolvedTheme } = useTheme();
+  const isDarkMode = theme === "dark" || resolvedTheme === "dark";
+
+  // Update ref when theme changes
+  useEffect(() => {
+    isDarkModeRef.current = isDarkMode;
+  }, [isDarkMode]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -38,7 +48,10 @@ export const NeuralGrid = () => {
           vx: (Math.random() - 0.5) * 0.2,
           vy: (Math.random() - 0.5) * 0.2,
           radius: Math.random() * 1.5 + 0.5,
-          opacity: Math.random() * 0.3 + 0.1,
+          // Light mode: higher opacity (0.4-0.7) | Dark mode: subtle (0.1-0.4)
+          opacity: isDarkModeRef.current
+            ? Math.random() * 0.3 + 0.1
+            : Math.random() * 0.3 + 0.4,
         });
       }
 
@@ -49,8 +62,10 @@ export const NeuralGrid = () => {
       if (!ctx) return;
       ctx.beginPath();
       ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-      // Use CSS variable - primary color (350, 75%, 45%)
-      ctx.fillStyle = `hsla(var(--primary-h, 350), var(--primary-s, 75%), var(--primary-l, 45%), ${particle.opacity})`;
+      // Light mode: darker, more saturated crimson | Dark mode: standard
+      ctx.fillStyle = isDarkModeRef.current
+        ? `hsla(350, 75%, 45%, ${particle.opacity})`
+        : `hsla(350, 85%, 40%, ${particle.opacity})`;
       ctx.fill();
     };
 
@@ -66,29 +81,35 @@ export const NeuralGrid = () => {
           const distance = Math.sqrt(dx * dx + dy * dy);
 
           if (distance < maxDistance) {
-            const opacity = (1 - distance / maxDistance) * 0.08;
+            // Light mode: 0.15 max | Dark mode: 0.08 max
+            const opacity = (1 - distance / maxDistance) * (isDarkModeRef.current ? 0.08 : 0.15);
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            // Use primary color for connections
-            ctx.strokeStyle = `hsla(var(--primary-h, 350), var(--primary-s, 60%), var(--primary-l, 45%), ${opacity})`;
+            // Light mode: darker crimson | Dark mode: standard
+            ctx.strokeStyle = isDarkModeRef.current
+              ? `hsla(350, 60%, 45%, ${opacity})`
+              : `hsla(350, 75%, 35%, ${opacity})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
         }
 
-        // Connect to mouse with purple
+        // Connect to mouse
         const dx = particles[i].x - mouseRef.current.x;
         const dy = particles[i].y - mouseRef.current.y;
         const distance = Math.sqrt(dx * dx + dy * dy);
 
         if (distance < 120) {
-          const opacity = (1 - distance / 120) * 0.2;
+          // Light mode: 0.35 max | Dark mode: 0.2 max
+          const opacity = (1 - distance / 120) * (isDarkModeRef.current ? 0.2 : 0.35);
           ctx.beginPath();
           ctx.moveTo(particles[i].x, particles[i].y);
           ctx.lineTo(mouseRef.current.x, mouseRef.current.y);
-          // Use secondary color for mouse connections
-          ctx.strokeStyle = `hsla(var(--secondary-h, 35), var(--secondary-s, 30%), var(--secondary-l, 70%), ${opacity})`;
+          // Light mode: darker amber | Dark mode: standard amber
+          ctx.strokeStyle = isDarkModeRef.current
+            ? `hsla(35, 30%, 70%, ${opacity})`
+            : `hsla(35, 50%, 45%, ${opacity})`;
           ctx.lineWidth = 0.6;
           ctx.stroke();
         }
@@ -158,13 +179,13 @@ export const NeuralGrid = () => {
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("mousemove", handleMouseMove);
     };
-  }, []);
+  }, [isDarkMode]); // Re-create particles when theme changes
 
   return (
     <canvas
       ref={canvasRef}
       className="fixed inset-0 pointer-events-none z-0"
-      style={{ opacity: 0.5 }}
+      style={{ opacity: isDarkMode ? 0.5 : 0.7 }}
     />
   );
 };
