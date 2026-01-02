@@ -7,13 +7,13 @@ interface UseKeyboardNavigationOptions {
 
 export const useKeyboardNavigation = ({
   totalSections,
-  containerSelector = ".snap-y",
+  containerSelector = "main",
 }: UseKeyboardNavigationOptions) => {
   const scrollToSection = useCallback((index: number) => {
     const container = document.querySelector(containerSelector);
     if (!container) return;
     
-    const sections = Array.from(container.querySelectorAll('.snap-start'));
+    const sections = Array.from(container.querySelectorAll('[class*="snap-start"]'));
     if (sections.length === 0) return;
     
     const targetIndex = Math.max(0, Math.min(index, sections.length - 1));
@@ -24,7 +24,7 @@ export const useKeyboardNavigation = ({
     const container = document.querySelector(containerSelector);
     if (!container) return 0;
     
-    const sections = Array.from(container.querySelectorAll('.snap-start'));
+    const sections = Array.from(container.querySelectorAll('[class*="snap-start"]'));
     if (sections.length === 0) return 0;
     
     // Find the section that's most visible in viewport

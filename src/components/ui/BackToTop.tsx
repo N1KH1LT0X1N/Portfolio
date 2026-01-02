@@ -7,7 +7,7 @@ export const BackToTop = () => {
   const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
-    const container = document.querySelector('.snap-y');
+    const container = document.querySelector('main');
     
     const handleScroll = () => {
       if (!container) return;
@@ -21,7 +21,7 @@ export const BackToTop = () => {
   }, []);
 
   const scrollToTop = () => {
-    const container = document.querySelector('.snap-y');
+    const container = document.querySelector('main');
     container?.scrollTo({ top: 0, behavior: "smooth" });
   };
 
