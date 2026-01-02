@@ -4,7 +4,7 @@ export const ScrollProgress = () => {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const container = document.querySelector('.snap-y');
+    const container = document.querySelector('main');
     
     const handleScroll = () => {
       if (!container) return;

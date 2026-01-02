@@ -477,9 +477,249 @@ export const achievements: Achievement[] = [
 
 export const navLinks = [
   { href: "#about", label: "About" },
+  { href: "#blog", label: "Blog" },
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
+  { href: "#certifications", label: "Certifications" },
   { href: "#achievements", label: "Achievements" },
   { href: "#contact", label: "Contact" },
+];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// BLOG POSTS
+// ═══════════════════════════════════════════════════════════════════════════
+
+export interface BlogPost {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  date: string;
+  readTime: string;
+  category: string;
+  tags: string[];
+  featured: boolean;
+}
+
+export const blogPosts: BlogPost[] = [
+  {
+    id: "1",
+    slug: "getting-started-with-mcp-servers",
+    title: "Getting Started with MCP Servers",
+    excerpt: "A comprehensive guide to building Model Context Protocol servers for Claude Desktop. Learn how to create powerful AI integrations that extend Claude's capabilities.",
+    content: `# Getting Started with MCP Servers
+
+The Model Context Protocol (MCP) is a powerful way to extend Claude Desktop's capabilities by creating custom servers that provide tools, resources, and prompts.
+
+## What is MCP?
+
+MCP is an open protocol that enables AI assistants like Claude to interact with external systems through a standardized interface. Think of it as a way to give Claude "superpowers" by connecting it to APIs, databases, and custom logic.
+
+## Why Build MCP Servers?
+
+- **Extend Claude's capabilities** with custom tools
+- **Access external data sources** like databases and APIs
+- **Automate workflows** through AI-powered integrations
+- **Create reusable components** for AI applications
+
+## Setting Up Your First Server
+
+To get started, you'll need Python 3.10+ and the MCP SDK:
+
+\`pip install mcp\`
+
+### Basic Server Structure
+
+Every MCP server follows a similar pattern: define tools, implement handlers, and expose resources.
+
+## Best Practices
+
+- Keep tools focused and single-purpose
+- Provide clear descriptions for Claude
+- Handle errors gracefully
+- Use async operations for I/O
+
+Building MCP servers opens up endless possibilities for AI integration. Start simple and iterate!`,
+    date: "Dec 2025",
+    readTime: "5 min",
+    category: "MCP",
+    tags: ["AI", "Claude", "MCP", "Python"],
+    featured: true,
+  },
+  {
+    id: "2",
+    slug: "building-ai-agents-with-langgraph",
+    title: "Building AI Agents with LangGraph",
+    excerpt: "Explore how to create sophisticated AI agents using LangGraph's graph-based architecture for complex reasoning and multi-step tasks.",
+    content: `# Building AI Agents with LangGraph
+
+LangGraph provides a powerful framework for building stateful, multi-step AI agents that can reason and take actions.
+
+## Why LangGraph?
+
+Traditional LLM chains are linear, but real-world problems often require:
+
+- Conditional branching
+- Loops and iterations
+- State management
+- Parallel execution
+
+LangGraph solves these with a graph-based architecture.
+
+## Core Concepts
+
+### Nodes
+Functions that process state and return updates.
+
+### Edges
+Define flow between nodes, can be conditional.
+
+### State
+Shared context that persists across the graph.
+
+## Building a Research Agent
+
+Here's how to structure a multi-step research agent:
+
+1. **Query Expansion** - Generate search variations
+2. **Web Search** - Fetch relevant sources
+3. **Content Extraction** - Parse and clean data
+4. **Synthesis** - Combine findings into coherent output
+
+## Real-World Applications
+
+- Biomedical research assistants
+- Code analysis and generation
+- Document processing pipelines
+- Customer support automation
+
+LangGraph makes building complex agents intuitive and maintainable.`,
+    date: "Nov 2025",
+    readTime: "7 min",
+    category: "AI",
+    tags: ["AI", "LangGraph", "Agents", "Python"],
+    featured: false,
+  },
+  {
+    id: "3",
+    slug: "machine-learning-fundamentals",
+    title: "Machine Learning Fundamentals: A Practical Guide",
+    excerpt: "Essential ML concepts every aspiring data scientist should know, from supervised learning to neural networks.",
+    content: `# Machine Learning Fundamentals
+
+Machine learning is transforming how we solve problems. Here's a practical guide to the essential concepts.
+
+## Types of Learning
+
+### Supervised Learning
+Learn from labeled examples. Classification and regression.
+
+### Unsupervised Learning
+Find patterns in unlabeled data. Clustering and dimensionality reduction.
+
+### Reinforcement Learning
+Learn through trial and error. Agents and rewards.
+
+## Key Algorithms
+
+- **Linear Regression** - Predict continuous values
+- **Logistic Regression** - Binary classification
+- **Decision Trees** - Interpretable models
+- **Random Forests** - Ensemble learning
+- **Neural Networks** - Deep learning foundation
+
+## The ML Pipeline
+
+1. Data Collection
+2. Preprocessing
+3. Feature Engineering
+4. Model Selection
+5. Training
+6. Evaluation
+7. Deployment
+
+## Common Pitfalls
+
+- Overfitting to training data
+- Data leakage
+- Ignoring class imbalance
+- Skipping cross-validation
+
+## Tools of the Trade
+
+- **Scikit-learn** for classical ML
+- **PyTorch/TensorFlow** for deep learning
+- **Pandas** for data manipulation
+- **Matplotlib/Seaborn** for visualization
+
+Start with simple models and increase complexity only when needed.`,
+    date: "Oct 2025",
+    readTime: "8 min",
+    category: "ML",
+    tags: ["Machine Learning", "Python", "Data Science"],
+    featured: false,
+  },
+  {
+    id: "4",
+    slug: "whatsapp-bots-with-python",
+    title: "Building WhatsApp Bots with Python",
+    excerpt: "Learn how to create intelligent WhatsApp chatbots using Python, Twilio, and AI APIs for automated messaging.",
+    content: `# Building WhatsApp Bots with Python
+
+WhatsApp bots can automate customer support, send notifications, and create interactive experiences.
+
+## Architecture Overview
+
+The typical stack includes:
+- Flask/FastAPI for the webhook server
+- Twilio for WhatsApp API access
+- AI APIs (Gemini, OpenAI) for intelligence
+
+## Setting Up Twilio
+
+1. Create a Twilio account
+2. Set up a WhatsApp sandbox
+3. Configure webhook URLs
+
+## Handling Messages
+
+Your webhook receives incoming messages and must respond within 15 seconds.
+
+### Message Types
+- Text messages
+- Media (images, documents)
+- Location data
+- Interactive buttons
+
+## Adding AI Intelligence
+
+Integrate with AI APIs to:
+- Answer questions naturally
+- Summarize content
+- Generate responses
+- Process documents
+
+## Use Cases
+
+- **Research Assistant** - Search and summarize papers
+- **Customer Support** - Handle FAQs automatically
+- **Booking Systems** - Schedule appointments
+- **Notifications** - Send alerts and updates
+
+## Best Practices
+
+- Handle rate limits gracefully
+- Implement conversation state
+- Provide fallback responses
+- Log conversations for debugging
+
+WhatsApp bots are powerful tools for automation and engagement.`,
+    date: "Sept 2025",
+    readTime: "6 min",
+    category: "Web",
+    tags: ["Python", "WhatsApp", "Twilio", "Bots"],
+    featured: false,
+  },
 ];

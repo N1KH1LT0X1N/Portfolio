@@ -9,7 +9,7 @@ export const Hero = () => {
   const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
-    const container = document.querySelector('.snap-y');
+    const container = document.querySelector('main');
 
     const handleScroll = () => {
       // Use container scroll if available, fallback to window
