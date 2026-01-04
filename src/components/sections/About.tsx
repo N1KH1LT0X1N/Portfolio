@@ -16,16 +16,16 @@ export const About = () => {
       />
 
       <div className="section-container relative z-10">
-        {/* Section Header */}
-        <ScrollReveal className="text-center mb-16">
+        {/* Section Header with spotlight */}
+        <ScrollReveal className="text-center mb-16 spotlight-header">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6">
             <Sparkles className="w-4 h-4" />
             <span>Get to know me</span>
           </div>
-          <h2 className="font-bebas text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-foreground tracking-wider mb-4">
+          <h2 className="font-bebas text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-foreground tracking-wider mb-4 relative z-10">
             ABOUT <span className="text-primary">ME</span>
           </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto text-lg">
+          <p className="text-muted-foreground max-w-xl mx-auto text-lg relative z-10">
             A passionate developer transforming data into intelligent solutions
           </p>
         </ScrollReveal>

@@ -42,9 +42,10 @@ export const GlowCard = ({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={cn(
-        "relative rounded-2xl border overflow-hidden transition-all duration-300 group",
-        "hover:shadow-2xl hover:shadow-primary/10",
-        "hover:-translate-y-1",
+        "relative rounded-lg border overflow-hidden transition-all duration-150 group cymbal-shimmer",
+        "hover:shadow-xl hover:shadow-primary/10",
+        "hover:-translate-y-0.5",
+        "shadow-inner shadow-black/5",
         variants[variant],
         className
       )}
@@ -68,7 +69,7 @@ export const GlowCard = ({
       {/* Animated border gradient */}
       <div
         className={cn(
-          "absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500",
+          "absolute inset-0 rounded-lg opacity-0 transition-opacity duration-150",
           isHovered && "opacity-100"
         )}
         style={{

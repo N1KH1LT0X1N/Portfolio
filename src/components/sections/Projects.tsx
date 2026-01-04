@@ -51,7 +51,7 @@ export const Projects = () => {
         }}
       />
 
-      <div className="section-container relative z-10">
+      <div className="section-container relative z-10 spotlight-header">
         {/* Section Header */}
         <ScrollReveal className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6">

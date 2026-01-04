@@ -58,56 +58,56 @@ const Index = () => {
         </section>
 
         <section id="about" className="min-h-auto lg:min-h-screen lg:snap-start">
-          <ScrollReveal delay={0.1} duration={0.8}>
+          <ScrollReveal delay={0.05} duration={0.25}>
             <About />
           </ScrollReveal>
         </section>
 
         <section id="blog" className="min-h-auto lg:min-h-screen lg:snap-start">
-          <ScrollReveal direction="right" delay={0.1} duration={0.8}>
+          <ScrollReveal direction="right" delay={0.05} duration={0.25}>
             <Blog />
           </ScrollReveal>
         </section>
 
         <section id="experience" className="min-h-auto lg:min-h-screen lg:snap-start">
-          <ScrollReveal direction="left" delay={0.1} duration={0.8}>
+          <ScrollReveal direction="left" delay={0.05} duration={0.25}>
             <Experience />
           </ScrollReveal>
         </section>
 
         <section id="projects" className="min-h-auto lg:min-h-screen lg:snap-start">
-          <ScrollReveal direction="up" delay={0.1} duration={0.8}>
+          <ScrollReveal direction="up" delay={0.05} duration={0.25}>
             <Projects />
           </ScrollReveal>
         </section>
 
         <section id="skills" className="min-h-auto lg:min-h-screen lg:snap-start">
-          <ScrollReveal delay={0.15} duration={0.8}>
+          <ScrollReveal delay={0.05} duration={0.25}>
             <Skills />
           </ScrollReveal>
         </section>
 
         <section id="certifications" className="min-h-auto lg:min-h-screen lg:snap-start">
-          <ScrollReveal direction="left" delay={0.1} duration={0.8}>
+          <ScrollReveal direction="left" delay={0.05} duration={0.25}>
             <Certifications />
           </ScrollReveal>
         </section>
 
         <section id="achievements" className="min-h-auto lg:min-h-screen lg:snap-start">
-          <ScrollReveal direction="right" delay={0.1} duration={0.8}>
+          <ScrollReveal direction="right" delay={0.05} duration={0.25}>
             <Achievements />
           </ScrollReveal>
         </section>
 
         <section id="contact" className="min-h-auto lg:min-h-screen lg:snap-start">
-          <ScrollReveal delay={0.1} duration={0.8}>
+          <ScrollReveal delay={0.05} duration={0.25}>
             <Contact />
           </ScrollReveal>
         </section>
 
         {/* Footer */}
         <section className="lg:snap-start">
-          <ScrollReveal delay={0.05} duration={0.6}>
+          <ScrollReveal delay={0.02} duration={0.2}>
             <Footer />
           </ScrollReveal>
         </section>
