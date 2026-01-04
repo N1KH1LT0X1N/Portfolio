@@ -6,13 +6,17 @@ interface ScrollRevealProps {
   className?: string;
   delay?: number;
   direction?: "up" | "down" | "left" | "right" | "none";
+  duration?: number;
+  distance?: number;
 }
 
 export const ScrollReveal = ({ 
   children, 
   className, 
   delay = 0,
-  direction = "up" 
+  direction = "up",
+  duration = 0.7,
+  distance = 40
 }: ScrollRevealProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -29,8 +33,8 @@ export const ScrollReveal = ({
         }
       },
       {
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px",
+        threshold: 0.15,
+        rootMargin: "0px 0px -80px 0px",
       }
     );
 
@@ -44,13 +48,13 @@ export const ScrollReveal = ({
   const getTransform = () => {
     switch (direction) {
       case "up":
-        return "translateY(30px)";
+        return `translateY(${distance}px)`;
       case "down":
-        return "translateY(-30px)";
+        return `translateY(-${distance}px)`;
       case "left":
-        return "translateX(30px)";
+        return `translateX(${distance}px)`;
       case "right":
-        return "translateX(-30px)";
+        return `translateX(-${distance}px)`;
       default:
         return "none";
     }
@@ -62,8 +66,10 @@ export const ScrollReveal = ({
       className={cn(className)}
       style={{
         opacity: isVisible ? 1 : 0,
-        transform: isVisible ? "none" : getTransform(),
-        transition: `opacity 0.6s ease-out ${delay}s, transform 0.6s ease-out ${delay}s`,
+        transform: isVisible ? "translateY(0) translateX(0) scale(1)" : `${getTransform()} scale(0.98)`,
+        filter: isVisible ? "blur(0px)" : "blur(4px)",
+        transition: `opacity ${duration}s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s, transform ${duration}s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s, filter ${duration}s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s`,
+        willChange: "opacity, transform, filter",
       }}
     >
       {children}
