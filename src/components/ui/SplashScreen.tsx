@@ -37,27 +37,53 @@ export const SplashScreen = ({ onComplete }: { onComplete: () => void }) => {
     }
   }, [progress]);
 
+  const letters = "PORTFOLIO".split("");
+  
   return (
     <div
-      className={`fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-background transition-all duration-500 ${
+      className={`fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-background transition-all duration-300 ${
         isExiting ? "opacity-0 scale-105" : "opacity-100 scale-100"
       }`}
     >
-      {/* Logo/Name */}
+      {/* Vignette overlay */}
+      <div 
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: 'radial-gradient(ellipse at center, transparent 30%, hsla(0, 0%, 0%, 0.5) 100%)',
+        }}
+      />
+
+      {/* Logo/Name - Drumroll effect */}
       <div className="relative mb-12">
         <h1 className="font-bebas text-6xl md:text-8xl tracking-wider text-foreground">
-          <span className="inline-block animate-pulse">P</span>
-          <span className="inline-block animate-pulse" style={{ animationDelay: "0.1s" }}>O</span>
-          <span className="inline-block animate-pulse" style={{ animationDelay: "0.2s" }}>R</span>
-          <span className="inline-block animate-pulse" style={{ animationDelay: "0.3s" }}>T</span>
-          <span className="inline-block animate-pulse" style={{ animationDelay: "0.4s" }}>F</span>
-          <span className="inline-block animate-pulse" style={{ animationDelay: "0.5s" }}>O</span>
-          <span className="inline-block animate-pulse" style={{ animationDelay: "0.6s" }}>L</span>
-          <span className="inline-block animate-pulse" style={{ animationDelay: "0.7s" }}>I</span>
-          <span className="inline-block animate-pulse text-primary" style={{ animationDelay: "0.8s" }}>O</span>
+          {letters.map((letter, i) => {
+            const isLast = i === letters.length - 1;
+            const delay = i * 0.05; // Fast stagger like snare hits
+            return (
+              <span
+                key={i}
+                className={`inline-block ${isLast ? 'text-primary' : ''}`}
+                style={{
+                  animation: `drumroll 0.15s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s both`,
+                }}
+              >
+                {letter}
+              </span>
+            );
+          })}
         </h1>
         
-        {/* Glow effect */}
+        {/* Crash glow effect on final letter */}
+        <div 
+          className="absolute -right-4 top-1/2 -translate-y-1/2 w-24 h-24 -z-10"
+          style={{
+            background: "radial-gradient(ellipse at center, hsl(var(--primary) / 0.6) 0%, transparent 70%)",
+            filter: "blur(20px)",
+            animation: "crash-glow 0.3s ease-out 0.45s both",
+          }}
+        />
+        
+        {/* Main glow effect */}
         <div 
           className="absolute inset-0 -z-10 blur-3xl opacity-30"
           style={{
@@ -68,9 +94,9 @@ export const SplashScreen = ({ onComplete }: { onComplete: () => void }) => {
 
       {/* Progress bar */}
       <div className="w-64 md:w-80">
-        <div className="h-1 w-full bg-muted/30 rounded-full overflow-hidden">
+        <div className="h-0.5 w-full bg-muted/30 rounded-full overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-primary/60 to-primary rounded-full transition-all duration-100 ease-out"
+            className="h-full bg-primary rounded-full transition-all duration-75 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -82,16 +108,52 @@ export const SplashScreen = ({ onComplete }: { onComplete: () => void }) => {
         </div>
       </div>
 
-      {/* Animated dots */}
-      <div className="absolute bottom-12 flex gap-2">
-        {[0, 1, 2].map((i) => (
+      {/* Staccato dots - faster, percussive */}
+      <div className="absolute bottom-12 flex gap-1.5">
+        {[0, 1, 2, 3].map((i) => (
           <div
             key={i}
-            className="w-2 h-2 rounded-full bg-primary/60 animate-bounce"
-            style={{ animationDelay: `${i * 0.15}s` }}
+            className="w-1.5 h-1.5 rounded-full bg-primary/80"
+            style={{ 
+              animation: `staccato 0.4s cubic-bezier(0.22, 1, 0.36, 1) infinite`,
+              animationDelay: `${i * 0.1}s` 
+            }}
           />
         ))}
       </div>
+
+      <style>{`
+        @keyframes drumroll {
+          from {
+            opacity: 0;
+            transform: translateY(-20px) scale(0.8);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+        @keyframes crash-glow {
+          from {
+            opacity: 0;
+            transform: translateY(-50%) scale(0.5);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(-50%) scale(1);
+          }
+        }
+        @keyframes staccato {
+          0%, 100% {
+            opacity: 0.4;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 1;
+            transform: scale(1.3);
+          }
+        }
+      `}</style>
     </div>
   );
 };

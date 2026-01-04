@@ -7,12 +7,12 @@ export const Experience = () => {
   return (
     <section id="experience" className="py-32 relative">
       <div className="section-container relative z-10">
-        {/* Section Header */}
-        <ScrollReveal className="text-center mb-16">
-          <h2 className="font-bebas text-5xl sm:text-6xl md:text-7xl text-foreground tracking-wider mb-4">
+        {/* Section Header with spotlight */}
+        <ScrollReveal className="text-center mb-16 spotlight-header">
+          <h2 className="font-bebas text-5xl sm:text-6xl md:text-7xl text-foreground tracking-wider mb-4 relative z-10">
             EXPERIENCE
           </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto">
+          <p className="text-muted-foreground max-w-xl mx-auto relative z-10">
             Exploring opportunities and building expertise
           </p>
         </ScrollReveal>

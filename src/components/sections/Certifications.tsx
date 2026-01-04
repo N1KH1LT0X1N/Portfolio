@@ -8,7 +8,7 @@ export const Certifications = () => {
     <section className="py-32 relative">
       <div className="section-container relative z-10">
         {/* Section Header */}
-        <ScrollReveal className="text-center mb-16">
+        <ScrollReveal className="text-center mb-16 spotlight-header">
           <h2 className="font-bebas text-5xl sm:text-6xl md:text-7xl text-foreground tracking-wider mb-4">
             CERTIFICATIONS
           </h2>

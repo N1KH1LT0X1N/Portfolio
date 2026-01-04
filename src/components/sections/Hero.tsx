@@ -51,6 +51,16 @@ export const Hero = () => {
           : "from-background/10 via-background/30 to-background"
       }`} />
 
+      {/* Whiplash vignette overlay - creates boxed-in cinematic feel */}
+      <div
+        className="absolute inset-0 pointer-events-none z-[1]"
+        style={{
+          background: isDarkMode 
+            ? 'radial-gradient(ellipse at center, transparent 25%, hsla(0, 0%, 0%, 0.6) 100%)'
+            : 'radial-gradient(ellipse at center, transparent 40%, hsla(0, 0%, 0%, 0.25) 100%)',
+        }}
+      />
+
       {/* Subtle red accent glow */}
       <div
         className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full opacity-30 pointer-events-none z-0"

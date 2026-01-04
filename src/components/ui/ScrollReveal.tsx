@@ -15,8 +15,8 @@ export const ScrollReveal = ({
   className, 
   delay = 0,
   direction = "up",
-  duration = 0.7,
-  distance = 40
+  duration = 0.25,
+  distance = 20
 }: ScrollRevealProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -67,8 +67,8 @@ export const ScrollReveal = ({
       style={{
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? "translateY(0) translateX(0) scale(1)" : `${getTransform()} scale(0.98)`,
-        filter: isVisible ? "blur(0px)" : "blur(4px)",
-        transition: `opacity ${duration}s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s, transform ${duration}s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s, filter ${duration}s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s`,
+        filter: isVisible ? "blur(0px)" : "blur(2px)",
+        transition: `opacity ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, transform ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, filter ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s`,
         willChange: "opacity, transform, filter",
       }}
     >
