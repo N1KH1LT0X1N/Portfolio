@@ -7,11 +7,11 @@ import { cn } from "@/lib/utils";
 export const About = () => {
   return (
     <section id="about" className="py-32 relative overflow-hidden">
-      {/* Red spotlight glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] rounded-full opacity-15 pointer-events-none"
+      {/* Subtle ambient glow - positioned lower */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[300px] rounded-full opacity-10 pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse at center, hsla(350, 75%, 45%, 0.3) 0%, transparent 70%)',
-          filter: 'blur(80px)',
+          background: 'radial-gradient(ellipse at center, hsla(350, 75%, 45%, 0.2) 0%, transparent 70%)',
+          filter: 'blur(100px)',
         }}
       />
 
