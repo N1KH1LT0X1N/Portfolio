@@ -498,4 +498,42 @@
       transform: translateY(0);
     }
   }
+
+  /* Floating pill animation for skill tags */
+  @keyframes float-pill {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  .animate-float-pill {
+    animation: float-pill 3s ease-in-out infinite;
+  }
+
+  /* Animated rotating border for cards */
+  @property --border-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  @keyframes border-rotate {
+    from {
+      --border-angle: 0deg;
+    }
+    to {
+      --border-angle: 360deg;
+    }
+  }
+
+  .animate-border-rotate {
+    animation: border-rotate 4s linear infinite;
+  }
+
+  .animated-border-card {
+    position: relative;
+  }
 }

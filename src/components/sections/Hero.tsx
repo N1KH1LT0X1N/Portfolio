@@ -5,6 +5,9 @@ import { useEffect, useState } from "react";
 import { Typewriter } from "@/components/ui/Typewriter";
 import { useTheme } from "next-themes";
 import heroBg from "@/assets/hero-bg.jpg";
+import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+import { TextReveal } from "@/components/ui/TextReveal";
+import { MagneticButton } from "@/components/ui/MagneticButton";
 
 export const Hero = () => {
   const [scrollY, setScrollY] = useState(0);
@@ -82,14 +85,18 @@ export const Hero = () => {
               </span>
             </div>
 
-            {/* Main headline - Responsive condensed type */}
+            {/* Main headline - with TextReveal */}
             <h1 className="font-bebas text-6xl sm:text-8xl md:text-9xl lg:text-8xl xl:text-9xl mb-6 tracking-wider leading-none overflow-hidden text-balance">
-              <span className="block animate-text-reveal text-foreground" style={{ animationDelay: '0.1s' }}>
-                {personalInfo.name.split(' ')[0].toUpperCase()}
-              </span>
-              <span className="block animate-text-reveal text-primary" style={{ animationDelay: '0.2s' }}>
-                {personalInfo.name.split(' ').slice(1).join(' ').toUpperCase()}
-              </span>
+              <TextReveal 
+                text={personalInfo.name.split(' ')[0].toUpperCase()}
+                className="block text-foreground"
+                staggerDelay={0.08}
+              />
+              <TextReveal 
+                text={personalInfo.name.split(' ').slice(1).join(' ').toUpperCase()}
+                className="block text-primary"
+                staggerDelay={0.08}
+              />
             </h1>
 
             {/* Tagline - typewriter effect with shimmer */}
@@ -107,34 +114,38 @@ export const Hero = () => {
               {personalInfo.title}
             </p>
 
-            {/* CTAs - stark contrast with better hover */}
+            {/* CTAs - with MagneticButton effect */}
             <div className="flex flex-wrap items-center justify-center gap-4 animate-snap-in stagger-4">
-              <Button
-                asChild
-                size="lg"
-                className="font-medium rounded bg-primary text-primary-foreground hover:bg-primary/90 px-8 h-12 tracking-wide hover:shadow-[0_0_30px_-5px_hsl(var(--primary)/0.5)] transition-all duration-200"
-              >
-                <a href="#projects">
-                  VIEW PROJECTS
-                </a>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="font-medium rounded border-foreground/30 text-foreground hover:border-primary hover:text-primary px-8 h-12 tracking-wide hover:shadow-[0_0_20px_-5px_hsl(var(--primary)/0.3)] transition-all duration-200"
-              >
-                <a href="#about">
-                  ABOUT ME
-                </a>
-              </Button>
+              <MagneticButton strength={0.25}>
+                <Button
+                  asChild
+                  size="lg"
+                  className="font-medium rounded bg-primary text-primary-foreground hover:bg-primary/90 px-8 h-12 tracking-wide hover:shadow-[0_0_30px_-5px_hsl(var(--primary)/0.5)] transition-all duration-200"
+                >
+                  <a href="#projects">
+                    VIEW PROJECTS
+                  </a>
+                </Button>
+              </MagneticButton>
+              <MagneticButton strength={0.25}>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="font-medium rounded border-foreground/30 text-foreground hover:border-primary hover:text-primary px-8 h-12 tracking-wide hover:shadow-[0_0_20px_-5px_hsl(var(--primary)/0.3)] transition-all duration-200"
+                >
+                  <a href="#about">
+                    ABOUT ME
+                  </a>
+                </Button>
+              </MagneticButton>
             </div>
 
-            {/* Stats row - minimal, bold */}
+            {/* Stats row - with AnimatedCounter */}
             <div className="flex flex-wrap items-center justify-center gap-12 mt-16 animate-snap-in stagger-5">
               <div className="text-center">
                 <div className="font-bebas text-4xl md:text-5xl text-foreground tracking-wide">
-                  {stats.repositories}
+                  <AnimatedCounter value={stats.repositories} suffix="+" duration={2000} />
                 </div>
                 <div className="text-xs text-muted-foreground font-mono uppercase tracking-widest mt-1">
                   Repositories
@@ -143,7 +154,7 @@ export const Hero = () => {
               <div className="w-px h-12 bg-primary/30" />
               <div className="text-center">
                 <div className="font-bebas text-4xl md:text-5xl text-foreground tracking-wide">
-                  {stats.cgpa}
+                  <AnimatedCounter value={stats.cgpa} decimals={2} duration={2000} />
                 </div>
                 <div className="text-xs text-muted-foreground font-mono uppercase tracking-widest mt-1">
                   CGPA
@@ -152,7 +163,7 @@ export const Hero = () => {
               <div className="w-px h-12 bg-primary/30" />
               <div className="text-center">
                 <div className="font-bebas text-4xl md:text-5xl text-foreground tracking-wide">
-                  {stats.hackathons}
+                  <AnimatedCounter value={stats.hackathons} suffix="+" duration={2000} />
                 </div>
                 <div className="text-xs text-muted-foreground font-mono uppercase tracking-widest mt-1">
                   Hackathons
@@ -182,22 +193,26 @@ export const Hero = () => {
 
             {/* Social links */}
             <div className="flex items-center gap-2">
-              <a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors"
-              >
-                <Github className="w-4 h-4" />
-              </a>
-              <a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
+              <MagneticButton strength={0.4}>
+                <a
+                  href={personalInfo.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 rounded border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors"
+                >
+                  <Github className="w-4 h-4" />
+                </a>
+              </MagneticButton>
+              <MagneticButton strength={0.4}>
+                <a
+                  href={personalInfo.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 rounded border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors"
+                >
+                  <Linkedin className="w-4 h-4" />
+                </a>
+              </MagneticButton>
             </div>
           </div>
         </div>
