@@ -144,12 +144,15 @@ export const Skills = () => {
                   <span 
                     key={focus.name}
                     className={cn(
-                      "inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-300 hover:scale-105 cursor-default",
+                      "inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-300 hover:scale-105 cursor-default animate-float-pill",
                       focus.primary 
                         ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30" 
                         : "bg-muted/50 border border-border text-muted-foreground hover:text-foreground hover:border-primary/30 hover:bg-primary/5"
                     )}
-                    style={{ animationDelay: `${index * 100}ms` }}
+                    style={{ 
+                      animationDelay: `${index * 0.4}s`,
+                      animationDuration: `${3 + index * 0.5}s`,
+                    }}
                   >
                     {focus.primary && <Zap className="w-4 h-4" />}
                     {focus.name}

@@ -7,6 +7,7 @@ interface GlowCardProps {
   style?: CSSProperties;
   variant?: "default" | "accent" | "featured";
   enableHoverGlow?: boolean;
+  animatedBorder?: boolean;
 }
 
 export const GlowCard = ({
@@ -15,6 +16,7 @@ export const GlowCard = ({
   style,
   variant = "default",
   enableHoverGlow = true,
+  animatedBorder = false,
 }: GlowCardProps) => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
@@ -46,11 +48,26 @@ export const GlowCard = ({
         "hover:shadow-xl hover:shadow-primary/10",
         "hover:-translate-y-0.5",
         "shadow-inner shadow-black/5",
+        animatedBorder && "animated-border-card",
         variants[variant],
         className
       )}
       style={style}
     >
+      {/* Animated rotating border gradient */}
+      {animatedBorder && (
+        <div className="absolute inset-0 rounded-lg overflow-hidden">
+          <div 
+            className="absolute inset-[-2px] rounded-lg animate-border-rotate"
+            style={{
+              background: "conic-gradient(from var(--border-angle, 0deg), transparent 0%, hsl(var(--primary)) 10%, transparent 20%, hsl(var(--secondary)) 50%, transparent 60%, hsl(var(--primary)) 90%, transparent 100%)",
+              opacity: 0.6,
+            }}
+          />
+          <div className="absolute inset-[1px] rounded-lg bg-card" />
+        </div>
+      )}
+
       {/* Spotlight glow effect on hover */}
       {enableHoverGlow && isHovered && (
         <div
@@ -80,7 +97,7 @@ export const GlowCard = ({
       {/* Left accent line */}
       <div
         className={cn(
-          "absolute left-0 top-0 bottom-0 w-1 transition-all duration-300",
+          "absolute left-0 top-0 bottom-0 w-1 transition-all duration-300 z-10",
           "bg-gradient-to-b from-primary via-primary/80 to-primary/40",
           variant === "featured" 
             ? "opacity-100 shadow-lg shadow-primary/30" 
@@ -91,7 +108,7 @@ export const GlowCard = ({
       {/* Top shine line on hover */}
       <div
         className={cn(
-          "absolute top-0 left-0 right-0 h-px transition-all duration-500",
+          "absolute top-0 left-0 right-0 h-px transition-all duration-500 z-10",
           "bg-gradient-to-r from-transparent via-primary/60 to-transparent",
           isHovered ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0"
         )}
