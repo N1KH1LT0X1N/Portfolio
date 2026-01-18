@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useMemo } from "react";
 import { cn } from "@/lib/utils";
+import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 
 interface ScrollRevealProps {
   children: React.ReactNode;
@@ -10,6 +11,21 @@ interface ScrollRevealProps {
   distance?: number;
 }
 
+const getTransform = (direction: ScrollRevealProps["direction"], distance: number): string => {
+  switch (direction) {
+    case "up":
+      return `translateY(${distance}px)`;
+    case "down":
+      return `translateY(-${distance}px)`;
+    case "left":
+      return `translateX(${distance}px)`;
+    case "right":
+      return `translateX(-${distance}px)`;
+    default:
+      return "none";
+  }
+};
+
 export const ScrollReveal = ({ 
   children, 
   className, 
@@ -18,60 +34,24 @@ export const ScrollReveal = ({
   duration = 0.25,
   distance = 20
 }: ScrollRevealProps) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const { ref, isIntersecting } = useIntersectionObserver<HTMLDivElement>({
+    threshold: 0.15,
+    rootMargin: "0px 0px -80px 0px",
+    triggerOnce: true,
+  });
 
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      {
-        threshold: 0.15,
-        rootMargin: "0px 0px -80px 0px",
-      }
-    );
-
-    observer.observe(element);
-
-    return () => {
-      observer.unobserve(element);
-    };
-  }, []);
-
-  const getTransform = () => {
-    switch (direction) {
-      case "up":
-        return `translateY(${distance}px)`;
-      case "down":
-        return `translateY(-${distance}px)`;
-      case "left":
-        return `translateX(${distance}px)`;
-      case "right":
-        return `translateX(-${distance}px)`;
-      default:
-        return "none";
-    }
-  };
+  const style = useMemo(() => ({
+    opacity: isIntersecting ? 1 : 0,
+    transform: isIntersecting 
+      ? "translateY(0) translateX(0) scale(1)" 
+      : `${getTransform(direction, distance)} scale(0.98)`,
+    filter: isIntersecting ? "blur(0px)" : "blur(2px)",
+    transition: `opacity ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, transform ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, filter ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s`,
+    willChange: "opacity, transform, filter" as const,
+  }), [isIntersecting, direction, distance, duration, delay]);
 
   return (
-    <div
-      ref={ref}
-      className={cn(className)}
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? "translateY(0) translateX(0) scale(1)" : `${getTransform()} scale(0.98)`,
-        filter: isVisible ? "blur(0px)" : "blur(2px)",
-        transition: `opacity ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, transform ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, filter ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s`,
-        willChange: "opacity, transform, filter",
-      }}
-    >
+    <div ref={ref} className={cn(className)} style={style}>
       {children}
     </div>
   );

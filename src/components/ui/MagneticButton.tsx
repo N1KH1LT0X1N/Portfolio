@@ -1,4 +1,4 @@
-import { useRef, useState, ReactNode } from "react";
+import { useRef, useState, useCallback, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 interface MagneticButtonProps {
@@ -17,7 +17,7 @@ export const MagneticButton = ({
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
 
-  const handleMouseMove = (e: React.MouseEvent) => {
+  const handleMouseMove = useCallback((e: React.MouseEvent) => {
     if (!ref.current) return;
 
     const rect = ref.current.getBoundingClientRect();
@@ -35,11 +35,13 @@ export const MagneticButton = ({
         y: distanceY * factor,
       });
     }
-  };
+  }, [radius, strength]);
 
-  const handleMouseLeave = () => {
+  const handleMouseLeave = useCallback(() => {
     setPosition({ x: 0, y: 0 });
-  };
+  }, []);
+
+  const isReset = position.x === 0 && position.y === 0;
 
   return (
     <div
@@ -49,7 +51,7 @@ export const MagneticButton = ({
       className={cn("inline-block", className)}
       style={{
         transform: `translate(${position.x}px, ${position.y}px)`,
-        transition: position.x === 0 && position.y === 0 
+        transition: isReset 
           ? "transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)" 
           : "transform 0.1s ease-out",
       }}

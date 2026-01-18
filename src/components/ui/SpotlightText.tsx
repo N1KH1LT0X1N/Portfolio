@@ -1,4 +1,4 @@
-import { useRef, useState, ReactNode } from "react";
+import { useRef, useState, useCallback, ReactNode, useMemo } from "react";
 import { cn } from "@/lib/utils";
 
 interface SpotlightTextProps {
@@ -18,7 +18,7 @@ export const SpotlightText = ({
   const [mousePosition, setMousePosition] = useState({ x: -1000, y: -1000 });
   const [isHovered, setIsHovered] = useState(false);
 
-  const handleMouseMove = (e: React.MouseEvent) => {
+  const handleMouseMove = useCallback((e: React.MouseEvent) => {
     if (!ref.current) return;
 
     const rect = ref.current.getBoundingClientRect();
@@ -26,14 +26,35 @@ export const SpotlightText = ({
       x: e.clientX - rect.left,
       y: e.clientY - rect.top,
     });
-  };
+  }, []);
+
+  const handleMouseEnter = useCallback(() => {
+    setIsHovered(true);
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    setIsHovered(false);
+  }, []);
+
+  const clipPathValue = useMemo(() => {
+    const size = isHovered ? spotlightSize : 0;
+    return `circle(${size}px at ${mousePosition.x}px ${mousePosition.y}px)`;
+  }, [isHovered, spotlightSize, mousePosition.x, mousePosition.y]);
+
+  const glowStyle = useMemo(() => ({
+    width: spotlightSize * 2,
+    height: spotlightSize * 2,
+    left: mousePosition.x - spotlightSize,
+    top: mousePosition.y - spotlightSize,
+    background: `radial-gradient(circle, ${highlightColor} 0%, transparent 70%)`,
+  }), [spotlightSize, mousePosition.x, mousePosition.y, highlightColor]);
 
   return (
     <div
       ref={ref}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
       className={cn("relative inline-block", className)}
     >
       {/* Base text (muted) */}
@@ -45,12 +66,8 @@ export const SpotlightText = ({
       <span
         className="absolute inset-0 text-foreground transition-opacity duration-300"
         style={{
-          clipPath: isHovered 
-            ? `circle(${spotlightSize}px at ${mousePosition.x}px ${mousePosition.y}px)` 
-            : `circle(0px at ${mousePosition.x}px ${mousePosition.y}px)`,
-          WebkitClipPath: isHovered 
-            ? `circle(${spotlightSize}px at ${mousePosition.x}px ${mousePosition.y}px)` 
-            : `circle(0px at ${mousePosition.x}px ${mousePosition.y}px)`,
+          clipPath: clipPathValue,
+          WebkitClipPath: clipPathValue,
         }}
       >
         {children}
@@ -60,13 +77,7 @@ export const SpotlightText = ({
       {isHovered && (
         <div
           className="absolute pointer-events-none blur-xl opacity-30"
-          style={{
-            width: spotlightSize * 2,
-            height: spotlightSize * 2,
-            left: mousePosition.x - spotlightSize,
-            top: mousePosition.y - spotlightSize,
-            background: `radial-gradient(circle, ${highlightColor} 0%, transparent 70%)`,
-          }}
+          style={glowStyle}
         />
       )}
     </div>

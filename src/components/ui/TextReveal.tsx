@@ -1,50 +1,37 @@
-import { useEffect, useRef, useState } from "react";
+import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { cn } from "@/lib/utils";
+import { ElementType, ComponentPropsWithoutRef } from "react";
 
-interface TextRevealProps {
+type TextRevealElement = "h1" | "h2" | "h3" | "p" | "span";
+
+interface TextRevealProps<T extends TextRevealElement = "span"> {
   text: string;
   className?: string;
   wordClassName?: string;
   staggerDelay?: number;
-  as?: "h1" | "h2" | "h3" | "p" | "span";
+  as?: T;
 }
 
-export const TextReveal = ({
+export const TextReveal = <T extends TextRevealElement = "span">({
   text,
   className,
   wordClassName,
   staggerDelay = 0.05,
-  as: Component = "span",
-}: TextRevealProps) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      {
-        threshold: 0.2,
-        rootMargin: "0px 0px -50px 0px",
-      }
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
+  as,
+}: TextRevealProps<T>) => {
+  const Component = (as || "span") as ElementType;
+  
+  const { ref, isIntersecting } = useIntersectionObserver<HTMLElement>({
+    threshold: 0.2,
+    rootMargin: "0px 0px -50px 0px",
+    triggerOnce: true,
+  });
 
   const words = text.split(" ");
 
   return (
     <Component
-      ref={ref as any}
+      ref={ref}
       className={cn("inline-block overflow-hidden", className)}
     >
       {words.map((word, index) => (
@@ -58,8 +45,8 @@ export const TextReveal = ({
               wordClassName
             )}
             style={{
-              transform: isVisible ? "translateY(0)" : "translateY(110%)",
-              opacity: isVisible ? 1 : 0,
+              transform: isIntersecting ? "translateY(0)" : "translateY(110%)",
+              opacity: isIntersecting ? 1 : 0,
               transitionDelay: `${index * staggerDelay}s`,
             }}
           >
