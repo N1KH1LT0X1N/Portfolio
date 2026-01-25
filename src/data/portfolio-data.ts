@@ -13,7 +13,7 @@ export const personalInfo = {
   location: "Mumbai, India",
   github: "https://github.com/N1KH1LT0X1N",
   linkedin: "https://linkedin.com/in/nikhil-pravin-pise",
-  resume: "https://drive.google.com/file/d/14DaCRZRlRITtOCR61ndXkZgei0qL5djK/view",
+  resume: "https://drive.google.com/file/d/1ISH8qqN1oB3yvvVsV4y1TsHjGf39SZKZ/view?usp=drive_link",
   avatar: "https://avatars.githubusercontent.com/u/88765828?v=4",
 };
 
