@@ -1,7 +1,9 @@
 import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
-import { Home, ArrowLeft, Ghost, Code } from "lucide-react";
+import { motion } from "framer-motion";
+import { Home, Ghost, Code } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SEO } from "@/components/ui/SEO";
 
 const NotFound = () => {
   const location = useLocation();
@@ -11,7 +13,13 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center relative overflow-hidden">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+      className="min-h-screen bg-background flex items-center justify-center relative overflow-hidden"
+    >
+      <SEO title="404 - Page Not Found" description="This page doesn't exist." />
       {/* Background effects */}
       <div className="absolute inset-0 pointer-events-none">
         <div 
@@ -92,7 +100,7 @@ const NotFound = () => {
           </p>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

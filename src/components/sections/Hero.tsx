@@ -33,19 +33,18 @@ export const Hero = () => {
 
   return (
     <section className="relative min-h-screen flex flex-col pt-20 overflow-hidden">
-      {/* Hero background image with parallax - DARK MODE ONLY */}
-      {isDarkMode && (
-        <div
-          className="absolute inset-0 z-0 will-change-transform"
-          style={{
-            backgroundImage: `url(${heroBg})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center top',
-            opacity: 0.7,
-            transform: `translateY(${parallaxOffset}px) scale(1.1)`,
-          }}
-        />
-      )}
+      {/* Hero background image with parallax - BOTH MODES */}
+      <div
+        className="absolute inset-0 z-0 will-change-transform"
+        style={{
+          backgroundImage: `url(${heroBg})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center top',
+          opacity: isDarkMode ? 0.7 : 0.25,
+          transform: `translateY(${parallaxOffset}px) scale(1.1)`,
+          filter: isDarkMode ? 'none' : 'saturate(0.3) sepia(0.2) brightness(1.1)',
+        }}
+      />
 
       {/* Overlay for text readability - adjusted for theme */}
       <div className={`absolute inset-0 z-0 bg-gradient-to-b ${
@@ -56,11 +55,12 @@ export const Hero = () => {
 
       {/* Whiplash vignette overlay - creates boxed-in cinematic feel */}
       <div
-        className="absolute inset-0 pointer-events-none z-[1]"
+        className="absolute inset-0 pointer-events-none z-[1] will-change-transform"
         style={{
           background: isDarkMode 
             ? 'radial-gradient(ellipse at center, transparent 25%, hsla(0, 0%, 0%, 0.6) 100%)'
             : 'radial-gradient(ellipse at center, transparent 40%, hsla(0, 0%, 0%, 0.25) 100%)',
+          transform: `translateY(${scrollY * 0.15}px)`,
         }}
       />
 
@@ -78,8 +78,8 @@ export const Hero = () => {
         <div className="section-container">
           <div className="max-w-4xl mx-auto text-center">
             {/* Status badge - minimal */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 mb-8 animate-snap-in backdrop-blur-sm">
-              <span className="w-2 h-2 rounded-full bg-primary pulse-live" />
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 mb-8 animate-snap-in backdrop-blur-sm heartbeat-double-pulse">
+              <span className="w-2 h-2 rounded-full bg-primary heartbeat-pulse" />
               <span className="text-sm font-medium text-foreground/90 tracking-wide">
                 Open to Opportunities
               </span>
@@ -184,7 +184,7 @@ export const Hero = () => {
               className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors group"
             >
               <div className="w-10 h-10 rounded border border-primary/30 flex items-center justify-center group-hover:border-primary group-hover:bg-primary/10 transition-colors">
-                <ArrowDown className="w-4 h-4" />
+                <ArrowDown className="w-4 h-4 drumstick-tap" />
               </div>
               <span className="text-xs font-mono tracking-wider">
                 SCROLL DOWN

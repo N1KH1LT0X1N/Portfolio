@@ -1,7 +1,8 @@
 import { personalInfo, education, stats } from "@/data/portfolio-data";
 import { GlowCard } from "@/components/ui/GlowCard";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { MapPin, GraduationCap, Zap, Code2, Sparkles, TrendingUp } from "lucide-react";
+import { SpotlightText } from "@/components/ui/SpotlightText";
+import { MapPin, GraduationCap, Code2, Sparkles, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const About = () => {
@@ -22,9 +23,12 @@ export const About = () => {
             <Sparkles className="w-4 h-4" />
             <span>Get to know me</span>
           </div>
-          <h2 className="font-bebas text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-foreground tracking-wider mb-4 relative z-10">
+          <SpotlightText
+            className="font-bebas text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-wider mb-4 relative z-10"
+            highlightColor="hsl(var(--primary))"
+          >
             ABOUT <span className="text-primary">ME</span>
-          </h2>
+          </SpotlightText>
           <p className="text-muted-foreground max-w-xl mx-auto text-lg relative z-10">
             A passionate developer transforming data into intelligent solutions
           </p>

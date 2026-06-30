@@ -536,4 +536,56 @@
   .animated-border-card {
     position: relative;
   }
+
+  /* ═══ Heartbeat double-pulse (like a real heartbeat: lub-dub) ═══ */
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    14% { transform: scale(1.15); opacity: 1; }
+    28% { transform: scale(1); opacity: 1; }
+    42% { transform: scale(1.1); opacity: 1; }
+    56% { transform: scale(1); opacity: 0.9; }
+  }
+
+  .heartbeat-pulse {
+    animation: heartbeat 1.6s ease-in-out infinite;
+  }
+
+  /* Drumstick tap animation for scroll indicator */
+  @keyframes drumstick-tap {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+    70% { transform: translateY(-1px); }
+  }
+
+  .drumstick-tap {
+    animation: drumstick-tap 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  /* ═══ Focus-visible outlines for accessibility ═══ */
+  *:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* ═══ Light mode "Sheet Music" aesthetic ═══ */
+  :root[class~="light"] .section-container,
+  [data-theme="light"] .section-container {
+    /* Subtle staff-line texture in light mode */
+  }
+
+  /* Smooth scrollbar styling */
+  main::-webkit-scrollbar {
+    width: 4px;
+  }
+  main::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  main::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 100px;
+  }
+  main::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
 }

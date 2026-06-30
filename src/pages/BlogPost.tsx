@@ -2,6 +2,10 @@ import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowLeft, Calendar, Clock, Tag } from "lucide-react";
 import { blogPosts } from "@/data/portfolio-data";
 import { PageTransition } from "@/components/ui/PageTransition";
+import { SEO } from "@/components/ui/SEO";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import rehypeHighlight from "rehype-highlight";
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -11,100 +15,14 @@ const BlogPost = () => {
     return <Navigate to="/blog" replace />;
   }
 
-  // Simple markdown-like rendering for content
-  const renderContent = (content: string) => {
-    const lines = content.split("\n");
-    
-    return lines.map((line, index) => {
-      // Headers
-      if (line.startsWith("### ")) {
-        return (
-          <h3 key={index} className="font-bebas text-xl text-foreground tracking-wide mt-8 mb-4">
-            {line.replace("### ", "")}
-          </h3>
-        );
-      }
-      if (line.startsWith("## ")) {
-        return (
-          <h2 key={index} className="font-bebas text-2xl text-foreground tracking-wide mt-10 mb-4">
-            {line.replace("## ", "")}
-          </h2>
-        );
-      }
-      if (line.startsWith("# ")) {
-        return (
-          <h1 key={index} className="font-bebas text-3xl text-foreground tracking-wide mt-12 mb-6">
-            {line.replace("# ", "")}
-          </h1>
-        );
-      }
-      
-      // Code blocks
-      if (line.startsWith("```")) {
-        return null; // Handle multi-line code blocks separately if needed
-      }
-      
-      // Inline code
-      if (line.includes("`")) {
-        const parts = line.split(/`([^`]+)`/);
-        return (
-          <p key={index} className="text-muted-foreground mb-4 leading-relaxed">
-            {parts.map((part, i) =>
-              i % 2 === 1 ? (
-                <code key={i} className="px-1.5 py-0.5 bg-muted rounded text-sm font-mono text-primary">
-                  {part}
-                </code>
-              ) : (
-                part
-              )
-            )}
-          </p>
-        );
-      }
-      
-      // Bold text
-      if (line.includes("**")) {
-        const parts = line.split(/\*\*([^*]+)\*\*/);
-        return (
-          <p key={index} className="text-muted-foreground mb-4 leading-relaxed">
-            {parts.map((part, i) =>
-              i % 2 === 1 ? (
-                <strong key={i} className="text-foreground font-semibold">
-                  {part}
-                </strong>
-              ) : (
-                part
-              )
-            )}
-          </p>
-        );
-      }
-      
-      // Lists
-      if (line.startsWith("- ")) {
-        return (
-          <li key={index} className="text-muted-foreground ml-4 mb-2">
-            {line.replace("- ", "")}
-          </li>
-        );
-      }
-      
-      // Empty lines
-      if (line.trim() === "") {
-        return <div key={index} className="h-4" />;
-      }
-      
-      // Regular paragraphs
-      return (
-        <p key={index} className="text-muted-foreground mb-4 leading-relaxed">
-          {line}
-        </p>
-      );
-    });
-  };
-
   return (
     <PageTransition>
+      <SEO
+        title={post.title}
+        description={post.excerpt}
+        path={`/blog/${post.slug}`}
+        type="article"
+      />
       <div className="min-h-screen bg-background">
         {/* Header */}
         <header className="border-b border-border/50 bg-background/80 backdrop-blur-md sticky top-0 z-50">
@@ -164,9 +82,58 @@ const BlogPost = () => {
               )}
             </header>
 
-            {/* Post Content */}
+            {/* Post Content - react-markdown with syntax highlighting */}
             <div className="prose-custom">
-              {renderContent(post.content)}
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                rehypePlugins={[rehypeHighlight]}
+                components={{
+                  h1: ({ children }) => (
+                    <h1 className="font-bebas text-3xl text-foreground tracking-wide mt-12 mb-6">{children}</h1>
+                  ),
+                  h2: ({ children }) => (
+                    <h2 className="font-bebas text-2xl text-foreground tracking-wide mt-10 mb-4">{children}</h2>
+                  ),
+                  h3: ({ children }) => (
+                    <h3 className="font-bebas text-xl text-foreground tracking-wide mt-8 mb-4">{children}</h3>
+                  ),
+                  p: ({ children }) => (
+                    <p className="text-muted-foreground mb-4 leading-relaxed">{children}</p>
+                  ),
+                  li: ({ children }) => (
+                    <li className="text-muted-foreground ml-4 mb-2">{children}</li>
+                  ),
+                  ul: ({ children }) => (
+                    <ul className="list-disc pl-4 mb-4">{children}</ul>
+                  ),
+                  ol: ({ children }) => (
+                    <ol className="list-decimal pl-4 mb-4">{children}</ol>
+                  ),
+                  code: ({ className, children, ...props }) => {
+                    const isInline = !className;
+                    return isInline ? (
+                      <code className="px-1.5 py-0.5 bg-muted rounded text-sm font-mono text-primary" {...props}>
+                        {children}
+                      </code>
+                    ) : (
+                      <code className={`${className} block p-4 rounded-lg bg-card border border-border text-sm font-mono overflow-x-auto mb-4`} {...props}>
+                        {children}
+                      </code>
+                    );
+                  },
+                  pre: ({ children }) => (
+                    <pre className="rounded-lg bg-card border border-border overflow-x-auto mb-6">{children}</pre>
+                  ),
+                  strong: ({ children }) => (
+                    <strong className="text-foreground font-semibold">{children}</strong>
+                  ),
+                  blockquote: ({ children }) => (
+                    <blockquote className="border-l-2 border-primary pl-4 my-4 italic text-muted-foreground">{children}</blockquote>
+                  ),
+                }}
+              >
+                {post.content}
+              </ReactMarkdown>
             </div>
           </div>
         </article>

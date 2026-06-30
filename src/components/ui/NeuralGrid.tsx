@@ -39,7 +39,7 @@ export const NeuralGrid = () => {
 
     const createParticles = () => {
       const particles: Particle[] = [];
-      const particleCount = Math.min(Math.floor((window.innerWidth * window.innerHeight) / 20000), 100);
+      const particleCount = Math.min(Math.floor((window.innerWidth * window.innerHeight) / 25000), 50);
 
       for (let i = 0; i < particleCount; i++) {
         particles.push({
@@ -147,6 +147,11 @@ export const NeuralGrid = () => {
 
     const animate = () => {
       if (!ctx) return;
+      // Pause animation when tab is hidden for performance
+      if (document.hidden) {
+        animationRef.current = requestAnimationFrame(animate);
+        return;
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       updateParticles();

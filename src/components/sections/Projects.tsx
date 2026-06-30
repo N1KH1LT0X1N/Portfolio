@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { personalProjects, hackathonProjects, cs50Projects } from "@/data/portfolio-data";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { GlowCard } from "@/components/ui/GlowCard";
@@ -173,30 +174,34 @@ export const Projects = () => {
           })}
         </ScrollReveal>
 
-        {/* Projects Grid - Bento Style */}
+        {/* Projects Grid - Bento Style with AnimatePresence */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-20">
-          {filteredProjects.map((project, index) => (
-            <ScrollReveal
-              key={project.id}
-              delay={index * 0.08}
-              className={cn(
-                "transition-all duration-500",
-                // Make first project span 2 columns on larger screens if we have 4+ projects
-                index === 0 && filteredProjects.length >= 4 && "lg:col-span-2 lg:row-span-1"
-              )}
-            >
-              <div className="relative h-full">
-                {/* Forked badge */}
-                {project.isForked && (
-                  <div className="absolute -top-3 -right-3 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary text-secondary-foreground text-[11px] font-semibold shadow-lg shadow-secondary/30 border border-secondary/50">
-                    <GitFork className="w-3.5 h-3.5" />
-                    COLLAB
-                  </div>
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, index) => (
+              <motion.div
+                key={project.id}
+                layout
+                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: -10 }}
+                transition={{ duration: 0.3, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                className={cn(
+                  index === 0 && filteredProjects.length >= 4 && "lg:col-span-2 lg:row-span-1"
                 )}
-                <ProjectCard project={project} isLarge={index === 0 && filteredProjects.length >= 4} />
-              </div>
-            </ScrollReveal>
-          ))}
+              >
+                <div className="relative h-full">
+                  {/* Forked badge */}
+                  {project.isForked && (
+                    <div className="absolute -top-3 -right-3 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary text-secondary-foreground text-[11px] font-semibold shadow-lg shadow-secondary/30 border border-secondary/50">
+                      <GitFork className="w-3.5 h-3.5" />
+                      COLLAB
+                    </div>
+                  )}
+                  <ProjectCard project={project} isLarge={index === 0 && filteredProjects.length >= 4} />
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
 
         {/* Empty State */}
