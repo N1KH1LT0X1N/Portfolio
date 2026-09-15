@@ -3,7 +3,7 @@ import { ArrowLeft, Bell, Clock, PenLine } from "lucide-react";
 import { upcomingArticles } from "@/data/portfolio-data";
 import { GlowCard } from "@/components/ui/GlowCard";
 import { PageTransition } from "@/components/ui/PageTransition";
-import { NotifyForm } from "@/components/ui/NotifyForm";
+import { NotifyCta } from "@/components/ui/NotifyCta";
 
 const Blog = () => {
   return (
@@ -93,13 +93,13 @@ const Blog = () => {
                 <Bell className="w-5 h-5" />
               </div>
               <h3 className="font-bebas text-2xl md:text-3xl text-foreground tracking-wide mb-2">
-                JOIN THE NOTIFICATION LIST
+                GET NOTIFIED WHEN PUBLISHED
               </h3>
               <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-                Be the first to read new articles when published. No spam, ever.
+                New essays are announced on LinkedIn. Follow to catch them when they drop.
               </p>
 
-              <NotifyForm />
+              <NotifyCta />
             </GlowCard>
           </div>
         </main>

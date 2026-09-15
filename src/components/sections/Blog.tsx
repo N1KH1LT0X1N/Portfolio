@@ -1,7 +1,7 @@
 import { upcomingArticles } from "@/data/portfolio-data";
 import { GlowCard } from "@/components/ui/GlowCard";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { NotifyForm } from "@/components/ui/NotifyForm";
+import { NotifyCta } from "@/components/ui/NotifyCta";
 import { PenLine, Bell, Clock } from "lucide-react";
 
 export const Blog = () => {
@@ -89,10 +89,10 @@ export const Blog = () => {
               GET NOTIFIED WHEN PUBLISHED
             </h3>
             <p className="text-sm text-muted-foreground mb-6 max-w-md mx-auto leading-relaxed">
-              Drop your email to receive direct, zero-spam notifications when technical articles and system benchmarks go live.
+              New essays are announced on LinkedIn. Follow to catch them when they drop.
             </p>
 
-            <NotifyForm />
+            <NotifyCta />
           </GlowCard>
         </ScrollReveal>
       </div>
