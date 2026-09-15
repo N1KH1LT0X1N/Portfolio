@@ -15,6 +15,23 @@ const gotoHome = async (page: Page) => {
   await expect(page.getByText("Loading")).toBeHidden({ timeout: 15_000 });
 };
 
+// Site-wide CSS uses smooth scrolling, so navigation clicks animate rather
+// than jump. Under parallel worker load the animation can outlast a bare
+// toBeInViewport timeout, so wait until the target actually intersects the
+// viewport before asserting.
+const waitForSectionInView = async (page: Page, selector: string) => {
+  await page.waitForFunction(
+    (sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return false;
+      const rect = el.getBoundingClientRect();
+      return rect.top < window.innerHeight && rect.bottom > 0;
+    },
+    selector,
+    { timeout: 15_000 },
+  );
+};
+
 test("homepage loads, the splash screen clears itself, and the hero shows the owner's name", async ({
   page,
 }) => {
@@ -50,15 +67,22 @@ test("homepage loads with no console errors and no failed requests", async ({
 });
 
 test("floating dock navigates to every declared section", async ({ page }) => {
+  // Ten sequential smooth-scroll navigations can outlast the default 30s
+  // budget under parallel worker load.
+  test.setTimeout(60_000);
   await gotoHome(page);
   const dock = page.getByRole("navigation", {
     name: "Floating section navigation dock",
   });
   await expect(dock).toBeVisible();
   for (const section of sections) {
+    // Move the pointer away first so a tooltip left over from the previous
+    // button's hover cannot intercept this click.
+    await page.mouse.move(0, 0);
     await dock
       .getByRole("button", { name: `Navigate to ${section.label}` })
       .click();
+    await waitForSectionInView(page, `section#${section.id}`);
     await expect(page.locator(`section#${section.id}`)).toBeInViewport();
   }
 });
@@ -68,6 +92,7 @@ test("dock active indicator follows the scroll position", async ({ page }) => {
   await page.evaluate(() => {
     document.querySelector("#projects")?.scrollIntoView();
   });
+  await waitForSectionInView(page, "section#projects");
   const projectsButton = page.getByRole("button", {
     name: "Navigate to Projects",
   });
@@ -102,6 +127,7 @@ test.describe("mobile viewport", () => {
   test("dock is hidden, hamburger opens a menu with every navLinks entry, and tapping navigates + closes", async ({
     page,
   }) => {
+    test.setTimeout(60_000);
     await gotoHome(page);
 
     await expect(
@@ -124,6 +150,7 @@ test.describe("mobile viewport", () => {
 
     await menu.getByRole("link", { name: "Projects", exact: true }).click();
     await expect(menu).toBeHidden();
+    await waitForSectionInView(page, "section#projects");
     await expect(page.locator("section#projects")).toBeInViewport();
   });
 });

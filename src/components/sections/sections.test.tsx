@@ -99,10 +99,13 @@ describe("Projects", () => {
 
     await user.click(screen.getByRole("button", { name: /mcp ecosystem/i }));
 
+    // Filtered projects render as flagship cards (h3) or archive rows (h4).
     const expected = projects.filter((p) => p.category === "mcp");
-    expect(within(section).getAllByRole("heading", { level: 3 })).toHaveLength(
-      expected.length,
-    );
+    const titles = [
+      ...within(section).getAllByRole("heading", { level: 3 }),
+      ...within(section).getAllByRole("heading", { level: 4 }),
+    ];
+    expect(titles).toHaveLength(expected.length);
     for (const project of expected) {
       expect(screen.getByText(project.title.toUpperCase())).toBeInTheDocument();
     }
@@ -112,21 +115,31 @@ describe("Projects", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("flagship toggle narrows to featured projects only", async () => {
+  it("archive shows a capped preview and expands on demand", async () => {
     const user = userEvent.setup();
     const { container } = render(<Projects />);
     const section = container.querySelector("section") as HTMLElement;
 
-    await user.click(screen.getByRole("button", { name: /flagship only/i }));
+    const nonFeatured = projects.filter((p) => !p.featured);
+    const featured = projects.filter((p) => p.featured);
 
-    const expected = projects.filter((p) => p.featured);
+    // Flagships always render as cards; archive preview is capped at 8.
     expect(within(section).getAllByRole("heading", { level: 3 })).toHaveLength(
-      expected.length,
+      featured.length,
     );
-    const excluded = projects.find((p) => !p.featured);
-    expect(
-      screen.queryByText(excluded!.title.toUpperCase()),
-    ).not.toBeInTheDocument();
+    expect(within(section).getAllByRole("heading", { level: 4 })).toHaveLength(
+      Math.min(8, nonFeatured.length),
+    );
+
+    await user.click(
+      screen.getByRole("button", {
+        name: new RegExp(`show all ${nonFeatured.length} projects`, "i"),
+      }),
+    );
+
+    expect(within(section).getAllByRole("heading", { level: 4 })).toHaveLength(
+      nonFeatured.length,
+    );
   });
 });
 
