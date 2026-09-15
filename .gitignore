@@ -24,3 +24,8 @@ dist-ssr
 *.sw?
 .vercel
 .env*
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+.playwright/

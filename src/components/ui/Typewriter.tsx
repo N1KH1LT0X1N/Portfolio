@@ -23,6 +23,8 @@ export const Typewriter = ({
   const pauseTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
+    if (words.length === 0) return;
+
     const currentWord = words[currentWordIndex] ?? "";
 
     const clearTimers = () => {

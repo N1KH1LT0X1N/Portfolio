@@ -35,8 +35,8 @@ export const ScrollReveal = ({
   distance = 20
 }: ScrollRevealProps) => {
   const { ref, isIntersecting } = useIntersectionObserver<HTMLDivElement>({
-    threshold: 0.15,
-    rootMargin: "0px 0px -80px 0px",
+    threshold: 0.01,
+    rootMargin: "100px 0px 100px 0px",
     triggerOnce: true,
   });
 

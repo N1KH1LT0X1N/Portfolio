@@ -82,6 +82,7 @@ export const Contact = () => {
                           : "bg-muted/50 border-border text-muted-foreground hover:text-foreground hover:border-primary/30"
                       )}
                       title="Copy email"
+                      aria-label={copied ? "Email copied" : "Copy email"}
                     >
                       {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                     </button>
@@ -134,7 +135,7 @@ export const Contact = () => {
                       <div>
                         <p className="text-xs text-muted-foreground mb-1 uppercase tracking-widest font-mono">GitHub</p>
                         <p className="text-sm text-foreground group-hover:text-primary transition-colors font-medium">
-                          N1KH1LT0X1N
+                          nikhilpravinpise
                         </p>
                       </div>
                     </div>

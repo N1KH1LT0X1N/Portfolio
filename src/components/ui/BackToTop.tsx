@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUp, Rocket } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const BackToTop = () => {
@@ -7,22 +7,18 @@ export const BackToTop = () => {
   const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
-    const container = document.querySelector('main');
-    
     const handleScroll = () => {
-      if (!container) return;
-      setIsVisible(container.scrollTop > window.innerHeight * 0.5);
+      setIsVisible(window.scrollY > window.innerHeight * 0.5);
     };
 
-    container?.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
-    return () => container?.removeEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const scrollToTop = () => {
-    const container = document.querySelector('main');
-    container?.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -44,12 +40,6 @@ export const BackToTop = () => {
       )}
       aria-label="Back to top"
     >
-      {/* Ring animation on hover */}
-      <span className={cn(
-        "absolute inset-0 rounded-full border-2 border-primary transition-all duration-500",
-        isHovered ? "scale-150 opacity-0" : "scale-100 opacity-0"
-      )} />
-      
       {/* Icon with animation */}
       <ArrowUp className={cn(
         "w-5 h-5 text-primary-foreground transition-transform duration-300",

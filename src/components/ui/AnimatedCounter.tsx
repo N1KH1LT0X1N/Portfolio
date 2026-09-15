@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 
 interface AnimatedCounterProps {
@@ -31,48 +31,40 @@ export const AnimatedCounter = ({
   const numericValue = typeof value === "string" ? parseFloat(value) : value;
   const isNumeric = !isNaN(numericValue);
 
-  const animateValue = useCallback((start: number, end: number, animDuration: number) => {
-    const startTime = performance.now();
-
-    const animate = (currentTime: number) => {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / animDuration, 1);
-      const easedProgress = easeOutExpo(progress);
-      
-      const currentValue = start + (end - start) * easedProgress;
-      setDisplayValue(currentValue);
-
-      if (progress < 1) {
-        animationFrameRef.current = requestAnimationFrame(animate);
-      }
-    };
-
-    animationFrameRef.current = requestAnimationFrame(animate);
-  }, []);
-
   const { ref, isIntersecting } = useIntersectionObserver<HTMLSpanElement>({
     threshold: 0.5,
     triggerOnce: true,
   });
 
   // Trigger animation when visible
-  if (isIntersecting && !hasAnimatedRef.current && isNumeric) {
+  useEffect(() => {
+    if (!isIntersecting || !isNumeric || hasAnimatedRef.current) return;
     hasAnimatedRef.current = true;
-    animateValue(0, numericValue, duration);
-  }
 
-  // Cleanup animation frame on unmount
-  if (typeof window !== "undefined") {
-    // Using a ref pattern to avoid adding cleanup in useEffect dependency
-  }
+    const startTime = performance.now();
+    const animate = (currentTime: number) => {
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      setDisplayValue(numericValue * easeOutExpo(progress));
+      if (progress < 1) {
+        animationFrameRef.current = requestAnimationFrame(animate);
+      }
+    };
+    animationFrameRef.current = requestAnimationFrame(animate);
+
+    return () => {
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
+    };
+  }, [isIntersecting, isNumeric, numericValue, duration]);
 
   // If not numeric, just display the value as-is
   if (!isNumeric) {
     return <span className={className}>{value}</span>;
   }
 
-  const formattedValue = decimals > 0 
-    ? displayValue.toFixed(decimals) 
+  const formattedValue = decimals > 0
+    ? displayValue.toFixed(decimals)
     : Math.round(displayValue).toString();
 
   return (

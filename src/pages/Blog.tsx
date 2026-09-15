@@ -1,24 +1,14 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Clock, Calendar } from "lucide-react";
-import { blogPosts } from "@/data/portfolio-data";
+import { ArrowLeft, Bell, Clock, PenLine } from "lucide-react";
+import { upcomingArticles } from "@/data/portfolio-data";
 import { GlowCard } from "@/components/ui/GlowCard";
 import { PageTransition } from "@/components/ui/PageTransition";
-import { cn } from "@/lib/utils";
-
-const categories = ["All", ...Array.from(new Set(blogPosts.map((post) => post.category)))];
+import { NotifyForm } from "@/components/ui/NotifyForm";
 
 const Blog = () => {
-  const [activeCategory, setActiveCategory] = useState("All");
-
-  const filteredPosts =
-    activeCategory === "All"
-      ? blogPosts
-      : blogPosts.filter((post) => post.category === activeCategory);
-
   return (
     <PageTransition>
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-background text-foreground">
         {/* Header */}
         <header className="border-b border-border/50 bg-background/80 backdrop-blur-md sticky top-0 z-50">
           <div className="section-container py-4">
@@ -28,92 +18,90 @@ const Blog = () => {
                 className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span className="text-sm font-medium">Back to Home</span>
+                <span className="text-sm font-medium">Back to Portfolio</span>
               </Link>
-              
-              <span className="font-bebas text-lg tracking-wider text-foreground">
-                nikhil
+
+              <span className="font-bebas text-xl tracking-wider text-foreground">
+                NIKHIL PISE
               </span>
             </div>
           </div>
         </header>
 
         {/* Main Content */}
-        <main className="section-container py-16">
+        <main className="section-container py-20">
           {/* Page Title */}
-          <div className="mb-12">
-            <h1 className="font-bebas text-5xl md:text-6xl lg:text-7xl text-foreground tracking-wider mb-4">
-              BLOG
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6">
+              <PenLine className="w-4 h-4" />
+              <span>Technical Publications</span>
+            </div>
+            <h1 className="font-bebas text-6xl md:text-7xl lg:text-8xl text-foreground tracking-wider mb-4">
+              RESEARCH ESSAYS <span className="text-primary">· COMING SOON</span>
             </h1>
-            <p className="text-muted-foreground max-w-2xl">
-              Thoughts, tutorials, and insights on AI, machine learning, MCP servers, and building intelligent systems.
+            <p className="text-muted-foreground max-w-xl mx-auto text-lg">
+              Architecture deep-dives, empirical benchmark analyses, and production on-device SLM implementation guides
             </p>
           </div>
 
-          {/* Category Filter */}
-          <div className="flex flex-wrap gap-2 mb-10">
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setActiveCategory(category)}
-                className={cn(
-                  "px-4 py-2 rounded-full text-sm font-medium transition-all duration-200",
-                  activeCategory === category
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-muted/30 text-muted-foreground hover:bg-muted/50 hover:text-foreground"
-                )}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-
-          {/* Posts Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredPosts.map((post) => (
-              <Link key={post.id} to={`/blog/${post.slug}`} className="block group">
-                <GlowCard className="h-full p-6">
-                  <div className="flex flex-col h-full">
-                    <div className="flex items-center gap-2 mb-4">
-                      <span className="tech-badge">{post.category}</span>
-                      {post.featured && (
-                        <span className="text-xs text-primary font-medium">FEATURED</span>
-                      )}
+          {/* Upcoming Articles Grid */}
+          <div className="grid md:grid-cols-3 gap-6 mb-16">
+            {upcomingArticles.map((article) => (
+              <GlowCard key={article.id} className="h-full group">
+                <div className="p-7 h-full flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <span className="text-xs font-mono font-medium px-2.5 py-1 rounded bg-primary/10 text-primary border border-primary/20">
+                        {article.category}
+                      </span>
+                      <span className="text-[11px] font-mono text-muted-foreground flex items-center gap-1">
+                        <Clock className="w-3 h-3 text-secondary" />
+                        {article.status}
+                      </span>
                     </div>
-                    
-                    <h2 className="font-bebas text-xl lg:text-2xl text-foreground tracking-wide mb-3 group-hover:text-primary transition-colors">
-                      {post.title}
+
+                    <h2 className="font-bebas text-2xl text-foreground tracking-wide mb-3 group-hover:text-primary transition-colors leading-tight">
+                      {article.title}
                     </h2>
-                    
-                    <p className="text-sm text-muted-foreground mb-4 flex-grow line-clamp-3">
-                      {post.excerpt}
+
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+                      {article.description}
                     </p>
-                    
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                        <span className="flex items-center gap-1">
-                          <Calendar className="w-3 h-3" />
-                          {post.date}
+                  </div>
+
+                  <div className="pt-4 border-t border-border/40">
+                    <div className="flex flex-wrap gap-1.5">
+                      {article.topics.map((topic) => (
+                        <span
+                          key={topic}
+                          className="px-2 py-0.5 rounded text-[10px] font-mono bg-muted/40 text-muted-foreground"
+                        >
+                          #{topic}
                         </span>
-                        <span className="flex items-center gap-1">
-                          <Clock className="w-3 h-3" />
-                          {post.readTime}
-                        </span>
-                      </div>
-                      
-                      <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
+                      ))}
                     </div>
                   </div>
-                </GlowCard>
-              </Link>
+                </div>
+              </GlowCard>
             ))}
           </div>
 
-          {filteredPosts.length === 0 && (
-            <div className="text-center py-20">
-              <p className="text-muted-foreground">No posts found in this category.</p>
-            </div>
-          )}
+          {/* Notify Form */}
+          <div className="max-w-xl mx-auto">
+            <GlowCard variant="featured" className="p-8 text-center">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-primary/10 text-primary mb-4 border border-primary/20">
+                <Bell className="w-5 h-5" />
+              </div>
+              <h3 className="font-bebas text-2xl md:text-3xl text-foreground tracking-wide mb-2">
+                JOIN THE NOTIFICATION LIST
+              </h3>
+              <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
+                Be the first to read new articles when published. No spam, ever.
+              </p>
+
+              <NotifyForm />
+            </GlowCard>
+          </div>
         </main>
       </div>
     </PageTransition>

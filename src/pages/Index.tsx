@@ -4,12 +4,13 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
-import { Blog } from "@/components/sections/Blog";
 import { Experience } from "@/components/sections/Experience";
+import { Extracurriculars } from "@/components/sections/Extracurriculars";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { Certifications } from "@/components/sections/Certifications";
 import { Achievements } from "@/components/sections/Achievements";
+import { Blog } from "@/components/sections/Blog";
 import { Contact } from "@/components/sections/Contact";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
@@ -21,23 +22,21 @@ import { useKeyboardNavigation } from "@/hooks/useKeyboardNavigation";
 const Index = () => {
   const [isLoading, setIsLoading] = useState(true);
 
-  // Enable keyboard navigation (arrow keys, Home, End)
-  useKeyboardNavigation({ totalSections: 10 });
-
-  if (isLoading) {
-    return <SplashScreen onComplete={() => setIsLoading(false)} />;
-  }
+  // Enable keyboard navigation without snap-locking
+  useKeyboardNavigation();
 
   return (
     <div className="relative min-h-screen w-full bg-background overflow-x-hidden selection:bg-primary/30">
-
+      {/* Splash overlays the page while assets settle; content stays in the DOM
+          underneath so crawlers and assistive tech can always reach it. */}
+      {isLoading && <SplashScreen onComplete={() => setIsLoading(false)} />}
       {/* Animated Neural Grid Background */}
       <NeuralGrid />
 
-      {/* Navigation */}
+      {/* Top Navigation */}
       <Navbar />
 
-      {/* Scroll Progress & Section Navigation - Hidden on mobile, visible on lg */}
+      {/* Scroll Progress Indicator - Desktop */}
       <div className="hidden lg:block">
         <ScrollProgress />
       </div>
@@ -45,71 +44,50 @@ const Index = () => {
       {/* Back to Top Button */}
       <BackToTop />
 
-      {/* Floating Dock Navigation - Desktop only */}
+      {/* Floating Dock Navigation - Desktop */}
       <FloatingDock />
 
-      {/* Main Content Container 
-          Mobile: Normal scroll, auto height
-          Desktop: Snap scroll, screen height
-      */}
-      <main className="relative z-10 lg:h-screen lg:overflow-y-auto lg:snap-y lg:snap-mandatory scroll-smooth">
-        <section id="home" className="min-h-[100dvh] lg:min-h-screen lg:snap-start flex flex-col">
-          <Hero />
-        </section>
+      {/* Main Content Container - Natural smooth scrolling without snap-locking */}
+      <main className="relative z-10 w-full">
+        <Hero />
 
-        <section id="about" className="min-h-auto lg:min-h-screen lg:snap-start">
-          <ScrollReveal delay={0.05} duration={0.25}>
-            <About />
-          </ScrollReveal>
-        </section>
+        <ScrollReveal delay={0.05} duration={0.3}>
+          <About />
+        </ScrollReveal>
 
-        <section id="blog" className="min-h-auto lg:min-h-screen lg:snap-start">
-          <ScrollReveal direction="right" delay={0.05} duration={0.25}>
-            <Blog />
-          </ScrollReveal>
-        </section>
+        <ScrollReveal direction="left" delay={0.05} duration={0.3}>
+          <Experience />
+        </ScrollReveal>
 
-        <section id="experience" className="min-h-auto lg:min-h-screen lg:snap-start">
-          <ScrollReveal direction="left" delay={0.05} duration={0.25}>
-            <Experience />
-          </ScrollReveal>
-        </section>
+        <ScrollReveal direction="right" delay={0.05} duration={0.3}>
+          <Extracurriculars />
+        </ScrollReveal>
 
-        <section id="projects" className="min-h-auto lg:min-h-screen lg:snap-start">
-          <ScrollReveal direction="up" delay={0.05} duration={0.25}>
-            <Projects />
-          </ScrollReveal>
-        </section>
+        <Projects />
 
-        <section id="skills" className="min-h-auto lg:min-h-screen lg:snap-start">
-          <ScrollReveal delay={0.05} duration={0.25}>
-            <Skills />
-          </ScrollReveal>
-        </section>
+        <ScrollReveal delay={0.05} duration={0.3}>
+          <Skills />
+        </ScrollReveal>
 
-        <section id="certifications" className="min-h-auto lg:min-h-screen lg:snap-start">
-          <ScrollReveal direction="left" delay={0.05} duration={0.25}>
-            <Certifications />
-          </ScrollReveal>
-        </section>
+        <ScrollReveal direction="left" delay={0.05} duration={0.3}>
+          <Certifications />
+        </ScrollReveal>
 
-        <section id="achievements" className="min-h-auto lg:min-h-screen lg:snap-start">
-          <ScrollReveal direction="right" delay={0.05} duration={0.25}>
-            <Achievements />
-          </ScrollReveal>
-        </section>
+        <ScrollReveal direction="right" delay={0.05} duration={0.3}>
+          <Achievements />
+        </ScrollReveal>
 
-        <section id="contact" className="min-h-auto lg:min-h-screen lg:snap-start">
-          <ScrollReveal delay={0.05} duration={0.25}>
-            <Contact />
-          </ScrollReveal>
-        </section>
+        <ScrollReveal direction="up" delay={0.05} duration={0.3}>
+          <Blog />
+        </ScrollReveal>
+
+        <ScrollReveal delay={0.05} duration={0.3}>
+          <Contact />
+        </ScrollReveal>
 
         {/* Footer */}
-        <section className="lg:snap-start">
-          <ScrollReveal delay={0.02} duration={0.2}>
-            <Footer />
-          </ScrollReveal>
+        <section>
+          <Footer />
         </section>
       </main>
     </div>

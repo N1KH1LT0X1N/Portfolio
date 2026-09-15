@@ -1,0 +1,7 @@
+# Private repo names + point-in-time dumps stay local-only; see README
+all_repos.json
+repo_contributions.json
+repos_summary.txt
+generated_projects.ts
+private_ids.json
+projects_data.json

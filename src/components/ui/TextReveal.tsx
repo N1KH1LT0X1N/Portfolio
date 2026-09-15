@@ -1,6 +1,6 @@
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { cn } from "@/lib/utils";
-import { ElementType, ComponentPropsWithoutRef } from "react";
+import { ElementType } from "react";
 
 type TextRevealElement = "h1" | "h2" | "h3" | "p" | "span";
 

@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import type { ProjectStatus } from "@/data/portfolio-data";
-import { Circle, CheckCircle, Clock, Archive } from "lucide-react";
+import { CheckCircle, Clock, Archive } from "lucide-react";
 
 interface StatusBadgeProps {
   status: ProjectStatus;

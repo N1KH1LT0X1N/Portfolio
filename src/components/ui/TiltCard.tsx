@@ -70,7 +70,7 @@ export const TiltCard = ({
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={cn("relative overflow-hidden", className)}
+      className={cn("relative", className)}
       style={containerStyle}
     >
       {children}
